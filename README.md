@@ -7,7 +7,7 @@ mutations and beequips, see which combos and gifted bee bonuses are active, see 
 
 ## Run it yourself
 
-It is a static page: download this repository and open `index.html` in a browser.
+It is a static page with everything it needs included: serve this folder with any web server.
 
 ## License
 
@@ -15,10 +15,10 @@ The code is under the [MIT License](LICENSE): you may use, copy, change and
 share it.
 
 The license does not cover game names or artwork. This is an unofficial fan
-tool, not affiliated with or endorsed by Roblox or the game's creator. Bee icons
-are loaded from Roblox's servers and belong to their owners. Beequip icons are linked from
-[TechWiser's beequip guide](https://techwiser.com/all-bee-swarm-simulator-beequips/),
-and beequip and ability token pictures from the [Bee Swarm Simulator Wiki](https://bee-swarm-simulator.fandom.com/).
+tool, not affiliated with or endorsed by Roblox or the game's creator. The pictures are copies kept so the
+site keeps working: bee icons come from Roblox's servers, and beequip, ability and item pictures from the
+[Bee Swarm Simulator Wiki](https://bee-swarm-simulator.fandom.com/). They belong to their owners.
+The fonts, Fredoka and Nunito, are under the SIL Open Font License.
 
 Bee abilities are taken from [BSS Tools](https://bss-tools.com/tools/hive-builder), beequip stat
 ranges from [BSS Calculator](https://beeswarmsimulatorcalculator.net/database/beequips), and the
