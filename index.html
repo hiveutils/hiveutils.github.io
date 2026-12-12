@@ -691,7 +691,7 @@ const ok={},bad={};
 Object.keys(URLS).forEach(b=>{const i=new Image();i.referrerPolicy="no-referrer";i.onload=()=>{ok[b]=1;later()};i.onerror=()=>{bad[b]=1;later()};i.src=URLS[b]});
 Object.keys(EQUIP).forEach(q=>{const i=new Image();i.referrerPolicy="no-referrer";i.onload=()=>{eqOk[q]=1;later()};i.src=eqUrl(q)});
 /* pictures arrive one by one: redraw when they pause, and at most about twice a second while they keep coming */
-let t0,t1=0;function later(){clearTimeout(t0);t0=setTimeout(()=>{t1=Date.now();$("noicons").hidden=!Object.keys(bad).length;panels();all()},Math.max(150,t1+500-Date.now()))}
+let t0,t1=0;function later(){clearTimeout(t0);t0=setTimeout(()=>{t1=Date.now();$("noicons").hidden=!Object.keys(bad).length;panels();all();if($("optim").open&&!found)goalList()},Math.max(150,t1+500-Date.now()))}
 const hexPts=(x,y,R)=>[0,1,2,3,4,5].map(i=>(x+R*Math.cos(i*Math.PI/3)).toFixed(1)+","+(y+R*Math.sin(i*Math.PI/3)).toFixed(1)).join(" ");
 /* Face colour of each icon. Looker and Carpenter keep their own colours; Festive has a red face though it is not counted as a red bee. */
 const tint=b=>b==="Looker"||b==="Carpenter"?"":RED.includes(b)||b==="Festive"?"red":BLUE.includes(b)?"blue":"dark";
@@ -828,7 +828,8 @@ function loadout(){const m=slotsBy("m"),q=slotsBy("q"),total=o=>Object.values(o)
    return`<span class="mb"><svg viewBox="-30 -28 60 56">${face(b,0,0,27,hs.some(h=>h.g))}</svg><b>${b}${hs.length>1?" × "+hs.length:""}</b><small>${vals.length?vals.join(", "):"No value set"}</small></span>`}).join("")}</div>${need.length?`<p class="mutfor">Needed by ${need.join(", ")}</p>`:""}</li>`}).join("")||empty(wimg(NEONURL),"No mutations yet","Add them from the Mutations tab.");
  $("curequips").innerHTML=Object.keys(EQUIP).filter(k=>q[k]).sort().map(k=>eqCard(k,q[k])).join("")||empty(wimg(CASEURL),"No beequips yet","Add them from the Beequips tab.")}
 /* a combo's picture never changes, so each is drawn once */
-const SHAPES=[];function shape(i){return SHAPES[i]||(SHAPES[i]=drawShape(i))}
+/* kept once drawn, but only if every face had loaded: one drawn too early would stay blank for good */
+const SHAPES=[];function shape(i){if(SHAPES[i])return SHAPES[i];const svg=drawShape(i);if(LIST[i].slots.every(s=>ok[s.bee]))SHAPES[i]=svg;return svg}
 function drawShape(i){const co=LIST[i],r=17,P=co.slots.map(s=>[s.c*r*1.5,-s.u*r*Math.sqrt(3)/2]),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs)-22,y0=Math.min(...ys)-22,w=Math.max(...xs)-x0+22,h=Math.max(...ys)-y0+22,[d,c]=border(P,col(i),r);
  return`<svg viewBox="${x0} ${y0} ${w} ${h}">${co.slots.map((s,j)=>face(s.bee,...P[j],r,s.g)).join("")}${d}${c}</svg>`}
 /* The bees a combo takes, as icons with how many of each, and the mutation they need. */
