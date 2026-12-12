@@ -289,7 +289,13 @@ body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:trans
 .tabs button[data-tab],.tabs button[data-rtab]{position:relative}
 .fold{display:none}.tabs button.x,.tabs button.fold{display:none;flex:none;align-self:center;padding:0;margin:0 0 6px 2px;border:2px solid var(--line);border-radius:8px}
 /* off-screen combo cards are not laid out or painted until scrolled to */
-#combolist .combo{content-visibility:auto;contain-intrinsic-size:auto 92px}
+#combolist .combo{content-visibility:auto;contain-intrinsic-size:auto 110px}
+/* bees a combo needs */
+.needs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.need{display:flex;align-items:center;gap:2px;background:var(--well);border-radius:8px;padding:2px 3px;box-shadow:inset 0 1px 3px #00000024}
+.need svg,.combo .need svg{width:32px;height:30px;flex:none}
+.need i{font:800 12px/1 Nunito,sans-serif;padding-right:3px}
+.need.mut{font-size:12px;font-weight:700;gap:4px;padding:2px 7px}.need.mut svg,.combo .need.mut svg{width:16px;height:16px}
 @media(min-width:1101px){
 .fold,.tabs button.fold{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;width:32px;height:32px;background:var(--honey);border:2px solid #a87300;border-radius:8px;color:var(--ink)}
 .tabs button.fold:hover:not(:disabled){background:var(--honey2)}.tabs button.fold:active:not(:disabled){border-bottom-width:2px}
@@ -380,6 +386,33 @@ button.switch{background-image:none!important}
 .eqopts button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:3px 6px;border:0;border-radius:6px;box-shadow:none;font-size:13px;background:none;background-image:none!important;transform:none!important}
 .eqopts button:hover{background:#fff3c4}.eqopts button.on{background:#ffe9a6}
 .pvbox{background:var(--well);border-radius:10px;padding:10px;display:grid;place-items:center;box-shadow:inset 0 2px 5px #0000002e;margin:8px 0}.pvbox img{max-width:100%;max-height:55vh;object-fit:contain;display:block}
+
+/* combo optimiser */
+#openopt{width:calc(100% - 16px);margin:8px 8px 0;flex:none}
+#optim{width:min(720px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto}
+#optim ul{list-style:none;margin:0;padding:0}
+#optsearch{width:100%;background:#fff;border:2px solid var(--line);border-radius:9px;padding:7px 12px;font:inherit;font-size:16px;color:var(--ink)}
+#optfind:not(:empty){max-height:210px;overflow:auto;margin-top:4px;padding:3px;background:#fff;border:2px solid var(--line);border-radius:9px}
+#optfind button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:4px 6px;border:0;border-radius:6px;box-shadow:none;background:none;background-image:none!important;transform:none!important}
+#optfind button:hover{background:#fff3c4}
+#optfind svg,#optgoals li>svg{width:46px;height:42px;flex:none}
+#optfind b,#optfind small,#optgoals b,#optgoals small{display:block}
+#optgoals{margin:8px 0!important;display:flex;flex-direction:column;gap:5px;background:var(--well);border-radius:10px;padding:6px!important;box-shadow:inset 0 2px 5px #0000002e}
+#optgoals li[data-k]{display:flex;align-items:center;gap:8px;background:var(--tile);border:2px solid var(--line);border-radius:9px;padding:5px 7px}
+#optgoals .what{flex:1;min-width:0;font-size:14px;line-height:1.25}
+#optgoals li.none{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px}
+.rank{font-weight:800;min-width:18px;text-align:center;color:var(--soft)}
+.must{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;cursor:pointer}.must input{width:16px;height:16px;accent-color:#c48800}
+.order{display:flex;flex-direction:column;gap:2px}.order button{padding:0 7px;font-size:10px;line-height:17px}
+#optgoals [data-o=del]{padding:3px 9px}
+.optres{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px;align-items:start}
+.optboard{width:100%;height:auto;display:block}
+.optres ul{display:flex;flex-direction:column;gap:6px}
+.optres li{background:var(--tile);border:2px solid var(--line);border-radius:9px;padding:6px 9px;font-size:13px}
+.optres li b{display:block}.optres li.bad{border-color:#c0392b}
+.optnote{font-size:12px;color:var(--soft)}
+@media(max-width:520px){.optres{grid-template-columns:1fr}.optboard{max-width:210px;margin:0 auto}
+#optgoals li[data-k]{flex-wrap:wrap}#optgoals .what{flex-basis:calc(100% - 90px)}#optgoals .must{margin-left:26px;margin-right:auto}.order{flex-direction:row}.order button{line-height:24px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTE3IDRoMzBsMTUuNSAyOEw0NyA2MEgxN0wxLjUgMzJ6IiBmaWxsPSIjZmZiMDAwIiBzdHJva2U9IiMxYjJhMzUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE5LjUgOWgyNWwxMi44IDIzLTEyLjggMjNoLTI1TDYuNzAwIDMyeiIgZmlsbD0iI2ZmZDUwOSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKDQ1IDMyIDMyKSIgZmlsbD0iIzFiMmEzNSI+PHJlY3QgeD0iMjciIHk9IjI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMjgiIHJ4PSI1Ii8+PHBhdGggZD0iTTI2IDEwLjYwMEExMiAxMiAwIDEgMCAzOCAxMC42MDBWMjBsLTYgMy41MDAtNi0zLjUwMHoiLz48cGF0aCBkPSJNMjcgMzdoMTB2NEgyN3pNMjcgNDVoMTB2NEgyN3oiIGZpbGw9IiNmZmYiLz48L2c+PC9zdmc+" class="logo" alt="" width="40" height="40"><div class="name"><h1>HiveUtils</h1><small>Credit to GrandDom</small></div></div><div id="stats"></div><nav><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button><span class="sep"></span><button id="myhives">My hives</button><button id="export" class="main">Share</button><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
@@ -390,13 +423,13 @@ button.switch{background-image:none!important}
 <div class="pane" id="tab-bees"><div id="giftslot"></div><div class="bulk"><button type="button" data-bulk="gift">Gift all</button><label for="lvall">Level all</label><input id="lvall" type="number" min="1" max="25" inputmode="numeric" placeholder="1-25"><button type="button" data-bulk="lv">Set</button></div><div class="owned"><label for="owned">Slots owned</label><input id="owned" type="range" min="25" max="50" step="1" value="50"><input id="ownedn" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Slots owned, 25 to 50" value="50"></div><input id="beesearch" type="search" placeholder="Search bees" aria-label="Search bees"><div class="scroll" id="bees"></div></div>
 <div class="pane" id="tab-muts" hidden><div id="mutslot"></div></div>
 <div class="pane" id="tab-equips" hidden><div id="equipslot"></div><div class="scroll" id="equiplist"></div></div>
-<div class="pane" id="tab-combos" hidden><input id="search" type="search" placeholder="Search combo, bee or effect"><div class="scroll" id="combolist"></div></div>
+<div class="pane" id="tab-combos" hidden><button type="button" id="openopt" class="main">Combo optimiser</button><input id="search" type="search" placeholder="Search combo, bee or effect"><div class="scroll" id="combolist"></div></div>
 </aside>
 <section class="stage"><div id="hint"></div><svg id="board" viewBox="4 13 390 858"><g id="grid"></g></svg></section>
 <aside id="activewin" class="window"><div class="tabs"><button data-rtab="active" class="on">Combos <span class="count" id="acount">0</span></button><button data-rtab="bonuses">Bonuses <span class="count" id="bcount">0</span></button><button data-rtab="abils">Abilities <span class="count" id="abcount">0</span></button><button data-rtab="curmuts">Mutations <span class="count" id="mcount">0</span></button><button data-rtab="curequips">Beequips <span class="count" id="qcount">0</span></button><button class="x" data-close aria-label="Close">✕</button><button class="fold" data-fold="right" aria-label="Collapse or expand the combos panel"></button></div><input id="rsearch" type="search" autocomplete="off"><ul class="scroll" id="active"></ul><ul class="scroll" id="bonuses" hidden></ul><ul class="scroll" id="abils" hidden></ul><ul class="scroll" id="curmuts" hidden></ul><ul class="scroll" id="curequips" hidden></ul></aside>
 </main>
 <nav id="dock" aria-label="Panels"><button data-open="bees"><span class="lbl">Bees</span></button><button data-open="combos"><span class="lbl">Combos</span></button><button data-open="muts"><span class="lbl">Mutations</span></button><button data-open="equips"><span class="lbl">Beequips</span></button><button data-open="active"><span class="lbl">In hive</span><span id="dcount">0</span></button></nav><div id="scrim"></div><div id="toast" role="status" aria-live="polite"></div>
-<dialog id="preview" aria-labelledby="pvtitle" tabindex="-1"><div class="dhead"><h2 id="pvtitle">Picture saved</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>This is a preview of your exported picture. It has been saved to your downloads as <b>my-hive.png</b>.</p><div class="pvbox"><img id="pvimg" alt="Your saved hive picture"></div><div class="dbtns"><span class="grow"></span><button id="pvok" class="main">Done</button></div></dialog><dialog id="share" aria-labelledby="sharetitle" tabindex="-1"><div class="dhead"><h2 id="sharetitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="sharetext"></p><div class="only-export"><h3>Link</h3><div class="saverow"><input id="linkbox" readonly aria-label="Link to this hive"><button id="copylink" class="main">Copy link</button></div><div class="dsec"><div><h3>Picture</h3><small>A PNG of your hive</small></div><button id="picture">Save picture</button></div><h3 class="codehead">Hive code</h3></div><textarea id="code" rows="4" spellcheck="false" aria-label="Hive code"></textarea><p id="shareerr" role="alert"></p><input type="file" id="file" accept=".txt,text/plain" hidden><div class="dbtns only-export"><button id="save">Save as file</button><button id="copy">Copy code</button></div><div class="dbtns only-import"><button id="back">Back</button><span class="grow"></span><button id="pickfile">Choose file</button><button id="apply" class="main">Import hive</button></div></dialog><dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button></dialog><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
+<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Combo optimiser</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Pick the combos you want, most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><input id="optsearch" type="search" placeholder="Add a combo: search by name, bee or effect" autocomplete="off"><ul id="optfind"></ul><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimise</button></div><div id="optout"></div></dialog><dialog id="preview" aria-labelledby="pvtitle" tabindex="-1"><div class="dhead"><h2 id="pvtitle">Picture saved</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>This is a preview of your exported picture. It has been saved to your downloads as <b>my-hive.png</b>.</p><div class="pvbox"><img id="pvimg" alt="Your saved hive picture"></div><div class="dbtns"><span class="grow"></span><button id="pvok" class="main">Done</button></div></dialog><dialog id="share" aria-labelledby="sharetitle" tabindex="-1"><div class="dhead"><h2 id="sharetitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="sharetext"></p><div class="only-export"><h3>Link</h3><div class="saverow"><input id="linkbox" readonly aria-label="Link to this hive"><button id="copylink" class="main">Copy link</button></div><div class="dsec"><div><h3>Picture</h3><small>A PNG of your hive</small></div><button id="picture">Save picture</button></div><h3 class="codehead">Hive code</h3></div><textarea id="code" rows="4" spellcheck="false" aria-label="Hive code"></textarea><p id="shareerr" role="alert"></p><input type="file" id="file" accept=".txt,text/plain" hidden><div class="dbtns only-export"><button id="save">Save as file</button><button id="copy">Copy code</button></div><div class="dbtns only-import"><button id="back">Back</button><span class="grow"></span><button id="pickfile">Choose file</button><button id="apply" class="main">Import hive</button></div></dialog><dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button></dialog><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
 <script>
 const ICONS="Bucko,Precise,Looker,Brave,Exhausted,Vector,Honey,Hasty,Shocked,Rage,Frosty,Bear,Ninja,Spicy,Digital,Bomber,Rascal,Crimson,Fire,Cool,Riley,Tadpole,Bubble,Baby,Demon,Rad,Windy,Buoyant,Stubborn,Gummy,Vicious,Diamond,Carpenter,Festive,Fuzzy,Puppy,Demo,Cobalt,Tabby,Photon,Commander,Shy,Lion,Music,Basic,Bumble";
 const COMBOS=`Battle Momentum|Haste grants +2% Bee Attack Speed per stack||Hasty.1.1,Ninja.1.2,Lion.1.3
@@ -746,9 +779,12 @@ function loadout(){const m=slotsBy("m"),q=slotsBy("q"),total=o=>Object.values(o)
 const SHAPES=[];function shape(i){return SHAPES[i]||(SHAPES[i]=drawShape(i))}
 function drawShape(i){const co=LIST[i],r=17,P=co.slots.map(s=>[s.c*r*1.5,-s.u*r*Math.sqrt(3)/2]),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs)-22,y0=Math.min(...ys)-22,w=Math.max(...xs)-x0+22,h=Math.max(...ys)-y0+22,[d,c]=border(P,col(i),r);
  return`<svg viewBox="${x0} ${y0} ${w} ${h}">${co.slots.map((s,j)=>face(s.bee,...P[j],r,s.g)).join("")}${d}${c}</svg>`}
+/* The bees a combo takes, as icons with how many of each, and the mutation they need. */
+function needs(i){const n=new Map();LIST[i].slots.forEach(s=>{const k=s.bee+(s.g?"*":""),x=n.get(k);x?x.n++:n.set(k,{...s,n:1})});const m=LIST[i].mut;
+ return`<span class="needs">${[...n.values()].map(x=>{const t=`${x.n} × ${x.g?"gifted ":""}${x.bee} Bee`;return`<span class="need" role="img" aria-label="${t}" title="${t}"><svg viewBox="-30 -28 60 56">${face(x.bee,0,0,27,x.g)}${marks(0,0,27,x.g,"","",x,true)}</svg>${x.n>1?`<i>×${x.n}</i>`:""}</span>`}).join("")}${m?`<span class="need mut" title="${m} mutation"><svg viewBox="-9 -9 18 18">${badge(0,0,9,m)}</svg>${m}</span>`:""}</span>`}
 function combos(){const q=$("search").value.trim().toLowerCase();
- $("combolist").innerHTML=LIST.map((c,i)=>[c,i]).filter(([c])=>!q||(c.name+" "+c.fx+" "+c.slots.map(s=>s.bee).join(" ")).toLowerCase().includes(q)).map(([c,i])=>{const cnt={};c.slots.forEach(s=>{const k=(s.g?"★ ":"")+s.bee;cnt[k]=(cnt[k]||0)+1});
- return`<button class="combo ${held&&held.i===i?"on":""}" data-i="${i}">${shape(i)}<span><b>${c.name}</b><em>${c.fx}</em><small>${Object.entries(cnt).map(([k,v])=>v+"× "+k).join(", ")}${c.mut?` · ${c.mut} mutation`:""}</small></span></button>`}).join("")||`<p class="hint">No combos match.</p>`}
+ $("combolist").innerHTML=LIST.map((c,i)=>[c,i]).filter(([c])=>!q||(c.name+" "+c.fx+" "+c.slots.map(s=>s.bee).join(" ")).toLowerCase().includes(q)).map(([c,i])=>
+ `<button class="combo ${held&&held.i===i?"on":""}" data-i="${i}">${shape(i)}<span><b>${c.name}</b><em>${c.fx}</em>${needs(i)}</span></button>`).join("")||`<p class="hint">No combos match.</p>`}
 /* Wiki pictures used as icons: flowers cut from the wiki's flower tiles, a Star Treat for gifted, Neonberry, Beequip Case. */
 const FLOWER={"R": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEWElEQVR4AYxVbUybVRR+7ktpqbRlICijCTApFhFmhwuySRbNsmQki+JM1EQz/aHJ4vBrUX/o/NgfE//ID40alk0TzPZjMaJmv5iJH6xhGUNxFTsQB4zvklDetkA/3vfunJe+GyNr4eY+95x77jnnuee8t6mCTY4zbQ3yxyO75bnX9spNhhhumyKY8NXJx6e34ZGpe9Ewlo/p1lZ55VDLpog2JAg2V0lLlRcymYRcWAASCUDXUazacOGgd0OSrASfv+2TDu1u6JOTSPn9SPT1IdHTA21oCIhG4Z4pwNdtdVlJshL4RsIQVwahBQIIz89DpaQGgkGs9PYi+vcg6v+cNXqdaclKELLnIEVJw4S1CTTaxMgmCY6hBXz03sMZq7gjwdE3fPLdl+qlK7SMCCUzp06KCTOjsqDBPRfD0QwkNwmOvemT3xyqll2PlsiW0wHs6wzA2T0Fvi19VixR8pU1YFuK9npKovbbq2g5MQCO/aG1Qn7xer3JD4Pgpyc98uAlBfW/LKLoQghKiEI1iSQl4ERxkssENQ3W2cZnjBSRcEwpxXq6xrCncxQdrz5okCjth33Ss1QJa+FWum0uOJDyGHOeVk62QjKxy4Ha83XY2WdByZcK2KaRnc9ZkooYLbrDgZza7djVvUQ7QNk+GobItULrvYg4PUe26rQwqA6EATiPedD4lRdFFQKWPKB8jwL3SQWLdDZNYD/2Z7Au8vORU1GF7gPbpOLCVughags9Qys5r528p58WtjRaYHcCqfi/MIetegsi+wG7aUjLZXpZUlUhFxdhU2NQwiW56SNA4PbBN7KQSR1PIZVUSVudKc2CxRB5q3y6ajNXw6KlmyYElJ4auhpoUO/ySJh0SlovIDnX9h8Gfx6BpM8Wjjgxc92Oma4VxP0p45WwL7kZ0055RB5nAn5rckM5/v45MexRYWluhkKH3BbDkxZOXkTSRph7R8dfpzRM9Ev8f2ABuZ0xuMm++ilJocm+TCacdAmvHR982i94j9YzV0V/2XVM7sxH1G2FYhHgSri/ORTI98knGW+XiB4Jg3W2ce1lZOckdooRNgGZjGE2EcDe736nHsKokFyA50/9I/b/Oiv8zz6Aa8/ch8i+MnA/uSIbeTCZiySDdbbxmf5QASaerkSQYi6/4IX/CS8eOz8uyNWYTG4o5vLxZwPi5dMjYqCh1KjEJOEbm7iLnDk5V6d6CvHi96NGzCsng+Lw2eDN5OR2qwLerEUyR0Av5BQwXhffxATMQW1J2FZ9TNN6yTHrbcb++CeXRfT+QvCrcNLHX59G1NRA81ZjrNRh+GdaMhJwwKz3HuTR68rdsQPO4mK4iMhBcJEuKsoxVevCW9RS9s2ErAR/VDog6F+Mn52lsRHWpibkEaw+H4roN9Fytu+2ft+JJCtB+4cXhXt+XiQDfsjhYfAfDCeRY2PorZxidUNkJTCjy8fD4sRzBbhUF0HH7gjKhofFUx2BDW/P8TcAAAD//5qOtdwAAAAGSURBVAMASxCI5cVrE5YAAAAASUVORK5CYII=", "B": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEuElEQVR4AYxUaWxUVRT+7rnvzT5tB2YELDtRKUUSIiJuQaNoIgFUYvSfxD8kEoMLBIWiUCKExISouBA1/DAx+oMYIYohrZCqiFEQl4YSKhhauqaMnXZm+uYtx/NeoYmhnfZmzrn3neX7zrn3ZAgTXA/VH+HH6o/zyl1NPMGUIGxCBKs3Xeb70nfhkTmLsDSzANv29/Ka7ecmRDQuwcMvN3MyHsaFLg9nWkto7bBxucdBgibhwS2nxiUpS7C4/l1WdgzZfiuQth4LlzqL6M5a6M0W4eUyqN16sCxJWQLdX4uhkofsYEmqttDzb0nODjqvltDXb4u4UL0LUW6VJRjyikLAyOU9wWAodmQHPPm0bAYzwIUkaut3yylw3aBGJajZsoNrnn+TvUIVipagSZpiG+QOQLl5AR4GFzPgEdzcPNTs3DkqyQjBkm37ePGmIzx/3Q9s/70adtdKOFfTQbWulOw5FtizhGAAcPIIbMLtd+FerIH95yrc+uz3PH9DI9du+3iELCBYtvEEZ/KPI5FbAJVPBVWxgLBrCRDDdV0Bt4XMuba7YvOGfR6LrRjkIJ9GRX4Wkp0PYFndoYCE7t36GcdKs2GSAXYlOLhnBaVMeHY/PNeWZBdzKhhfbGzE8bo67F51RmwOmF2JKYA9iYGSvQSlFKozMaRyS4IbpKm0EPOqY8gPuRgolCAFiYOhSMtuwxvqxvp72nHwpQMSdxiR8C9YcecGvL22CewURXIgCkmsFAcRubMhy8W0dBQrtpxlmhytRCbJMDShaCshEHB40LBg6uHE+2tPoyrRDMc6J0DDv/kzP8LS1F/QRNDKhmQGjoF8CSXbQzrOqDCToLbBLEKmDpyGkASHQDGkPBlNFxc7Z8CxBwOrrxzXQFffIuQsUz7lpUVLcKDDpmApCKZ8KgaVKs8GVUfChCmpMOJhUxqV0VMRuCzvYlZi++Hbcei7zWBOITuQwaWOJ/B501No6c8EMa7EMrQgArGoiXjUwIVuRiHWDGp8dZ062d4qRhOVSRPhkAF/ef7kUBRkVsh7mKg/tgj7v/wAp5pfwNMHXsHRf2ZDhTJgz39sPwMwzCiUVM/M6HOu4OhraxT5roY9d6setMAzBuHKrAMKZIRhhBJQSiojA1qu79Oz0/DGN8vlDIA0SAApJGMNBaVMEcCyXbQXO9Cw9w4lUSBf+dKwa7k6vOc2xbN/gp7eCpXqB5GC9kUTSBEUhQNh6UxrA1p8lPCgp10BVbeAp/+GYvRHnH5vaQAOWSTyv9+ZXevV+XfWKnPGz0FFJBGaCMqQ9nUEJJNlGNfACTCrenD+/VVBTstbz6jmD9eNgPvA5KtRRUYP5CFqEqIhQiykAQqBpQtTi03sERHDdEdNv24ck6D59a1KxQaQqjAxc2pMBmD48TUREhGNdFUIkys1jETndaxR9zEJ/Gg9qQ3hsEI8ZqBKJmzuzTHMmhLBlHQESbHpeBa/7nxO+bFjSVmC3/c+qdgDCkVbSEzpwkSqKoyodKANhcKkprFwR+w0chrj8PW+mSpvWZheKX94aeCWmxhxw0Gv8QdObH6xbPU+5LgEftC3++aqY4WDaOg6ia+yn+BAXbVq3PHouOB+7n8AAAD//5aXqmoAAAAGSURBVAMAXA35I1h4Y6EAAAAASUVORK5CYII=", "W": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADvUlEQVR4AZRUW28TVxD+5uyuvXYSbJNLVRUhIJQnFKHWgAptQUUVqFVboYrXqs+VqkqV+mPav1C16msVeOCiEG4JQkYJwgiRKAEEtrG9vmQvPsycxHYchU042tkzM2dmvpk5s6vwnuv/O9P6fVx2BVAql3SlUjF04nAeFeYXny7uCmhHgKXVJa2ob6a1htBEZgK3Ht7ZEaTv+Y6608m0CRgEAVqtFtrtNqIoMtYfZT40e9wrFuBW4ba2lGUC1ut1AyAgnucZ3vd9zBXmY6uIBSjVymhxxrVabSDJTqeD9lob4NAjyeGBs61CLEDWzXCmzZ6P9L5LElwQLBUbAgOnf1/5R1+dvabn5ub0/fl5vTedg+5o0yK5gy6FYcg6Jq6kw5deKBSMj/hO37zCdfVyWgeYnrmsFx4t6Kl9R7F3KIfu1IRhYAKFfMHSb7lgIeGDgAGiiM8jSMvEZ3zPGA5NHEDxSbEHYio49MFB2Mo2xpKdJm060PAa8P0AgWQcNrDP/RcH7V8xEs1C7GSafL7oqBNBfISXFhIIxeI6iJqZv2nQiAjiYIpjjRhG3IJms4mUWsHhkT8xbP8Hi2Yx5vyCrL7O99NCtVo1bcSGj1QjMYgI1+/d0Ko7BUQEy7KweYksAGl9Fwn1EOHaQv+4+Rfa3ks4jtPXMSdV8GYe13GhSo2yEeRFRLL1SKpQlkIr2o8o9Hr6MLLR8I+hQ3ZP12XUlqlSZ4+f6UWVbCRrMSYiU1HKTaEaHcVy7Q/uQg5vvHG8rl+E51xi2QURGcLGSiQSGxxwfCq//pN5/LJolEQE27IMDxDcVApDQ0OmDTVM4Rm3peT/hqr7O5LD+5HNZiETho0ltkRkpJXKqtnNFF04dZ4mJyfpReU5mvKFspFlKUg2FgPato1kMoHQOQA9cp71STisc90k9mQyANvbjsM7uCrNFZbwZf4LAi8DwLt5Tuc/p/wnn1Lx1ROUWxVYSkEAHMfmoAm4rmtIgCWgZdkIdIil8hIWnz/CkY+P0I0HMzh57IQJLkGVvLbSpa9/pLMnz5DizCwlIDakCoez7JIAswHKzTJ++Op7Eh+J8/PFn3rBRd4WQA6E5DsA2F4eBiMiEBH6i7AW+X1xGy4WoL7mweb2yCQprmSzv8BEUYhvTl0QdvPRAB8LsFJdRYonSXovE7KZl5/c8uvlgWDbCbEA353+lqT3RATZBSCdTvNEJTE6Oopzn52LzV4AYwHEIJfLUcitIBqMJXo534l2BJAA42PjJAFvF+9CdiHR74beAgAA//9cjsLtAAAABklEQVQDABL9rH5EYbsnAAAAAElFTkSuQmCC"},
  STARURL="img/icon/star-treat.webp",NEONURL="img/icon/neonberry.webp",CASEURL="img/icon/beequip-case.webp",
@@ -1045,4 +1081,123 @@ function fromLink(){if(!location.hash.startsWith("#h="))return;
 addEventListener("hashchange",()=>{fromLink();drop();panels();all()});
 fromLink();applyFolds();panels();all();
 
+/* Combo optimiser: fit a ranked list of combos into the hive, changing as little as possible.
+   Combos never share a bee (as in best()), and moving a bee you already have costs nothing but the move,
+   so the new bees needed follow from which combos fit; the search then picks where each one sits so that
+   as few slots as possible are disturbed. */
+
+/* every way combo i can sit inside the first `slots` slots */
+function spots(i,slots){const co=LIST[i],s0=co.slots[0],out=[];for(let n=1;n<=50;n++){const[c,u]=cell(n),dc=c-s0.c,du=u-s0.u;if((dc+du)&1)continue;
+ const cells=co.slots.map(s=>at[[s.c+dc,s.u+du]]);if(cells.every(m=>m&&m<=slots))out.push(cells)}return out}
+
+const RANK=["Common","Rare","Epic","Legendary","Mythic","Event"],worthKeeping=h=>(h.g?1000:0)+RANK.indexOf(RARITY[h.bee])*100+(h.lv||1)+(h.q?50:0)+(h.m?20:0);
+
+/* The slots whose bees would be the ones to go if these combos need more room than is free. */
+function expendable(ids,cells50,slots){const need={},have={};ids.forEach(i=>LIST[i].slots.forEach(s=>need[s.bee]=(need[s.bee]||0)+1));
+ const full=[];for(let n=1;n<=50;n++){const h=cells50[n-1];if(h){full.push(n);have[h.bee]=(have[h.bee]||0)+1}}
+ const over=full.length+Object.keys(need).reduce((a,b)=>a+Math.max(0,need[b]-(have[b]||0)),0)-slots;
+ if(over<=0)return new Set();
+ const free=full.filter(n=>!need[cells50[n-1].bee]).sort((a,b)=>worthKeeping(cells50[a-1])-worthKeeping(cells50[b-1]));
+ return new Set(free.filter((n,k)=>k<over||(free[over-1]&&worthKeeping(cells50[n-1])===worthKeeping(cells50[free[over-1]-1]))))}
+/* What one combo slot disturbs: putting a bee on a different one moves that one aside too, unless it is leaving anyway. */
+const slotCost=(s,mut,h,leaving)=>!h?1:h.bee!==s.bee?(leaving?1.001:1.9):(s.g&&!h.g)||(mut&&h.m!==mut)?.5:0;
+
+/* Place every combo in `ids` without overlaps, as cheaply as possible. Null if no way was found. */
+function pack(ids,cells50,slots,limit){
+ const spare=expendable(ids,cells50,slots),items=ids.map(i=>{const co=LIST[i];return{i,size:co.slots.length,opts:spots(i,slots).map(cells=>{let cost=0,lo=0,hi=0;cells.forEach((n,k)=>{cost+=slotCost(co.slots[k],co.mut,cells50[n-1],spare.has(n));if(n<=30)lo|=1<<(n-1);else hi|=1<<(n-31)});
+  return{cells,cost,lo,hi,low:Math.min(...cells)}})}});
+ if(items.some(x=>!x.opts.length)||items.reduce((a,x)=>a+x.size,0)>slots)return null;
+ let best=null,bestCost=Infinity,capped=false;
+ /* two orders: cheapest spots first finds good answers, lowest spots first packs tight when space is short */
+ for(const by of[(a,b)=>a.cost-b.cost||a.low-b.low,(a,b)=>a.low-b.low||a.cost-b.cost]){
+  const list=items.slice().sort((a,b)=>b.size-a.size||a.opts.length-b.opts.length).map(x=>({...x,opts:x.opts.slice().sort(by)}));
+  const rest=[],need=[];rest[list.length]=need[list.length]=0;for(let k=list.length-1;k>=0;k--){rest[k]=rest[k+1]+Math.min(...list[k].opts.map(o=>o.cost));need[k]=need[k+1]+list[k].size}
+  const pick=[];let nodes=0;
+  (function go(k,lo,hi,cost,used){if(cost+rest[k]>=bestCost-1e-9||need[k]>slots-used)return;
+   if(k===list.length){bestCost=cost;best=list.map((x,j)=>({i:x.i,cells:pick[j]}));return}
+   if(++nodes>limit){capped=true;return}
+   for(const o of list[k].opts){if((o.lo&lo)||(o.hi&hi))continue;pick[k]=o.cells;go(k+1,lo|o.lo,hi|o.hi,cost+o.cost,used+list[k].size);if(nodes>limit)return}})(0,0,0,0,0);
+  if(best&&!capped)break}
+ return best&&{placed:best,cost:bestCost,capped}}
+
+/* only one of each event bee can be in a hive */
+const eventClash=ids=>{const n={};return ids.some(i=>LIST[i].slots.some(s=>RARITY[s.bee]==="Event"&&(n[s.bee]=(n[s.bee]||0)+1)>1))};
+
+/* goals: [{i, must}] most important first. Musts go in first, then the rest in order, each kept only if it still fits. */
+function optimise(goals,cells50,slots,asGifted){
+ const chosen=[],left=[];let plan={placed:[],cost:0,capped:false};
+ for(const g of[...goals.filter(g=>g.must),...goals.filter(g=>!g.must)]){
+  const ids=[...chosen,g.i],clash=eventClash(ids),p=!clash&&pack(ids,cells50,slots,60000);
+  if(p){chosen.push(g.i);plan=p}else left.push({...g,why:clash?"needs a second copy of an event bee":"no room left for its shape"})}
+ if(chosen.length)plan=pack(chosen,cells50,slots,400000)||plan;
+ return{...build(plan.placed,cells50,slots,asGifted),placed:plan.placed,left,capped:plan.capped}}
+
+/* Turn the chosen spots into a whole hive, moving your own bees in before asking for new ones. */
+function build(placed,cells50,slots,asGifted){
+ const want=[];placed.forEach(({i,cells})=>cells.forEach((n,k)=>want.push({n,s:LIST[i].slots[k],mut:LIST[i].mut,name:LIST[i].name})));
+ const next=Array(50).fill(null),used=new Set(),from=new Map();
+ const same=(t,m)=>cells50[m-1]&&cells50[m-1].bee===t.s.bee,worth=(t,h)=>(t.s.g&&h.g?4:0)+(t.mut&&h.m===t.mut?2:0)+(h.g?1:0)+(h.lv||1)/100;
+ const take=(t,m)=>{used.add(m);from.set(t.n,m)};
+ want.forEach(t=>{const h=cells50[t.n-1];if(same(t,t.n)&&(!t.s.g||h.g)&&(!t.mut||h.m===t.mut))take(t,t.n)});
+ for(const inPlace of[true,false])want.forEach(t=>{if(from.has(t.n))return;
+  let pick=null;for(let m=1;m<=50;m++){if(used.has(m)||!same(t,m)||(inPlace&&m!==t.n))continue;if(!pick||worth(t,cells50[m-1])>worth(t,cells50[pick-1]))pick=m}
+  if(pick)take(t,pick)});
+ const added=[],gifted=[],mutated=[];
+ want.forEach(t=>{const m=from.get(t.n);let b;
+  if(m){b={...cells50[m-1]};if(t.s.g&&!b.g){b.g=true;gifted.push(b.bee)}if(t.mut&&b.m!==t.mut){setMut(b,t.mut);mutated.push(b.bee+" ("+t.mut+")")}}
+  else{b={bee:t.s.bee,g:t.s.g||asGifted,m:t.mut||"",q:""};added.push({bee:b.bee,g:t.s.g,m:t.mut})}
+  b.k=t.name;next[t.n-1]=b});
+ /* everything else stays where it is if it can; the least valuable bees make way if there isn't room */
+ const value=m=>worthKeeping(cells50[m-1]),under=m=>next[m-1]?0:1;
+ let spare=[];for(let m=1;m<=50;m++)if(cells50[m-1]&&!used.has(m))spare.push(m);
+ const room=slots-want.length,removed=[];
+ if(spare.length>room){const out=new Set(spare.slice().sort((a,b)=>value(a)-value(b)||under(a)-under(b)).slice(0,spare.length-room));out.forEach(m=>removed.push(cells50[m-1].bee));spare=spare.filter(m=>!out.has(m))}
+ const homeless=[];spare.forEach(m=>{const b={...cells50[m-1]};delete b.k;if(m<=slots&&!next[m-1])next[m-1]=b;else homeless.push({b,m})});
+ let moved=0;from.forEach((m,n)=>{if(m!==n)moved++});
+ homeless.forEach(({b})=>{for(let n=1;n<=slots;n++)if(!next[n-1]){next[n-1]=b;moved++;return}});
+ return{next,added,removed,gifted,mutated,moved}}
+
+/* ---- the screen ---- */
+let goals=[];try{goals=JSON.parse(localStorage.getItem("goals")||"[]").map(g=>({i:LIST.findIndex(c=>c.name===g.n),must:!!g.must})).filter(g=>g.i>=0)}catch(e){goals=[]}
+let found=null;
+const keepGoals=()=>{try{localStorage.setItem("goals",JSON.stringify(goals.map(g=>({n:LIST[g.i].name,must:g.must}))))}catch(e){}};
+function goalList(){found=null;$("optout").innerHTML="";keepGoals();
+ $("optgoals").innerHTML=goals.map((g,k)=>`<li data-k="${k}"><span class="rank">${k+1}</span>${shape(g.i)}<div class="what"><b>${LIST[g.i].name}</b>${needs(g.i)}</div>
+  <label class="must"><input type="checkbox" data-o="must" ${g.must?"checked":""}>Must</label>
+  <span class="order"><button type="button" data-o="up" aria-label="Higher priority" ${k?"":"disabled"}>▲</button><button type="button" data-o="down" aria-label="Lower priority" ${k<goals.length-1?"":"disabled"}>▼</button></span>
+  <button type="button" data-o="del" class="danger" aria-label="Remove ${LIST[g.i].name}">✕</button></li>`).join("")||empty(comboPic(),"No combos picked","Search above to add the ones you want.");
+ $("optrun").disabled=!goals.length}
+function suggest(){const q=$("optsearch").value.trim().toLowerCase(),have=new Set(goals.map(g=>g.i));
+ $("optfind").innerHTML=!q?"":LIST.map((c,i)=>[c,i]).filter(([c,i])=>!have.has(i)&&(c.name+" "+c.fx+" "+c.slots.map(s=>s.bee).join(" ")).toLowerCase().includes(q)).slice(0,30)
+  .map(([c,i])=>`<li><button type="button" data-add="${i}">${shape(i)}<span><b>${c.name}</b><small>${c.fx}</small></span></button></li>`).join("")||`<li class="nomatch">Nothing matches.</li>`}
+/* a small drawing of the suggested hive, with the combos outlined */
+function preview(r){let s="",lines="";for(let n=1;n<=50;n++){const[x,y]=pos(n),h=r.next[n-1];
+  s+=`<g opacity="${n>owned?.28:1}">`+(h?face(h.bee,x,y,R-1,h.g)+marks(x,y,R,h.g,h.m,h.q,h,true):`<polygon points="${hexPts(x,y,R-2)}" fill="#ffe08a" stroke="#a87300" stroke-width="3"/>`)+`</g>`}
+ r.placed.forEach(p=>{const[d,c]=border(p.cells.map(pos),col(p.i),R);lines+=d+c});
+ return`<svg class="optboard" viewBox="4 13 390 858" role="img" aria-label="Suggested hive">${s}${lines}</svg>`}
+const tally=list=>{const n={};list.forEach(x=>n[x]=(n[x]||0)+1);return Object.entries(n).map(([k,v])=>v+"× "+k).join(", ")};
+function report(r){const lost=ACT.map(m=>LIST[m.i].name).filter(n=>!best(matches(r.next),r.next).some(m=>LIST[m.i].name===n));
+ const must=r.left.filter(g=>g.must),row=(t,v,c="")=>v?`<li class="${c}"><b>${t}</b><span>${v}</span></li>`:"";
+ const need=tally(r.added.map(a=>(a.g?"gifted ":"")+a.bee+(a.m?" ("+a.m+")":""))),same=!r.added.length&&!r.removed.length&&!r.gifted.length&&!r.mutated.length&&!r.moved;
+ $("optout").innerHTML=`<h3>${r.placed.length} of ${goals.length} combos fit · ${r.added.length} new bee${r.added.length===1?"":"s"} needed</h3>
+  <div class="optres">${preview(r)}<ul>
+  ${row("Can't fit (marked Must)",must.map(g=>LIST[g.i].name+": "+g.why).join("<br>"),"bad")}
+  ${row("Left out",r.left.filter(g=>!g.must).map(g=>LIST[g.i].name+": "+g.why).join("<br>"),"bad")}
+  ${row("Get",need)}${row("Remove",tally(r.removed))}${row("Gift",tally(r.gifted))}${row("Mutate",tally(r.mutated))}
+  ${row("Move",r.moved?r.moved+" bee"+(r.moved===1?"":"s")+" to a new slot":"")}
+  ${row("Combos you'd lose",lost.join(", "))}
+  ${same?row("Nothing to change","Your hive already has these."):""}
+  </ul></div>
+  ${r.capped?`<p class="optnote">There were too many ways to arrange these to check them all, so a layout with fewer moves may exist.</p>`:""}
+  <div class="dbtns"><span class="grow"></span><button type="button" class="main" id="optapply" ${r.placed.length&&!same?"":"disabled"}>Use this hive</button></div>`}
+$("openopt").onclick=()=>{drop();panels();draw();$("optsearch").value="";suggest();goalList();$("optim").showModal()};
+$("optsearch").oninput=suggest;
+$("optfind").onclick=e=>{const b=e.target.closest("[data-add]");if(!b)return;goals.push({i:+b.dataset.add,must:false});$("optsearch").value="";suggest();goalList()};
+$("optgoals").onclick=e=>{const b=e.target.closest("[data-o]"),li=e.target.closest("li[data-k]");if(!b||!li)return;const k=+li.dataset.k,o=b.dataset.o;
+ if(o==="must")goals[k].must=b.checked;else if(o==="del")goals.splice(k,1);else{const j=o==="up"?k-1:k+1;[goals[k],goals[j]]=[goals[j],goals[k]]}goalList()};
+$("optmine").onclick=()=>{let n=0;ACT.forEach(m=>{if(!goals.some(g=>g.i===m.i)){goals.push({i:m.i,must:false});n++}});if(!n)toast(ACT.length?"Those are already on the list":"There are no combos on your hive yet");goalList()};
+$("optempty").onclick=()=>{goals=[];goalList()};
+$("optrun").onclick=()=>{const b=$("optrun");b.disabled=true;b.textContent="Working…";
+ setTimeout(()=>{found=optimise(goals,hive,owned,gift);report(found);b.disabled=false;b.textContent="Optimise";$("optout").scrollIntoView({behavior:"smooth",block:"nearest"})},30)};
+$("optout").onclick=e=>{if(e.target.id!=="optapply"||!found)return;snap();hive=found.next;$("optim").close();all();toast("Hive updated. Undo brings the old one back.")};
 </script></body></html>
