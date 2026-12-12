@@ -708,10 +708,16 @@ let owned=50;try{owned=Math.min(50,Math.max(25,+localStorage.getItem("owned")||5
 let hive=Array(50).fill(null),tab="bees",gift=true,held=null,sel=null,hover=null,armed=null,hi=null,past=[],future=[],ACT=[],OWN={},drag=null,picking=false;
 const R=46,H=R*Math.sqrt(3),pos=n=>{const c=(n-1)%5,r=Math.floor((n-1)/5);return[60+c*R*1.5,820-r*H-(c%2?H/2:0)]};
 const ok={},bad={};
-Object.keys(URLS).forEach(b=>{const i=new Image();i.referrerPolicy="no-referrer";i.onload=()=>{ok[b]=1;later()};i.onerror=()=>{bad[b]=1;later()};i.src=URLS[b]});
-Object.keys(EQUIP).forEach(q=>{const i=new Image();i.referrerPolicy="no-referrer";i.onload=()=>{eqOk[q]=1;later()};i.src=eqUrl(q)});
+/* a picture that doesn't arrive is asked for again: after 1, 4 and 15 seconds, and whenever the connection or the tab comes back */
+const waiting=new Map();
+function fetchPic(url,done,failed){let tries=0;const go=()=>{waiting.delete(url);const i=new Image();i.referrerPolicy="no-referrer";i.onload=()=>{done();later()};
+ i.onerror=()=>{waiting.set(url,go);if(failed)failed();later();const wait=[1000,4000,15000][tries++];if(wait)setTimeout(()=>{if(waiting.get(url)===go)go()},wait)};i.src=url};go()}
+const retryPics=()=>waiting.forEach(go=>go());
+addEventListener("online",retryPics);document.addEventListener("visibilitychange",()=>{if(!document.hidden)retryPics()});
+Object.keys(URLS).forEach(b=>fetchPic(URLS[b],()=>{ok[b]=1;delete bad[b]},()=>{bad[b]=1}));
+Object.keys(EQUIP).forEach(q=>{if(eqUrl(q))fetchPic(eqUrl(q),()=>{eqOk[q]=1})});
 /* pictures arrive one by one: redraw when they pause, and at most about twice a second while they keep coming */
-let t0,t1=0;function later(){clearTimeout(t0);t0=setTimeout(()=>{t1=Date.now();$("noicons").hidden=!Object.keys(bad).length;panels();all();if($("optim").open&&!found)goalList()},Math.max(150,t1+500-Date.now()))}
+let t0,t1=0;function later(){clearTimeout(t0);t0=setTimeout(()=>{t1=Date.now();$("noicons").hidden=!Object.keys(bad).length;panels();all();if($("optim").open){if(found)report(found);else goalList()}},Math.max(150,t1+500-Date.now()))}
 const hexPts=(x,y,R)=>[0,1,2,3,4,5].map(i=>(x+R*Math.cos(i*Math.PI/3)).toFixed(1)+","+(y+R*Math.sin(i*Math.PI/3)).toFixed(1)).join(" ");
 /* Face colour of each icon. Looker and Carpenter keep their own colours; Festive has a red face though it is not counted as a red bee. */
 const tint=b=>b==="Looker"||b==="Carpenter"?"":RED.includes(b)||b==="Festive"?"red":BLUE.includes(b)?"blue":"dark";
