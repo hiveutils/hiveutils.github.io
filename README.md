@@ -5,6 +5,8 @@ mutations and beequips, see which combos and gifted bee bonuses are active, see 
 
 **Use it here:** https://hiveutils.github.io/
 
+**Source code:** https://github.com/Actiari/hiveutils
+
 ## Run it yourself
 
 It is a static page with everything it needs included: serve this folder with any web server.
