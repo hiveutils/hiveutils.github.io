@@ -423,6 +423,9 @@ button.switch{background-image:none!important}
 .optnote{font-size:12px;color:var(--soft)}
 @media(max-width:520px){.optres{grid-template-columns:1fr}.optboard{max-width:210px;margin:0 auto}
 #optgoals li[data-k]{flex-wrap:wrap}#optgoals .what{flex-basis:calc(100% - 90px)}#optgoals .must{margin-left:26px;margin-right:auto}.order{flex-direction:row}.order button{line-height:24px}}
+#optgoals li[data-k]{cursor:grab;user-select:none;-webkit-user-select:none}
+#optgoals li.lifted{cursor:grabbing;border-color:#c48800;background:#fff3c4;box-shadow:0 6px 14px #00000040;position:relative}
+.rank{display:flex;align-items:center;gap:3px;align-self:stretch;touch-action:none;padding:0 3px}.rank i{font-style:normal;font-size:16px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTE3IDRoMzBsMTUuNSAyOEw0NyA2MEgxN0wxLjUgMzJ6IiBmaWxsPSIjZmZiMDAwIiBzdHJva2U9IiMxYjJhMzUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE5LjUgOWgyNWwxMi44IDIzLTEyLjggMjNoLTI1TDYuNzAwIDMyeiIgZmlsbD0iI2ZmZDUwOSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKDQ1IDMyIDMyKSIgZmlsbD0iIzFiMmEzNSI+PHJlY3QgeD0iMjciIHk9IjI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMjgiIHJ4PSI1Ii8+PHBhdGggZD0iTTI2IDEwLjYwMEExMiAxMiAwIDEgMCAzOCAxMC42MDBWMjBsLTYgMy41MDAtNi0zLjUwMHoiLz48cGF0aCBkPSJNMjcgMzdoMTB2NEgyN3pNMjcgNDVoMTB2NEgyN3oiIGZpbGw9IiNmZmYiLz48L2c+PC9zdmc+" class="logo" alt="" width="40" height="40"><div class="name"><h1>HiveUtils</h1><small>Credit to GrandDom</small></div></div><div id="stats"></div><nav><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button><span class="sep"></span><button id="myhives">My hives</button><button id="export" class="main">Share</button><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
@@ -1183,7 +1186,7 @@ let goals=[];try{goals=JSON.parse(localStorage.getItem("goals")||"[]").map(g=>({
 let found=null;
 const keepGoals=()=>{try{localStorage.setItem("goals",JSON.stringify(goals.map(g=>({n:LIST[g.i].name,must:g.must}))))}catch(e){}};
 function goalList(){found=null;$("optout").innerHTML="";keepGoals();
- $("optgoals").innerHTML=goals.map((g,k)=>`<li data-k="${k}"><span class="rank">${k+1}</span>${shape(g.i)}<div class="what"><b>${LIST[g.i].name}</b><small>${LIST[g.i].fx}</small>${needs(g.i)}</div>
+ $("optgoals").innerHTML=goals.map((g,k)=>`<li data-k="${k}"><span class="rank" title="Drag to reorder"><i aria-hidden="true">⠿</i>${k+1}</span>${shape(g.i)}<div class="what"><b>${LIST[g.i].name}</b><small>${LIST[g.i].fx}</small>${needs(g.i)}</div>
   <label class="must"><input type="checkbox" data-o="must" ${g.must?"checked":""}>Must</label>
   <span class="order"><button type="button" data-o="up" aria-label="Higher priority" ${k?"":"disabled"}>▲</button><button type="button" data-o="down" aria-label="Lower priority" ${k<goals.length-1?"":"disabled"}>▼</button></span>
   <button type="button" data-o="del" class="danger" aria-label="Remove ${LIST[g.i].name}">✕</button></li>`).join("")||empty(comboPic(),"No combos picked","Tap the ones you want in the list above.");
@@ -1231,6 +1234,19 @@ $("optsearch").oninput=()=>{suggest();$("optfind").scrollTop=0};
 $("optfind").onclick=e=>{const b=e.target.closest("[data-add]");if(!b)return;const i=+b.dataset.add,k=goals.findIndex(g=>g.i===i);if(k<0)goals.push({i,must:false});else goals.splice(k,1);goalList()};
 $("optgoals").onclick=e=>{const b=e.target.closest("[data-o]"),li=e.target.closest("li[data-k]");if(!b||!li)return;const k=+li.dataset.k,o=b.dataset.o;
  if(o==="must")goals[k].must=b.checked;else if(o==="del")goals.splice(k,1);else{const j=o==="up"?k-1:k+1;[goals[k],goals[j]]=[goals[j],goals[k]]}goalList()};
+/* Drag a picked combo to change its priority. A mouse can take the row anywhere; a finger takes it by the grip,
+   so the rest of the row still scrolls. The arrows do the same from the keyboard. */
+let lifted=null;
+$("optgoals").onpointerdown=e=>{const li=e.target.closest("li[data-k]");if(!li||e.button||e.target.closest("button,label,input"))return;
+ if(e.pointerType!=="mouse"&&!e.target.closest(".rank"))return;e.preventDefault();$("optgoals").setPointerCapture(e.pointerId);lifted=li;li.classList.add("lifted")};
+$("optgoals").onpointermove=e=>{if(!lifted)return;const box=$("optim"),r=box.getBoundingClientRect();
+ if(e.clientY<r.top+50)box.scrollTop-=12;else if(e.clientY>r.bottom-50)box.scrollTop+=12;
+ const next=[...$("optgoals").children].find(x=>{if(x===lifted)return false;const b=x.getBoundingClientRect();return e.clientY<b.top+b.height/2})||null;
+ if(next!==lifted.nextElementSibling){$("optgoals").insertBefore(lifted,next);[...$("optgoals").children].forEach((x,k)=>x.querySelector(".rank").lastChild.textContent=k+1)}};
+const letGo=keep=>{if(!lifted)return;const order=[...$("optgoals").children].map(x=>+x.dataset.k);lifted.classList.remove("lifted");lifted=null;
+ const moved=order.some((k,j)=>k!==j);if(keep&&moved)goals=order.map(k=>goals[k]);if(moved)goalList()};
+$("optgoals").onpointerup=()=>letGo(true);$("optgoals").onpointercancel=()=>letGo(false);
+
 $("optmine").onclick=()=>{let n=0;ACT.forEach(m=>{if(!goals.some(g=>g.i===m.i)){goals.push({i:m.i,must:false});n++}});if(!n)toast(ACT.length?"Those are already on the list":"There are no combos on your hive yet");goalList()};
 $("optempty").onclick=()=>{goals=[];goalList()};
 $("optrun").onclick=()=>{const b=$("optrun");b.disabled=true;b.textContent="Working…";
