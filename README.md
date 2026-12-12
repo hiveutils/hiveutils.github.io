@@ -24,4 +24,4 @@ Bee abilities are taken from [BSS Tools](https://bss-tools.com/tools/hive-builde
 ranges from [BSS Calculator](https://beeswarmsimulatorcalculator.net/database/beequips), and the
 combos match [Hive Combos](https://hive-combos.netlify.app).
 
-Credit to GrandDom.
+Maintained by GrandDom.
