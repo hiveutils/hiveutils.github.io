@@ -393,13 +393,18 @@ button.switch{background-image:none!important}
 #optim ul{list-style:none;margin:0;padding:0}
 #optsearch{width:100%;background:#fff;border:2px solid var(--line);border-radius:9px;padding:7px 12px;font:inherit;font-size:16px;color:var(--ink)}
 #optfind{max-height:300px;overflow:auto;margin-top:6px;padding:5px!important;display:flex;flex-direction:column;gap:4px;background:var(--well);border-radius:10px;box-shadow:inset 0 2px 5px #0000002e}
-#optfind li{flex:none;content-visibility:auto;contain-intrinsic-size:auto 82px}
-#optfind button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px 7px;background:var(--tile);border:2px solid var(--line);border-radius:9px;box-shadow:none;transform:none!important}
+#optfind li{flex:none;content-visibility:auto;contain-intrinsic-size:auto 110px}
+#optfind button{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;text-align:left;padding:5px 7px;background:var(--tile);border:2px solid var(--line);border-radius:9px;box-shadow:none;transform:none!important}
 #optfind button[aria-pressed=true]{border-color:#c48800;background:#fff3c4;background-image:none}
 #optfind button>svg,#optgoals li>svg{width:46px;height:42px;flex:none}
 #optfind .what{flex:1;min-width:0;line-height:1.25}
 #optfind b,#optfind small,#optgoals b,#optgoals small{display:block}
-#optfind b{font-size:14px}#optfind small{font-weight:600}#optfind em{font-style:normal;color:var(--soft)}#optfind em.have{color:#2e7d32}
+#optfind b{font-size:14px}#optfind small{font-weight:600;color:var(--soft)}
+.cost{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px;font-size:12px;font-weight:700}
+.cost em{font-style:normal;font-weight:800;min-width:48px}
+.cost .need{padding:1px 6px 1px 2px;box-shadow:none;border:1.5px solid}.cost .need svg{width:24px;height:22px}
+.cost.get em{color:#23702a}.cost.get .need{background:#e3f4df;border-color:#6fae66}
+.cost.lose em,.cost em.no{color:#b02a1c}.cost.lose .need{background:#fbe3df;border-color:#d2766a}
 .tick{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;background:#fff}
 [aria-pressed=true] .tick{background:#ffb000;border-color:#a87300}
 #optgoals{margin:8px 0!important;display:flex;flex-direction:column;gap:5px;background:var(--well);border-radius:10px;padding:6px!important;box-shadow:inset 0 2px 5px #0000002e}
@@ -1095,7 +1100,7 @@ fromLink();applyFolds();panels();all();
 function spots(i,slots){const co=LIST[i],s0=co.slots[0],out=[];for(let n=1;n<=50;n++){const[c,u]=cell(n),dc=c-s0.c,du=u-s0.u;if((dc+du)&1)continue;
  const cells=co.slots.map(s=>at[[s.c+dc,s.u+du]]);if(cells.every(m=>m&&m<=slots))out.push(cells)}return out}
 
-const RANK=["Common","Rare","Epic","Legendary","Mythic","Event"],worthKeeping=h=>(h.g?1000:0)+RANK.indexOf(RARITY[h.bee])*100+(h.lv||1)+(h.q?50:0)+(h.m?20:0);
+const RANK=["Common","Rare","Epic","Legendary","Mythic","Event"],BEES=Object.keys(RARITY),worthKeeping=h=>(h.g?1000:0)+RANK.indexOf(RARITY[h.bee])*100+(h.lv||1)+(h.q?50:0)+(h.m?20:0)+BEES.indexOf(h.bee)/1000;
 
 /* The slots whose bees would be the ones to go if these combos need more room than is free. */
 function expendable(ids,cells50,slots){const need={},have={};ids.forEach(i=>LIST[i].slots.forEach(s=>need[s.bee]=(need[s.bee]||0)+1));
@@ -1128,6 +1133,16 @@ function pack(ids,cells50,slots,limit){
 /* only one of each event bee can be in a hive */
 const eventClash=ids=>{const n={};return ids.some(i=>LIST[i].slots.some(s=>RARITY[s.bee]==="Event"&&(n[s.bee]=(n[s.bee]||0)+1)>1))};
 
+/* The bees a set of combos costs you, without working out where they go: what to get, gift and lose. Keys ending * are gifted. */
+function changes(ids,cells50,slots){const need={},gifted={},get={},gift={},lose={},used=new Set(),add=(o,k,v)=>{if(v>0)o[k]=(o[k]||0)+v};
+ ids.forEach(i=>LIST[i].slots.forEach(s=>{need[s.bee]=(need[s.bee]||0)+1;if(s.g)gifted[s.bee]=(gifted[s.bee]||0)+1}));
+ const bees=cells50.filter(Boolean).sort((a,b)=>worthKeeping(b)-worthKeeping(a));let count=bees.length;
+ for(const b in need){const mine=bees.filter(h=>h.bee===b).slice(0,need[b]),miss=need[b]-mine.length,short=Math.max(0,(gifted[b]||0)-mine.filter(h=>h.g).length),getG=Math.min(miss,short);
+  mine.forEach(h=>used.add(h));count+=miss;add(get,b+"*",getG);add(get,b,miss-getG);add(gift,b+"*",short-getG)}
+ const spare=bees.filter(h=>!used.has(h));if(count>slots)spare.slice(-(count-slots)).forEach(h=>add(lose,h.bee+(h.g?"*":""),1));
+ return{get,gift,lose}}
+const beyond=(a,b)=>Object.entries(a).map(([k,v])=>[k,v-(b[k]||0)]).filter(x=>x[1]>0);
+
 /* goals: [{i, must}] most important first. Musts go in first, then the rest in order, each kept only if it still fits. */
 function optimise(goals,cells50,slots,asGifted){
  const chosen=[],left=[];let plan={placed:[],cost:0,capped:false};
@@ -1141,12 +1156,13 @@ function optimise(goals,cells50,slots,asGifted){
 function build(placed,cells50,slots,asGifted){
  const want=[];placed.forEach(({i,cells})=>cells.forEach((n,k)=>want.push({n,s:LIST[i].slots[k],mut:LIST[i].mut,name:LIST[i].name})));
  const next=Array(50).fill(null),used=new Set(),from=new Map();
- const same=(t,m)=>cells50[m-1]&&cells50[m-1].bee===t.s.bee,worth=(t,h)=>(t.s.g&&h.g?4:0)+(t.mut&&h.m===t.mut?2:0)+(h.g?1:0)+(h.lv||1)/100;
- const take=(t,m)=>{used.add(m);from.set(t.n,m)};
- want.forEach(t=>{const h=cells50[t.n-1];if(same(t,t.n)&&(!t.s.g||h.g)&&(!t.mut||h.m===t.mut))take(t,t.n)});
- for(const inPlace of[true,false])want.forEach(t=>{if(from.has(t.n))return;
-  let pick=null;for(let m=1;m<=50;m++){if(used.has(m)||!same(t,m)||(inPlace&&m!==t.n))continue;if(!pick||worth(t,cells50[m-1])>worth(t,cells50[pick-1]))pick=m}
-  if(pick)take(t,pick)});
+ /* Use your best copies of each bee (the same ones changes() counts): gifted ones in gifted places first, and a new
+    bee goes in a gifted place before one you'd have to gift. A bee already in its place stays there. */
+ for(const name of new Set(want.map(t=>t.s.bee))){const ts=want.filter(t=>t.s.bee===name),mine=[];for(let m=1;m<=50;m++)if(cells50[m-1]&&cells50[m-1].bee===name)mine.push(m);
+  mine.sort((a,b)=>worthKeeping(cells50[b-1])-worthKeeping(cells50[a-1])).splice(ts.length);
+  for(const[isG,toG]of[[true,true],[true,false],[false,false],[false,true]])for(const inPlace of[true,false])ts.forEach(t=>{if(from.has(t.n)||t.s.g!==toG)return;
+   const fit=mine.filter(m=>!used.has(m)&&!!cells50[m-1].g===isG&&(!inPlace||m===t.n)),pick=fit.find(m=>t.mut&&cells50[m-1].m===t.mut)||fit[0];
+   if(pick){used.add(pick);from.set(t.n,pick)}})}
  const added=[],gifted=[],mutated=[];
  want.forEach(t=>{const m=from.get(t.n);let b;
   if(m){b={...cells50[m-1]};if(t.s.g&&!b.g){b.g=true;gifted.push(b.bee)}if(t.mut&&b.m!==t.mut){setMut(b,t.mut);mutated.push(b.bee+" ("+t.mut+")")}}
@@ -1172,11 +1188,22 @@ function goalList(){found=null;$("optout").innerHTML="";keepGoals();
   <span class="order"><button type="button" data-o="up" aria-label="Higher priority" ${k?"":"disabled"}>▲</button><button type="button" data-o="down" aria-label="Lower priority" ${k<goals.length-1?"":"disabled"}>▼</button></span>
   <button type="button" data-o="del" class="danger" aria-label="Remove ${LIST[g.i].name}">✕</button></li>`).join("")||empty(comboPic(),"No combos picked","Tap the ones you want in the list above.");
  $("optrun").disabled=!goals.length;suggest()}
+const total=o=>Object.values(o).reduce((a,v)=>a+v,0);
+/* What picking this combo adds to your shopping list, on top of the other picks. */
+function cost(i){const others=goals.map(g=>g.i).filter(x=>x!==i),ids=[...others,i];
+ if(eventClash(ids))return{no:"Needs a second copy of an event bee"};
+ if(ids.reduce((a,x)=>a+LIST[x].slots.length,0)>owned)return{no:"No room left with your other picks"};
+ const a=changes(ids,hive,owned),b=changes(others,hive,owned),d={get:beyond(a.get,b.get),gift:beyond(a.gift,b.gift),lose:beyond(a.lose,b.lose)};
+ return d}
+function costLine(c){if(c.no)return`<span class="cost"><em class="no">${c.no}</em></span>`;
+ const row=(cls,label,list)=>list.length?`<span class="cost ${cls}"><em>${label}</em>${list.map(([k,v])=>{const g=k.endsWith("*"),b=g?k.slice(0,-1):k;
+  return`<span class="need"><svg viewBox="-30 -28 60 56" aria-hidden="true">${face(b,0,0,27,g)}${marks(0,0,27,g,"","",{bee:b},true)}</svg>${v>1?v+"× ":""}${g?"gifted ":""}${b}</span>`}).join("")}</span>`:"";
+ return row("get","Add",c.get)+row("get","Gift",c.gift)+row("lose","Remove",c.lose)||`<span class="cost get"><em>No bees added or removed</em></span>`}
+
 /* Every combo, so you can pick by what it does without knowing its name; the ones your hive is closest to come first. */
-function toGet(i){const have={};hive.forEach(h=>{if(h)have[h.bee]=(have[h.bee]||0)+1});return LIST[i].slots.filter(s=>have[s.bee]?!have[s.bee]--:true).length}
 function suggest(){const q=$("optsearch").value.trim().toLowerCase(),picked=new Set(goals.map(g=>g.i)),box=$("optfind"),top=box.scrollTop;
- box.innerHTML=LIST.map((c,i)=>({c,i,miss:toGet(i)})).filter(({c})=>!q||(c.name+" "+c.fx+" "+c.slots.map(s=>s.bee).join(" ")+" "+c.mut).toLowerCase().includes(q)).sort((a,b)=>a.miss-b.miss)
-  .map(({c,i,miss})=>`<li><button type="button" data-add="${i}" aria-pressed="${picked.has(i)}">${shape(i)}<span class="what"><b>${c.fx}</b><small>${c.name} · <em class="${miss?"":"have"}">${miss?miss+" bee"+(miss>1?"s":"")+" to get":"you have the bees"}</em></small>${needs(i)}</span><span class="tick" aria-hidden="true">${picked.has(i)?"✓":"+"}</span></button></li>`).join("")||`<li class="nomatch">Nothing matches.</li>`;
+ box.innerHTML=LIST.map((c,i)=>({c,i,cost:cost(i),alone:changes([i],hive,owned).get})).filter(({c})=>!q||(c.name+" "+c.fx+" "+c.slots.map(s=>s.bee).join(" ")+" "+c.mut).toLowerCase().includes(q)).sort((a,b)=>total(a.alone)-total(b.alone))
+  .map(({c,i,cost})=>`<li><button type="button" data-add="${i}" aria-pressed="${picked.has(i)}">${shape(i)}<span class="what"><b>${c.fx}</b><small>${c.name}</small>${needs(i)}</span><span class="tick" aria-hidden="true">${picked.has(i)?"✓":"+"}</span>${costLine(cost)}</button></li>`).join("")||`<li class="nomatch">Nothing matches.</li>`;
  box.scrollTop=top}
 
 /* a small drawing of the suggested hive, with the combos outlined */
