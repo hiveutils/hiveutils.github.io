@@ -25,3 +25,5 @@ ranges from [BSS Calculator](https://beeswarmsimulatorcalculator.net/database/be
 combos match [Hive Combos](https://hive-combos.netlify.app).
 
 Maintained by GrandDom.
+
+If HiveUtils is useful to you, you can [leave a tip on Ko-fi](https://ko-fi.com/granddom).
