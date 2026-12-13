@@ -507,47 +507,47 @@ button.amslot,button.amslot:hover:not(:disabled){flex:none;width:clamp(32px,6.4v
 .amslot img{display:block;width:100%;height:100%;pointer-events:none}
 .amslot.empty img{filter:grayscale(1);opacity:.35}
 .amslot:hover img{opacity:1;filter:brightness(1.15)}
-/* one fixed height, so the tabs stay put and only what is under them scrolls; text isn't selectable, like the rest of the site */
+/* The window is layered like the Bees tab: window, tab strip, then wells holding raised tiles.
+   It keeps one height, so the tabs stay put and only what is under them scrolls. */
 dialog{-webkit-user-select:none;user-select:none}
-#amdlg{height:min(640px,calc(100dvh - 16px));max-height:none;overflow:hidden}
+#amdlg{height:min(660px,calc(100dvh - 16px));max-height:none;overflow:hidden;padding:0}
 #amdlg[open]{display:flex;flex-direction:column}
-#amtabs{display:flex;gap:6px;margin:6px 0 10px}#amtabs button{flex:1}
-#amtabs button.on{background:#ffb000;border-color:#a87300}
-#ambody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:3px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
-#amtypes{display:flex;justify-content:space-between;gap:4px;margin-bottom:10px}
-#amtypes .amslot{flex:0 1 52px;min-width:0;width:auto;height:auto;aspect-ratio:1}
-#amtypes .amslot.on{box-shadow:0 0 0 3px var(--honey)}
-.amtiers{display:flex;gap:4px;margin-bottom:10px}
-.amtiers button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 1px;font-size:11px}
+#amdlg .dhead{padding:10px 12px 4px;margin:0}
+#amtabs{flex:none;margin:0}
+#ambody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+#amdlg .well>h4{display:flex;justify-content:space-between;gap:8px}
+#amdlg .well>h4 small{font-size:12px}
+#amtypes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#amtypes .amslot,#amtypes .amslot:hover:not(:disabled){width:auto;height:auto;border-radius:9px;border:2px solid var(--line);border-bottom-width:4px;background:var(--tile);background-image:var(--grit)!important;padding:3px}
+#amtypes .amslot.on{background:#fff3c4;border-color:#c48800}
+#amtypes .amslot img{aspect-ratio:1;height:auto}
+.amtiers{display:flex;gap:4px}
+.amtiers button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 1px 2px;font-size:11px}
 .amtiers img{width:34px;height:34px}
-.amtiers button.on{background:#fff3c4;border-color:#c48800}
-.amempty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 0;text-align:center}
+.amempty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 0;text-align:center}
 .amempty img{width:80px;height:80px;filter:grayscale(1);opacity:.35}
-.amcard{margin-bottom:0}
-.amhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.amhead img{width:52px;height:52px}
-#amdlg .amcard .amhead h3{font:600 17px Fredoka,Nunito,"Segoe UI",system-ui,sans-serif}
-#amdlg .amcard h3+ul,#amdlg .amcard ul{margin:0}
-#amdlg .amcard ul+h3,#amdlg .amcard h3{display:flex;justify-content:space-between;gap:8px;margin:10px 4px 5px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#4f5b66}
-#amdlg .amcard .amhead h3{margin:0;text-transform:none;letter-spacing:0;color:var(--ink)}
-#amdlg ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:3px}
-#amdlg li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;padding:2px 9px;border-radius:8px;background:var(--tile);border:2px solid var(--line);font-size:13px}
-.amcard li.has{background:#fff3c4;border-color:#c48800;font-weight:700}
+#amdlg ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+#amdlg li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:2px 9px;border-radius:9px;background:var(--grit),var(--tile);border:2px solid var(--line);border-bottom-width:4px;font-size:13px;font-weight:700}
+#amdlg .amcard li:not(.has){font-weight:400}
+#amdlg .amcard li.has{background:#fff3c4;border-color:#c48800}
 .amcard label{flex:1;display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
 .amcard label i{width:15px;text-align:center;font-style:normal;color:#a87300}
 .amcard input{flex:none;width:15px;height:15px;accent-color:var(--honey)}
 .amcard li small{white-space:nowrap}
 .amcard li em{font-style:normal;font-weight:700}
 .amcard select{font-family:inherit;font-size:16px;font-weight:700;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:7px;padding:0 4px;cursor:pointer}
-.amcard button.danger{margin-top:10px;width:100%}
-#amexport{flex:none;margin-top:10px}#amexport:disabled{opacity:.5;cursor:default}
-#amerr:not(:empty){color:#b3261e;margin-top:6px}
-/* the picture that was just saved, sitting in a well like everything else on the site */
-.pvbox{display:flex;justify-content:center;padding:12px;margin:8px 0}
-.pvbox img{display:block;max-width:100%;max-height:min(58dvh,560px);border:3px solid var(--edge);border-radius:12px;box-shadow:0 8px 20px #0004;pointer-events:none}
-.pvnote{font-size:13px;color:var(--soft);text-align:center;margin-bottom:10px}
-#preview .dbtns button{flex:1}
+.amcard button.danger{width:100%}
+#amerr:not(:empty){color:#b3261e;padding:0 10px}
+#amexport{flex:none;margin:8px}#amexport:disabled{opacity:.5;cursor:default}
+/* the picture that was just saved: a raised tile in a well */
 #preview{width:min(640px,calc(100vw - 16px));max-height:calc(100dvh - 16px)}
+.pvwell{margin:8px 0 10px}
+.pvwell>h4 b{text-transform:none;letter-spacing:0}
+.pvbox{display:flex;justify-content:center;background:none;box-shadow:none;padding:0;margin:0}
+.pvbox img{display:block;max-width:100%;max-height:min(58dvh,560px);background:var(--tile);border:2px solid var(--line);border-bottom-width:4px;border-radius:9px;padding:4px;pointer-events:none}
+#preview .dbtns button{flex:1}
+/* a group that has all it can hold greys the rest */
+#amdlg .amcard li.off{opacity:.45}.amcard li.off label{cursor:default}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTE3IDRoMzBsMTUuNSAyOEw0NyA2MEgxN0wxLjUgMzJ6IiBmaWxsPSIjZmZiMDAwIiBzdHJva2U9IiMxYjJhMzUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE5LjUgOWgyNWwxMi44IDIzLTEyLjggMjNoLTI1TDYuNzAwIDMyeiIgZmlsbD0iI2ZmZDUwOSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKDQ1IDMyIDMyKSIgZmlsbD0iIzFiMmEzNSI+PHJlY3QgeD0iMjciIHk9IjI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMjgiIHJ4PSI1Ii8+PHBhdGggZD0iTTI2IDEwLjYwMEExMiAxMiAwIDEgMCAzOCAxMC42MDBWMjBsLTYgMy41MDAtNi0zLjUwMHoiLz48cGF0aCBkPSJNMjcgMzdoMTB2NEgyN3pNMjcgNDVoMTB2NEgyN3oiIGZpbGw9IiNmZmYiLz48L2c+PC9zdmc+" class="logo" alt="" width="40" height="40"><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button><span class="sep"></span><button id="myhives">My hives</button><button id="export" class="main">Share</button><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
@@ -565,8 +565,8 @@ dialog{-webkit-user-select:none;user-select:none}
 <aside id="activewin" class="window"><div class="tabs"><button data-rtab="active" class="on">Combos <span class="count" id="acount">0</span></button><button data-rtab="bonuses">Bonuses <span class="count" id="bcount">0</span></button><button data-rtab="abils">Abilities <span class="count" id="abcount">0</span></button><button data-rtab="curmuts">Mutations <span class="count" id="mcount">0</span></button><button data-rtab="curequips">Beequips <span class="count" id="qcount">0</span></button><button class="x" data-close aria-label="Close">✕</button><button class="fold" data-fold="right" aria-label="Collapse or expand the combos panel"></button></div><input id="rsearch" type="search" autocomplete="off"><ul class="scroll" id="active"></ul><ul class="scroll" id="bonuses" hidden></ul><ul class="scroll" id="abils" hidden></ul><ul class="scroll" id="curmuts" hidden></ul><ul class="scroll" id="curequips" hidden></ul></aside>
 </main>
 <nav id="dock" aria-label="Panels"><button type="button" id="openopt3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><button data-open="bees"><span class="lbl">Bees</span></button><button data-open="combos"><span class="lbl">Combos</span></button><button data-open="muts"><span class="lbl">Mutations</span></button><button data-open="equips"><span class="lbl">Beequips</span></button><button data-open="decor"><span class="lbl">Stickers</span></button><button data-open="active"><span class="lbl">In hive</span><span id="dcount">0</span></button></nav><div id="scrim"></div><div id="toast" role="status" aria-live="polite"></div>
-<dialog id="amdlg" aria-labelledby="amtitle" tabindex="-1"><div class="dhead"><h2 id="amtitle">Amulets</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="amtabs" role="tablist"><button type="button" role="tab" data-view="one">Amulet</button><button type="button" role="tab" data-view="all">All stats</button></div><div id="ambody"><div id="amone"><div id="amtypes"></div><div id="amcard"></div></div><div id="amtotals"></div></div><p id="amerr" role="alert"></p><button type="button" id="amexport" class="main">Export amulets</button></dialog>
-<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="preview" aria-labelledby="pvtitle" tabindex="-1"><div class="dhead"><h2 id="pvtitle">Picture saved</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div class="pvbox well"><img id="pvimg" alt=""></div><p class="pvnote">Saved to your downloads as <b id="pvfile"></b></p><div class="dbtns"><button id="pvsave">Save again</button><button id="pvok" class="main">Done</button></div></dialog><dialog id="share" aria-labelledby="sharetitle" tabindex="-1"><div class="dhead"><h2 id="sharetitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="sharetext"></p><div class="only-export"><h3>Link</h3><div class="saverow"><input id="linkbox" readonly aria-label="Link to this hive"><button id="copylink" class="main">Copy link</button></div><div class="dsec"><div><h3>Picture</h3><small>A PNG of your hive</small></div><button id="picture">Save picture</button></div><h3 class="codehead">Hive code</h3></div><textarea id="code" rows="4" spellcheck="false" aria-label="Hive code"></textarea><p id="shareerr" role="alert"></p><input type="file" id="file" accept=".txt,text/plain" hidden><div class="dbtns only-export"><button id="save">Save as file</button><button id="copy">Copy code</button></div><div class="dbtns only-import"><button id="back">Back</button><span class="grow"></span><button id="pickfile">Choose file</button><button id="apply" class="main">Import hive</button></div></dialog><dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button></dialog><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
+<dialog id="amdlg" aria-labelledby="amtitle" tabindex="-1"><div class="dhead"><h2 id="amtitle">Amulets</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="amtabs" class="tabs" role="tablist"><button type="button" role="tab" data-view="one">Amulet</button><button type="button" role="tab" data-view="all">All stats</button></div><div id="ambody"><div id="amone"><section class="well"><h4>Amulets</h4><div id="amtypes"></div></section><div id="amcard"></div></div><div id="amtotals"></div></div><p id="amerr" role="alert"></p><button type="button" id="amexport" class="main">Export amulets</button></dialog>
+<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="preview" aria-labelledby="pvtitle" tabindex="-1"><div class="dhead"><h2 id="pvtitle">Picture saved</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><section class="well pvwell"><h4>Saved to your downloads as <b id="pvfile"></b></h4><div class="pvbox"><img id="pvimg" alt=""></div></section><div class="dbtns"><button id="pvsave">Save again</button><button id="pvok" class="main">Done</button></div></dialog><dialog id="share" aria-labelledby="sharetitle" tabindex="-1"><div class="dhead"><h2 id="sharetitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="sharetext"></p><div class="only-export"><h3>Link</h3><div class="saverow"><input id="linkbox" readonly aria-label="Link to this hive"><button id="copylink" class="main">Copy link</button></div><div class="dsec"><div><h3>Picture</h3><small>A PNG of your hive</small></div><button id="picture">Save picture</button></div><h3 class="codehead">Hive code</h3></div><textarea id="code" rows="4" spellcheck="false" aria-label="Hive code"></textarea><p id="shareerr" role="alert"></p><input type="file" id="file" accept=".txt,text/plain" hidden><div class="dbtns only-export"><button id="save">Save as file</button><button id="copy">Copy code</button></div><div class="dbtns only-import"><button id="back">Back</button><span class="grow"></span><button id="pickfile">Choose file</button><button id="apply" class="main">Import hive</button></div></dialog><dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button></dialog><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
 <script>
 const ICONS="Bucko,Precise,Looker,Brave,Exhausted,Vector,Honey,Hasty,Shocked,Rage,Frosty,Bear,Ninja,Spicy,Digital,Bomber,Rascal,Crimson,Fire,Cool,Riley,Tadpole,Bubble,Baby,Demon,Rad,Windy,Buoyant,Stubborn,Gummy,Vicious,Diamond,Carpenter,Festive,Fuzzy,Puppy,Demo,Cobalt,Tabby,Photon,Commander,Shy,Lion,Music,Basic,Bumble";
 const COMBOS=`Battle Momentum|Haste grants +2% Bee Attack Speed per stack||Hasty.1.1,Ninja.1.2,Lion.1.3
@@ -1273,37 +1273,42 @@ function drawRack(){$("rack").innerHTML=`<b>Amulets</b>`+AMTYPES.map(t=>amSlot(t
 function amStat(a,i,j){const g=a.groups[i],id=g[2][j],[name,,values]=AMSTATS[id],key=i+"-"+j,p=amPicks[a.k]||{},sure=amSure(g),has=sure||key in p;
  const full=g[2].filter((_,n)=>i+"-"+n in p).length>=g[1],val=p[key]??amTop(id),range=values.length>1?`${amVal(id,values[0])} to ${amVal(id,values.at(-1))}`:amVal(id,values[0]);
  const right=!has?`<small>${range}</small>`:values.length>1?`<select data-val="${key}" aria-label="${name} amount">${[...values].reverse().map(v=>`<option value="${v}"${v===val?" selected":""}>${amVal(id,v)}</option>`).join("")}</select>`:`<em>${amVal(id,values[0])}</em>`;
- return`<li class="${has?"has":""}"><label>${sure?`<i aria-hidden="true">★</i>`:`<input type="checkbox" data-pick="${key}"${has?" checked":""}${!has&&full&&g[1]>1?" disabled":""}>`}<span>${name}</span></label>${right}</li>`}
+ return`<li class="${has?"has":full?"off":""}"><label>${sure?`<i aria-hidden="true">★</i>`:`<input type="checkbox" data-pick="${key}"${has?" checked":""}${!has&&full?" disabled":""}>`}<span>${name}</span></label>${right}</li>`}
+const amWell=(title,body,note="")=>`<section class="well"><h4>${title}${note?`<small>${note}</small>`:""}</h4>${body}</section>`;
 function amCard(){const tiers=tiersOf(amType),k=amOn[amType],a=k&&AMU[k];
- const pick=tiers.length>1?`<div class="amtiers">${tiers.map(t=>`<button type="button" data-tier="${t.k}" class="${t.k===k?"on":""}" title="${t.name}"><img src="${amPic(t.k)}" alt=""><span>${t.tier}</span></button>`).join("")}</div>`:"";
- if(!a)return pick+`<div class="amempty"><img src="${amPic(tiers[0].k)}" alt=""><p>No ${amType} Amulet equipped.</p>${tiers.length>1?"<small>Choose a tier above to equip one.</small>":`<button type="button" class="main" data-tier="${tiers[0].k}">Equip</button>`}</div>`;
+ const pick=tiers.length>1?amWell("Tier",`<div class="amtiers">${tiers.map(t=>`<button type="button" data-tier="${t.k}" class="${t.k===k?"on":""}" title="${t.name}"><img src="${amPic(t.k)}" alt=""><span>${t.tier}</span></button>`).join("")}</div>`):"";
+ if(!a)return pick+amWell(`${amType} Amulet`,`<div class="amempty"><img src="${amPic(tiers[0].k)}" alt=""><p>Not equipped.</p>${tiers.length>1?"<small>Choose a tier above to equip one.</small>":`<button type="button" class="main" data-tier="${tiers[0].k}">Equip</button>`}</div>`);
  const p=amPicks[k]||{},sure=[],rest=[];
  a.groups.forEach((g,i)=>{if(amSure(g))return sure.push(amStat(a,i,0));const[fewest,most,ids]=g,n=ids.filter((_,j)=>i+"-"+j in p).length,passive=AMSTATS[ids[0]][1]==="p";
   const head=(fewest===most?`Pick ${most}`:fewest?`Pick ${fewest} or ${most}`:ids.length===1?"May also have":`May have up to ${most}`)+(passive?most>1?" passives":" passive":"");
-  rest.push(`<h3>${head}<small>${n} of ${most}</small></h3><ul>${ids.map((_,j)=>amStat(a,i,j)).join("")}</ul>`)});
- return pick+`<div class="amcard well"><div class="amhead"><img src="${amPic(k)}" alt=""><h3>${a.name}</h3></div>${sure.length?`<ul>${sure.join("")}</ul>`:""}${rest.join("")}<button type="button" class="danger" data-off>Remove amulet</button></div>`}
+  rest.push(amWell(head,`<ul>${ids.map((_,j)=>amStat(a,i,j)).join("")}</ul>`,`${n} of ${most}`))});
+ return pick+`<div class="amcard">${sure.length?amWell(a.name,`<ul>${sure.join("")}</ul>`,"Always"):""}${rest.join("")}<button type="button" class="danger" data-off>Remove amulet</button></div>`}
 function amTotals(){const sum=new Map(),passives=new Set();
  amWorn().forEach(k=>amRolls(k,amPicks[k]).forEach(([id,v])=>{const[name,f]=AMSTATS[id];if(f==="p")return passives.add(name);const key=name+"|"+f,old=sum.get(key);sum.set(key,{id,name,v:old?f==="x"?old.v*v:old.v+v:v})}));
  if(!amWorn().length)return`<div class="amempty"><p>No amulets equipped yet.</p><small>Equip one and its stats add up here.</small></div>`;
- const well=(title,rows)=>rows.length?`<div class="well"><h4>${title}</h4><ul>${rows.join("")}</ul></div>`:"";
+ const well=(title,rows)=>rows.length?amWell(title,`<ul>${rows.join("")}</ul>`):"";
  return well("All your amulets together",[...sum.values()].map(({id,name,v})=>`<li><span>${name}</span><b>${amVal(id,Math.round(v*1000)/1000)}</b></li>`))+well("Passives",[...passives].map(n=>`<li><span>${n}</span></li>`))}
 function amDraw(){const one=amView==="one";document.querySelectorAll("#amtabs button").forEach(b=>{const on=b.dataset.view===amView;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
  $("amone").hidden=!one;$("amtotals").hidden=one;$("amtypes").innerHTML=AMTYPES.map(t=>amSlot(t,"data-type",t===amType)).join("");$("amcard").innerHTML=amCard();$("amtotals").innerHTML=amTotals();$("amexport").disabled=!amWorn().length;$("amerr").textContent=""}
-/* The export is a picture of each equipped amulet and what it holds, drawn to look like the site's own windows. */
-async function amPicture(){const worn=amWorn(),W=340,GAP=16,HEAD=72,ROW=32,TOP=64,FOOT=36,cols=Math.min(worn.length,3);
+/* The export is a picture of each equipped amulet, layered like the site: a window, a well for each amulet, raised tiles inside. */
+async function amPicture(){const worn=amWorn(),W=324,GAP=10,EDGE=14,HEAD=58,ROW=34,TOP=EDGE+50,FOOT=36,cols=Math.min(worn.length,3);
  const pics=await Promise.all(worn.map(k=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=amPic(k)})));
  await Promise.all(["600 20px Fredoka","700 14px Nunito"].map(f=>document.fonts.load(f)));
  const cards=worn.map((k,i)=>({k,pic:pics[i],rows:amRolls(k,amPicks[k]).map(([id,v])=>[AMSTATS[id][0],amVal(id,v)||"Passive"])}));
- /* each card goes under whichever column is shortest so far */
- const high=Array(cols).fill(TOP);cards.sort((a,b)=>b.rows.length-a.rows.length).forEach(c=>{const n=high.indexOf(Math.min(...high));c.x=GAP+n*(W+GAP);c.y=high[n];c.h=HEAD+Math.max(c.rows.length,1)*ROW+8;high[n]+=c.h+GAP});
- const width=GAP+cols*(W+GAP),height=Math.max(...high)+FOOT,cv=document.createElement("canvas"),g=cv.getContext("2d");cv.width=width*2;cv.height=height*2;g.scale(2,2);
+ /* each well goes under whichever column is shortest so far */
+ const high=Array(cols).fill(TOP);cards.sort((a,b)=>b.rows.length-a.rows.length).forEach(c=>{const n=high.indexOf(Math.min(...high));c.x=EDGE+GAP+n*(W+GAP);c.y=high[n];c.h=HEAD+Math.max(c.rows.length,1)*ROW+4;high[n]+=c.h+GAP});
+ const width=2*EDGE+GAP+cols*(W+GAP),bottom=Math.max(...high),height=bottom+EDGE+FOOT,cv=document.createElement("canvas"),g=cv.getContext("2d");cv.width=width*2;cv.height=height*2;g.scale(2,2);
  const box=(x,y,w,h,r,fill,line,thick=2)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(line){g.lineWidth=thick;g.strokeStyle=line;g.stroke()}};
+ /* a tile stands up from its well: a thicker lower edge */
+ const tile=(x,y,w,h)=>{box(x,y,w,h,9,"#9da5ae");box(x+2,y+2,w-4,h-6,7,"#e4e8ec")};
  const text=(t,x,y,size,weight,fill,align="left",max)=>{g.font=`${weight} ${size}px ${weight==="600"?"Fredoka":"Nunito"},"Segoe UI",sans-serif`;g.fillStyle=fill;g.textAlign=align;g.textBaseline="middle";g.fillText(t,x,y,max)};
  g.fillStyle="#f5bb33";g.fillRect(0,0,width,height);
- box(GAP,12,width-GAP*2,40,12,"#cfd4da","#7e8790",3);text("My amulets",width/2,33,20,"600","#1b2a35","center");
- cards.forEach(c=>{box(c.x,c.y,W,c.h,12,"#cfd4da","#7e8790",3);g.drawImage(c.pic,c.x+10,c.y+10,52,52);text(AMU[c.k].name,c.x+72,c.y+37,18,"600","#1b2a35","left",W-82);
+ box(EDGE,EDGE,width-EDGE*2,bottom-EDGE,14,"#cfd4da","#7e8790",3);text("My amulets",width/2,EDGE+27,21,"600","#1b2a35","center");
+ cards.forEach(c=>{box(c.x,c.y,W,c.h,10,"#bcc3ca","#0000001a",1);
+  const shade=g.createLinearGradient(0,c.y,0,c.y+7);shade.addColorStop(0,"#0000002e");shade.addColorStop(1,"#0000");box(c.x,c.y,W,10,[10,10,0,0],shade);
+  tile(c.x+6,c.y+7,W-12,HEAD-10);g.drawImage(c.pic,c.x+13,c.y+11,38,38);text(AMU[c.k].name,c.x+60,c.y+30,17,"600","#1b2a35","left",W-74);
   if(!c.rows.length)text("No stats picked",c.x+18,c.y+HEAD+ROW/2,13,"700","#4a5864");
-  c.rows.forEach(([name,val],i)=>{const y=c.y+HEAD+i*ROW;box(c.x+9,y,W-18,ROW-4,8,"#e4e8ec","#9da5ae");text(name,c.x+19,y+ROW/2-1,13.5,"700","#1b2a35","left",W-130);text(val,c.x+W-19,y+ROW/2-1,14,"700",val==="Passive"?"#8a5a00":"#1b2a35","right")})});
+  c.rows.forEach(([name,val],i)=>{const y=c.y+HEAD+i*ROW;tile(c.x+6,y,W-12,ROW-3);text(name,c.x+16,y+ROW/2-3,13.5,"700","#1b2a35","left",W-124);text(val,c.x+W-16,y+ROW/2-3,14,"700",val==="Passive"?"#8a5a00":"#1b2a35","right")})});
  g.fillStyle="#1b2a35";g.fillRect(0,height-FOOT,width,FOOT);text("hiveutils.github.io",width/2,height-FOOT/2,18,"600","#fff","center");
  return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(),"image/png"))}
 $("amexport").onclick=()=>amPicture().then(b=>showPicture(b,"my-amulets.png","Your amulets picture"),()=>$("amerr").textContent="Couldn't make the picture in this browser.");
@@ -1315,7 +1320,7 @@ $("amdlg").addEventListener("click",e=>{const b=e.target.closest("[data-view],[d
 $("amdlg").addEventListener("change",e=>{const t=e.target,key=t.dataset.pick||t.dataset.val,k=amOn[amType];if(!key||!k)return;
  const[i,j]=key.split("-"),g=AMU[k].groups[i],p=amPicks[k]||={};
  if(t.dataset.val)p[key]=+t.value;
- else if(t.checked){if(g[1]===1)g[2].forEach((_,n)=>delete p[i+"-"+n]);p[key]=amTop(g[2][j])}
+ else if(t.checked){p[key]=amTop(g[2][j])}
  else delete p[key];
  const at=t.dataset.pick?"pick":"val";saveAmulets();$("amdlg").querySelector(`[data-${at}="${key}"]`)?.focus()});
 drawRack();
