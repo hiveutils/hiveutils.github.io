@@ -590,6 +590,24 @@ dialog{-webkit-user-select:none;user-select:none}
 /* are you sure? */
 #ask{width:min(360px,calc(100vw - 32px))}#ask h2{overflow-wrap:anywhere}#ask p{margin:4px 0 14px}
 .askbtns{display:flex;gap:8px}.askbtns button{flex:1}#askyes{background:#b3261e;border-color:#7d1a15;color:#fff}
+/* the tutorial acting it out on the real interface: dimming, then what is being used, then the card and the pointer */
+body.touring #tour[open]{display:contents}
+#tourshield{position:fixed;inset:0;z-index:30}
+body.touring #spot{z-index:30}body.touring #tourline{z-index:31}
+body.touring .demoup{z-index:32!important;pointer-events:none}
+body.touring .demoup:not(dialog):not(#menu):not(#tools):not(#activewin){position:relative}
+body.touring dialog[open]:not(#tour){position:fixed;inset:0;margin:auto;height:fit-content}
+body.touring dialog#optim[open]{max-height:calc(100dvh - 230px);margin:8px auto auto}
+body.touring dialog#amdlg[open]{height:min(660px,calc(100dvh - 16px))}
+@media(max-width:1100px){body.touring dialog[open]:not(#tour){margin:8px auto auto}
+body.touring dialog#amdlg[open],body.touring dialog#optim[open]{height:calc(100dvh - 240px)}}
+body.touring #lines{z-index:33}body.touring #tourcard{z-index:34}
+#tournote{display:block;margin:-6px 0 10px;font-size:12px;opacity:.75}
+#demo{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+.dhand{position:absolute;left:0;top:0;width:0;height:0;z-index:1}
+.dhand svg{position:absolute;left:-4px;top:-3px;width:30px;height:30px;fill:#fff;stroke:#1b2a35;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 3px 3px #0008)}
+.dhand.tap::after{content:"";position:absolute;left:-16px;top:-16px;width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:#ffffff66;box-shadow:0 2px 8px #0009}
+.dripple{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:4px solid var(--honey)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTE3IDRoMzBsMTUuNSAyOEw0NyA2MEgxN0wxLjUgMzJ6IiBmaWxsPSIjZmZiMDAwIiBzdHJva2U9IiMxYjJhMzUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE5LjUgOWgyNWwxMi44IDIzLTEyLjggMjNoLTI1TDYuNzAwIDMyeiIgZmlsbD0iI2ZmZDUwOSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKDQ1IDMyIDMyKSIgZmlsbD0iIzFiMmEzNSI+PHJlY3QgeD0iMjciIHk9IjI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMjgiIHJ4PSI1Ii8+PHBhdGggZD0iTTI2IDEwLjYwMEExMiAxMiAwIDEgMCAzOCAxMC42MDBWMjBsLTYgMy41MDAtNi0zLjUwMHoiLz48cGF0aCBkPSJNMjcgMzdoMTB2NEgyN3pNMjcgNDVoMTB2NEgyN3oiIGZpbGw9IiNmZmYiLz48L2c+PC9zdmc+" class="logo" alt="" width="40" height="40"><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button><span class="sep"></span><button id="myhives">My hives</button><button id="export" class="main">Share</button><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
@@ -607,7 +625,7 @@ dialog{-webkit-user-select:none;user-select:none}
 <aside id="activewin" class="window"><div class="tabs"><button data-rtab="active" class="on">Combos <span class="count" id="acount">0</span></button><button data-rtab="bonuses">Bonuses <span class="count" id="bcount">0</span></button><button data-rtab="abils">Abilities <span class="count" id="abcount">0</span></button><button data-rtab="curmuts">Mutations <span class="count" id="mcount">0</span></button><button data-rtab="curequips">Beequips <span class="count" id="qcount">0</span></button><button class="x" data-close aria-label="Close">✕</button><button class="fold" data-fold="right" aria-label="Collapse or expand the combos panel"></button></div><input id="rsearch" type="search" autocomplete="off"><ul class="scroll" id="active"></ul><ul class="scroll" id="bonuses" hidden></ul><ul class="scroll" id="abils" hidden></ul><ul class="scroll" id="curmuts" hidden></ul><ul class="scroll" id="curequips" hidden></ul></aside>
 </main>
 <nav id="dock" aria-label="Panels"><button type="button" id="openopt3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><button data-open="bees"><span class="lbl">Bees</span></button><button data-open="combos"><span class="lbl">Combos</span></button><button data-open="muts"><span class="lbl">Mutations</span></button><button data-open="equips"><span class="lbl">Beequips</span></button><button data-open="decor"><span class="lbl">Stickers</span></button><button data-open="active"><span class="lbl">Stats</span><span id="dcount">0</span></button></nav><div id="scrim"></div><div id="toast" role="status" aria-live="polite"></div>
-<dialog id="tour" aria-labelledby="tourtitle"><div id="spot" aria-hidden="true"></div><svg id="tourline" class="leaders" aria-hidden="true"></svg><div id="tourcard"><div class="dhead"><h2 id="tourtitle"></h2><button class="xbtn" aria-label="Close tutorial">&#10005;</button></div><p id="tourtext"></p><div class="dbtns"><small id="tourstep"></small><span class="grow"></span><button type="button" id="tourback">Back</button><button type="button" id="tournext" class="main">Next</button></div></div></dialog>
+<dialog id="tour" aria-labelledby="tourtitle"><div id="tourshield" aria-hidden="true"></div><div id="spot" aria-hidden="true"></div><svg id="tourline" class="leaders" aria-hidden="true"></svg><div id="demo" aria-hidden="true"></div><div id="tourcard"><div class="dhead"><h2 id="tourtitle"></h2><button class="xbtn" aria-label="Close tutorial">&#10005;</button></div><p id="tourtext"></p><small id="tournote">On a practice hive. Yours comes back after.</small><div class="dbtns"><small id="tourstep"></small><span class="grow"></span><button type="button" id="tourback">Back</button><button type="button" id="tournext" class="main">Next</button></div></div></dialog>
 <dialog id="amdlg" aria-labelledby="amtitle" tabindex="-1"><div class="dhead"><h2 id="amtitle">Amulets</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="amtabs" class="tabs" role="tablist"><button type="button" role="tab" data-view="one">Amulet</button><button type="button" role="tab" data-view="all">All stats</button></div><div id="ambody"><div id="amone"><section class="well"><h4>Amulets</h4><div id="amtypes"></div></section><div id="amcard"></div></div><div id="amtotals"></div></div><p id="amerr" role="alert"></p><button type="button" id="amexport" class="main">Export amulets</button></dialog>
 <dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="preview" aria-labelledby="pvtitle" tabindex="-1"><div class="dhead"><h2 id="pvtitle">Picture saved</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><section class="well pvwell"><h4>Saved to your downloads as <b id="pvfile"></b></h4><div class="pvbox"><img id="pvimg" alt=""></div></section><div class="dbtns"><button id="pvsave">Save again</button><button id="pvok" class="main">Done</button></div></dialog><dialog id="share" aria-labelledby="sharetitle" tabindex="-1"><div class="dhead"><h2 id="sharetitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="sharetext"></p><div class="only-export"><h3>Link</h3><div class="saverow"><input id="linkbox" readonly aria-label="Link to this hive"><button id="copylink" class="main">Copy link</button></div><div class="dsec"><div><h3>Picture</h3><small>A PNG of your hive</small></div><button id="picture">Save picture</button></div><h3 class="codehead">Hive code</h3></div><textarea id="code" rows="4" spellcheck="false" aria-label="Hive code"></textarea><p id="shareerr" role="alert"></p><input type="file" id="file" accept=".txt,text/plain" hidden><div class="dbtns only-export"><button id="save">Save as file</button><button id="copy">Copy code</button></div><div class="dbtns only-import"><button id="back">Back</button><span class="grow"></span><button id="pickfile">Choose file</button><button id="apply" class="main">Import hive</button></div></dialog><dialog id="ask" aria-labelledby="asktitle" aria-describedby="asktext"><div class="dhead"><h2 id="asktitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="asktext"></p><div class="askbtns"><button type="button" id="askno" autofocus>Cancel</button><button type="button" id="askyes"></button></div></dialog>
 <dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button></dialog><svg id="lines" class="leaders" aria-hidden="true"></svg><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
@@ -874,6 +892,8 @@ function borderGaps(P,color,R){let d="",c="";const w=R/17,ap=R*Math.sqrt(3)/2;
   d+=`<line ${at} stroke="rgb(25,25,25)" stroke-width="${6.2*w}"/>`;c+=`<line ${at} stroke="${color}" stroke-width="${4*w}"/>`}});
  return[d,c]}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+/* true while the tutorial is practising: the hive, amulets and optimizer list are not saved */
+let demoing=false;
 /* A new mutation or beequip starts without the old one's numbers. */
 const setMut=(b,m)=>{if((b.m||"")!==m){b.m=m;delete b.mv}},setEquip=(b,q)=>{if((b.q||"")!==q){b.q=q;delete b.ev;delete b.ex}};
 /* Why a beequip can't go on a bee, or "" if it can. Ability needs aren't tracked, so they are only shown. */
@@ -943,7 +963,7 @@ function all(){clean();ACT=best(matches(hive));OWN={};ACT.forEach((m,k)=>m.cells
  $("stats").innerHTML=`<div class="line"><strong>${bs.length}<small> / 50 bees</small></strong><span class="gcount">${wimg(STARURL)}${g} gifted</span></div><div class="meter" role="img" aria-label="${r} red, ${b} blue, ${nc} colourless"><i style="width:${r*2}%;background:var(--red)"></i><i style="width:${b*2}%;background:var(--blue)"></i><i style="width:${nc*2}%;background:#f4f6f8"></i></div><div class="line key"><span>${wimg(FLOWER.R,"fl")}${r} red</span><span>${wimg(FLOWER.B,"fl")}${b} blue</span><span>${wimg(FLOWER.W,"fl")}${nc} colourless</span></div>`;
  $("acount").textContent=$("dcount").textContent=ACT.length;
  $("active").innerHTML=ACT.map((m,k)=>`<li data-k="${k}">${shape(m.i)}<div><b>${LIST[m.i].name}</b><p>${LIST[m.i].fx}</p></div></li>`).join("")||empty(comboPic(),"No combos yet","Drag one from the Combos tab onto the hive.");
- bonuses();abilities();loadout();document.querySelectorAll("#bees [data-b],#menu [data-pick]").forEach(b=>b.classList.toggle("down",!!downAt(b.dataset.b||b.dataset.pick)));$("undo").disabled=!past.length;$("redo").disabled=!future.length;draw();hint();markCombos();try{localStorage.setItem("hive",JSON.stringify(hive))}catch(e){}}
+ bonuses();abilities();loadout();document.querySelectorAll("#bees [data-b],#menu [data-pick]").forEach(b=>b.classList.toggle("down",!!downAt(b.dataset.b||b.dataset.pick)));$("undo").disabled=!past.length;$("redo").disabled=!future.length;draw();hint();markCombos();if(!demoing)try{localStorage.setItem("hive",JSON.stringify(hive))}catch(e){}}
 function bonuses(){const got={};hive.forEach((h,k)=>{if(h&&h.g)(got[h.bee]=got[h.bee]||[]).push(k+1)});
  const list=Object.keys(RARITY).filter(b=>got[b]);$("bcount").textContent=list.length;
  $("bonuses").innerHTML=list.map(b=>`<li data-b="${b}"><svg viewBox="-30 -28 60 56">${face(b,0,0,27,true)}${marks(0,0,27,true,"")}</svg><div><b>${b}</b><p>${BONUS[b]}</p></div></li>`).join("")||empty(wimg(STARURL),"No hive bonuses yet","Add a gifted bee to the hive.")}
@@ -1326,7 +1346,7 @@ let amOn={},amPicks={},amType=AMTYPES[0],amView="one";
 try{const v=JSON.parse(localStorage.getItem("amulets"));amParse(v.picks).forEach(([k,p])=>amPicks[k]=p);v.on.forEach(k=>{if(Object.hasOwn(AMU,k))amOn[AMU[k].type]=k})}catch(e){}
 const amWorn=()=>AMTYPES.flatMap(t=>amOn[t]?[amOn[t]]:[]);
 const writeAmulets=()=>amText(amWorn().map(k=>[k,amPicks[k]||{}]));
-function saveAmulets(){try{localStorage.setItem("amulets",JSON.stringify({on:amWorn(),picks:amText(Object.entries(amPicks))}))}catch(e){}drawRack();if($("amdlg").open)amDraw()}
+function saveAmulets(){if(!demoing)try{localStorage.setItem("amulets",JSON.stringify({on:amWorn(),picks:amText(Object.entries(amPicks))}))}catch(e){}drawRack();if($("amdlg").open)amDraw()}
 /* a code that carries amulets brings them along; one without leaves yours alone */
 const useAmulets=next=>{if(next.amulets){amOn=next.amulets.on;Object.assign(amPicks,next.amulets.picks);saveAmulets()}};
 const amLine=([id,v])=>`${amVal(id,v)} ${AMSTATS[id][0]}`.trim();
@@ -1415,7 +1435,7 @@ $("pvok").onclick=()=>$("preview").close();
 $("export").onclick=()=>{if(!hive.some(Boolean))return toast("Add some bees first, then share");share("export")};$("back").onclick=()=>{$("share").close();$("myhives").click()};
 /* Both windows close from the corner button, Escape, or a press that starts and ends on the darkened page around them. */
 document.querySelectorAll("dialog").forEach(d=>{const outside=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};let from=false;
- d.addEventListener("pointerdown",e=>from=outside(e));d.addEventListener("click",e=>{if(from&&outside(e))d.close()});d.querySelector(".xbtn").onclick=()=>d.close()});
+ if(d.id!=="tour"){d.addEventListener("pointerdown",e=>from=outside(e));d.addEventListener("click",e=>{if(from&&outside(e))d.close()})}d.querySelector(".xbtn").onclick=()=>d.close()});
 $("import").onclick=()=>{$("hives").close();share("import")};
 function copy(text,done,c=$("code")){const ok=()=>{$("share").close();toast(done)},manual=()=>{c.value=text;c.select();if(document.execCommand("copy"))ok();else $("shareerr").textContent="Couldn't copy automatically. Press Ctrl+C or Cmd+C."};
  navigator.clipboard?navigator.clipboard.writeText(text).then(ok,manual):manual()}
@@ -1574,7 +1594,7 @@ function build(placed,cells50,slots,asGifted){
 /* ---- the screen ---- */
 let goals=[];try{goals=JSON.parse(localStorage.getItem("goals")||"[]").map(g=>({i:LIST.findIndex(c=>c.name===g.n),must:!!g.must})).filter(g=>g.i>=0)}catch(e){goals=[]}
 let found=null;
-const keepGoals=()=>{try{localStorage.setItem("goals",JSON.stringify(goals.map(g=>({n:LIST[g.i].name,must:g.must}))))}catch(e){}};
+const keepGoals=()=>{if(!demoing)try{localStorage.setItem("goals",JSON.stringify(goals.map(g=>({n:LIST[g.i].name,must:g.must}))))}catch(e){}};
 function goalList(){found=null;$("optout").innerHTML="";view("pick");keepGoals();
  $("optgoals").innerHTML=goals.map((g,k)=>`<li data-k="${k}"><span class="rank" title="Drag to reorder"><i aria-hidden="true">⠿</i>${k+1}</span>${shape(g.i)}<div class="what"><b>${LIST[g.i].name}</b><small>${LIST[g.i].fx}</small>${needs(g.i)}</div>
   <label class="must"><input type="checkbox" data-o="must" ${g.must?"checked":""}>Must</label>
@@ -1672,35 +1692,99 @@ $("optrun").onclick=()=>{const b=$("optrun");b.disabled=true;b.textContent="Work
 const go=v=>{view(v);$("optim").scrollTop=0};
 $("opttabs").onclick=e=>{const b=e.target.closest("[data-view]");if(b)go(b.dataset.view)};
 $("optout").onclick=e=>{if(e.target.id!=="optapply"||!found)return;snap();hive=found.next;$("optim").close();all();toast("Hive updated. Undo brings the old one back.")};
+/* The tutorial shows each step being done on the real interface: a pointer presses the real buttons, on a practice
+   hive. Nothing is saved while it runs (see `demoing`), and your own hive is put back afterwards. */
+const STILL=matchMedia("(prefers-reduced-motion:reduce)"),DEMOWINDOWS=["amdlg","share","optim"];
+let demoRun=0,mine=null,raised=[];
+function demoBegin(){mine={hive,goals,amOn,amPicks,past:past.slice(),future:future.slice()};demoing=true;
+ DEMOWINDOWS.forEach(id=>$(id).showModal=function(){this.show()});/* windows open beneath the tutorial's card */
+ [...document.body.children].forEach(c=>{if(c.id!=="tour")c.inert=true});document.body.classList.add("touring")}
+/* close whatever a step opened and start it again from an empty practice hive */
+function demoClear(){DEMOWINDOWS.forEach(id=>{if($(id).open)$(id).close()});raised.forEach(e=>e.classList.remove("demoup"));raised=[];drop();sheet();hi=null;
+ hive=Array(50).fill(null);goals=[];amOn={};amPicks={};all();panels();drawRack()}
+function demoStop(){demoRun++;$("demo").innerHTML=""}
+function demoEnd(){demoStop();if(!mine)return;demoClear();({hive,goals,amOn,amPicks}=mine);past.splice(0,past.length,...mine.past);future.splice(0,future.length,...mine.future);
+ DEMOWINDOWS.forEach(id=>delete $(id).showModal);[...document.body.children].forEach(c=>c.inert=false);document.body.classList.remove("touring");
+ mine=null;demoing=false;all();panels();drawRack()}
+function demoPlay(name){demoStop();const run=demoRun,layer=$("demo"),still=STILL.matches,STOP={},compact=COMPACT.matches,home=tab;
+ const live=()=>{if(run!==demoRun)throw STOP},wait=async ms=>{await new Promise(r=>setTimeout(r,still?0:ms));live()};
+ const rect=el=>el.getBoundingClientRect(),mid=el=>{const r=rect(el);return[r.left+r.width/2,r.top+r.height/2]},q=s=>document.querySelector(s);
+ /* brought out from under the dimming */
+ const up=el=>{if(el){el.classList.add("demoup");raised.push(el)}};
+ let hand,at;
+ /* scroll only the list the thing is in; scrollIntoView would drag the whole window along */
+ const reveal=el=>{for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement)if(/auto|scroll/.test(getComputedStyle(p).overflowY)&&p.scrollHeight>p.clientHeight){
+  const r=rect(el),b=rect(p);if(r.bottom>b.bottom)p.scrollTop+=r.bottom-b.bottom+8;else if(r.top<b.top)p.scrollTop-=b.top-r.top+8;return}};
+ const move=async(to,ms=700)=>{const t=p=>({translate:`${p[0]}px ${p[1]}px`}),from=at;at=to;
+  await hand.animate([t(from),t(to)],{duration:still?1:ms,easing:"ease-in-out",fill:"forwards"}).finished.catch(()=>{});live()};
+ const press=async()=>{const r=document.createElement("div");r.className="dripple";r.style.left=at[0]+"px";r.style.top=at[1]+"px";layer.append(r);
+  r.animate([{opacity:1,scale:".2"},{opacity:0,scale:"1.6"}],{duration:still?1:450,easing:"ease-out",fill:"forwards"});
+  hand.animate([{scale:"1"},{scale:".8"},{scale:"1"}],{duration:still?1:220});await wait(200);r.remove()};
+ const tap=async(el,ms)=>{if(!el)return;reveal(el);await move(mid(el),ms);await press();el.click();$("tournext").focus({preventScroll:true});await wait(350)};
+ const slotEl=n=>q(`#grid g[data-n="${n}"]`);
+ /* slots the tutorial card isn't covering, nearest first */
+ const open50=()=>{const c=rect($("tourcard"));return Array.from({length:50},(_,i)=>i+1).filter(n=>{const r=rect(slotEl(n));return!(r.left<c.right+6&&r.right>c.left-6&&r.top<c.bottom+6&&r.bottom>c.top-6)})};
+ const nearest=()=>open50().sort((a,b)=>Math.hypot(...mid(slotEl(a)).map((v,i)=>v-at[i]))-Math.hypot(...mid(slotEl(b)).map((v,i)=>v-at[i])));
+ /* point at a slot, let the hive preview what would land there, then place it */
+ const place=async n=>{await move(mid(slotEl(n)));hover=n;draw();await wait(300);await press();put(n);hover=null;draw();await wait(250)};
+ const comboSlot=i=>{const ok=new Set(open50()),near=nearest();return near.find(n=>{const res=result(group(i),n);return res&&res.cells.every(c=>ok.has(c))})||near.find(n=>result(group(i),n))};
+ const addCombo=i=>{const n=Array.from({length:50},(_,k)=>k+1).filter(n=>result(group(i),n));if(n.length){hive=result(group(i),n[n.length>>1]).next;all()}};
+ const openSheet=async k=>{if(compact){await tap(q(`#dock [data-open=${k}]`));up($(k==="active"?"activewin":"tools"))}};
+ const shut=()=>{if(compact)sheet()};
+ const show=el=>{up(el);tourPlace(el)};
+ const scenes={
+  async bees(){up($("board"));await openSheet("bees");await tap(q('#bees [data-b="Basic"]')||q("#bees [data-b]"));shut();
+   for(let k=0;k<3&&held;k++){const n=nearest().find(n=>!hive[n-1]);await place(n)}},
+  async combos(){up($("board"));await openSheet("combos");const c=q("#combolist [data-i]");if(!c)return;const i=+c.dataset.i;await tap(c);shut();const n=comboSlot(i);if(n)await place(n)},
+  async change(){up($("board"));const all50=open50(),n=all50[all50.length>>1];hive[n-1]={bee:"Bomber",g:false,m:"",q:""};all();
+   await move(mid(slotEl(n)));await press();open(n);show($("menu"));await wait(700);await tap(q('#menu [data-a="gift"]'));
+   const lv=q('#menu [data-f="lv"]');if(lv){reveal(lv);await move(mid(lv));await press();
+    for(const v of["1","15"]){lv.value=v;lv.dispatchEvent(new Event("input",{bubbles:true}));lv.dispatchEvent(new Event("change",{bubbles:true}));await wait(200)}}},
+  async active(){up($("board"));addCombo(0);if(compact)await openSheet("active");else up($("activewin"));await wait(300);
+   const row=q("#active [data-i]");if(!row)return;await move(mid(row));hi=0;draw();await wait(1200)},
+  async optimize(){await tap(q(compact?"#openopt3":"#openopt2"));if(!$("optim").open)return;show($("optim"));
+   for(let k=0;k<2;k++){const b=[...document.querySelectorAll("#optfind [data-add]")].find(b=>!goals.some(g=>g.i===+b.dataset.add));await tap(b)}
+   await tap($("optrun"));for(let k=0;k<30&&!q("#optapply");k++)await wait(100);await wait(900);
+   if(q("#optapply")){await tap($("optapply"));up($("board"));tourPlace($("board"))}},
+  async amulets(){await tap(q("#rack [data-am]"));if(!$("amdlg").open)return;show($("amdlg"));await wait(400);
+   const tiers=document.querySelectorAll("#amcard [data-tier]");await tap(tiers[tiers.length-1]);
+   for(let k=0;k<2;k++)await tap(q("#amcard [data-pick]:not(:checked):not(:disabled)"))},
+  async share(){addCombo(0);up($("board"));await wait(300);await tap($("export"));if(!$("share").open)return;show($("share"));await wait(500);
+   await move(mid($("copylink")));await press()/* not pressed for real: that would replace what you have copied */}};
+ (async()=>{do{layer.innerHTML="";demoClear();tab=home;panels();tourPlace();at=mid($("tourcard"));
+   hand=document.createElement("div");hand.className="dhand"+(compact||TOUCH.matches?" tap":"");if(!compact&&!TOUCH.matches)hand.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z"/></svg>';
+   hand.style.translate=`${at[0]}px ${at[1]}px`;hand.hidden=still;layer.append(hand);await wait(500);await scenes[name]();await wait(1800)}while(!still)})().catch(e=>{if(e!==STOP)console.error(e)})}
 /* The tutorial: a spotlight walks over the real controls, one short line each. */
 const TOUR=[
- {title:"Add bees",on:["#tools","#dock [data-open=bees]"],tab:"bees",text:["Drag a bee onto the hive, or click a bee and then the slots you want.","Open Bees, tap one, then tap the slots you want."]},
- {title:"Add whole combos",on:["#tools","#dock [data-open=combos]"],tab:"combos",text:["In the Combos tab, click a combo and then click the hive. Every bee lands in the right spot. A green one is already on your hive.","Open Combos, tap one, then tap the hive. Every bee lands in the right spot. A green one is already on your hive."]},
- {title:"Change a bee",on:["#board","#board"],text:["Click a bee on the hive to set its level, mutation and beequip. Right-click removes it.","Tap a bee on the hive to set its level, mutation and beequip, or to remove it."]},
- {title:"See what's active",on:["#activewin","#dock [data-open=active]"],text:["Every combo your hive has is listed here. Point at one to light up its bees.","Stats lists every combo you have. Tap one to light up its bees."]},
- {title:"Optimize Combos",on:["#openopt2","#openopt3"],text:["Choose the combos you want and it works out where to put each bee.","Choose the combos you want and it works out where to put each bee."]},
- {title:"Amulets",on:["#rack","#rack"],text:["Click a circle to equip an amulet and set what it rolled.","Tap a circle to equip an amulet and set what it rolled."]},
- {title:"Save and share",on:["#export","#export"],text:["Share your hive as a link, a picture or a code. My hives keeps copies in this browser.","Share your hive as a link, a picture or a code. My hives keeps copies in this browser."]}];
+ {title:"Add bees",demo:"bees",on:["#tools","#dock [data-open=bees]"],tab:"bees",text:["Drag a bee onto the hive, or click a bee and then the slots you want.","Open Bees, tap one, then tap the slots you want."]},
+ {title:"Add whole combos",demo:"combos",on:["#tools","#dock [data-open=combos]"],tab:"combos",text:["In the Combos tab, click a combo and then click the hive. Every bee lands in the right spot. A green one is already on your hive.","Open Combos, tap one, then tap the hive. Every bee lands in the right spot. A green one is already on your hive."]},
+ {title:"Change a bee",demo:"change",on:["#board","#board"],text:["Click a bee on the hive to set its level, mutation and beequip. Right-click removes it.","Tap a bee on the hive to set its level, mutation and beequip, or to remove it."]},
+ {title:"See what's active",demo:"active",on:["#activewin","#dock [data-open=active]"],text:["Every combo your hive has is listed here. Point at one to light up its bees.","Stats lists every combo you have. Tap one to light up its bees."]},
+ {title:"Optimize Combos",demo:"optimize",on:["#openopt2","#openopt3"],text:["Choose the combos you want and it works out where to put each bee.","Choose the combos you want and it works out where to put each bee."]},
+ {title:"Amulets",demo:"amulets",on:["#rack","#rack"],text:["Click a circle to equip an amulet and set what it rolled.","Tap a circle to equip an amulet and set what it rolled."]},
+ {title:"Save and share",demo:"share",on:["#export","#export"],text:["Share your hive as a link, a picture or a code. My hives keeps copies in this browser.","Share your hive as a link, a picture or a code. My hives keeps copies in this browser."]}];
 let tourAt=0,tourSteps=[],tourTab;
 const tourEl=s=>document.querySelector(s.on[COMPACT.matches?1:0]),seen=s=>{const r=tourEl(s)?.getBoundingClientRect();return r&&r.width>0&&r.height>0};
 function tourDraw(){const s=tourSteps[tourAt],compact=COMPACT.matches;if(s.tab&&!compact){tab=s.tab;panels()}
  $("tourtitle").textContent=s.title;$("tourtext").textContent=s.text[compact?1:0];$("tourstep").textContent=`${tourAt+1} of ${tourSteps.length}`;
- $("tourback").disabled=!tourAt;$("tournext").textContent=tourAt===tourSteps.length-1?"Done":"Next";tourPlace()}
+ $("tourback").disabled=!tourAt;$("tournext").textContent=tourAt===tourSteps.length-1?"Done":"Next";tourPlace();demoPlay(s.demo)}
 /* the card goes wherever there is room beside what it points at, and never off the screen */
-function tourPlace(){const r=tourEl(tourSteps[tourAt]).getBoundingClientRect(),spot=$("spot"),card=$("tourcard"),p=5;
+function tourPlace(el=tourEl(tourSteps[tourAt])){const r=el.getBoundingClientRect(),spot=$("spot"),card=$("tourcard"),p=5;
  Object.assign(spot.style,{left:r.left-p+"px",top:r.top-p+"px",width:r.width+2*p+"px",height:r.height+2*p+"px"});
  const w=card.offsetWidth,h=card.offsetHeight,g=34,fit=(v,size,max)=>Math.min(Math.max(8,v),max-size-8),midX=fit(r.left+r.width/2-w/2,w,innerWidth),midY=fit(r.top+r.height/2-h/2,h,innerHeight);
  const at=[[r.bottom+g+h<innerHeight,midX,r.bottom+g],[r.top-g-h>0,midX,r.top-g-h],[r.right+g+w<innerWidth,r.right+g,midY],[r.left-g-w>0,r.left-g-w,midY]].find(o=>o[0])||[0,midX,innerHeight-h-8];
  card.style.left=at[1]+"px";card.style.top=at[2]+"px";
  $("tourline").innerHTML=leader({left:r.left-p,top:r.top-p,right:r.right+p,bottom:r.bottom+p,width:r.width+2*p,height:r.height+2*p},card.getBoundingClientRect())}
-function startTour(){drop();panels();draw();sheet();tourTab=tab;tourSteps=TOUR.filter(seen);if(!tourSteps.length)return;tourAt=0;$("tour").showModal();tourDraw();$("tournext").focus()}
+function startTour(){drop();panels();draw();sheet();tourTab=tab;tourSteps=TOUR.filter(seen);if(!tourSteps.length)return;tourAt=0;$("tour").show();demoBegin();tourDraw();$("tournext").focus()}
 $("helpbtn").onclick=startTour;
 $("tournext").onclick=()=>{if(tourAt===tourSteps.length-1)return $("tour").close();tourAt++;tourDraw()};
 $("tourback").onclick=()=>{if(tourAt){tourAt--;tourDraw()}};
-$("tour").addEventListener("close",()=>{tab=tourTab;panels();try{localStorage.setItem("tour","1")}catch(e){}});
+$("tour").addEventListener("close",()=>{demoEnd();tab=tourTab;panels();try{localStorage.setItem("tour","1")}catch(e){}});
 addEventListener("resize",()=>{if(!$("tour").open)return;if(seen(tourSteps[tourAt]))tourDraw();else $("tour").close()});
-/* it opens by itself once, for someone with nothing built or saved who didn't come in on a shared hive */
-try{if(!localStorage.getItem("tour")&&!location.hash&&!hive.some(Boolean)&&!saves().length)requestAnimationFrame(startTour)}catch(e){}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("tour").open){e.stopPropagation();$("tour").close()}},true);
+/* it opens by itself on the first visit from a device and never again (the ? button replays it). The visit is noted
+   straight away, so leaving halfway doesn't bring it back; someone with a hive already, or arriving on a shared one, has no need */
+try{if(!localStorage.getItem("tour")){localStorage.setItem("tour","1");if(!location.hash&&!hive.some(Boolean)&&!saves().length)requestAnimationFrame(startTour)}}catch(e){}
 /* Counts visits with GoatCounter: no cookies, and nothing of theirs is loaded, this is a single request.
    Only the live site counts, and the hive in a shared link is never sent. */
 if(location.hostname==="hiveutils.github.io"&&!navigator.webdriver){
