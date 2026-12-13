@@ -762,15 +762,33 @@ header.top{background-color:#ffc21a;border-color:#8a5a00}
 /* the picture, seen before it is saved */
 #preview .pvbox{display:flex;justify-content:center}
 #preview #pvimg{max-width:100%;max-height:calc(100dvh - 210px);height:auto;border-radius:8px}
-/* the hive library: a card for each ready-made hive */
-#library{width:min(760px,calc(100vw - 16px));max-height:calc(100dvh - 16px)}
-#library>p{margin:0 0 10px;font-size:13px}
-#liblist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-#liblist li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 10px 10px;background:#e9edf1;border:2px solid #2f4152;border-radius:10px;text-align:center}
-#liblist h3{align-self:stretch;margin:0 -10px;padding:4px 10px 5px;border-radius:7px 7px 0 0;background:#2f4152;border-bottom:5px solid var(--c);color:#fff;font-size:15px}
-#liblist svg{width:auto;height:260px}
-#liblist p{margin:0;font-size:13px}#liblist small{display:block;margin-top:3px;color:var(--soft);font-size:11px;line-height:1.35}
-#liblist button{margin-top:auto;width:100%}
+/* the cinematic view */
+#cine{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;cursor:none;background:#16222c center/cover;background-image:url(background.jpg?v=2)!important;box-shadow:inset 0 0 0 200vmax #0d162066}
+#cine.awake{cursor:auto}
+#cine>.xbtn{position:fixed;right:12px;top:12px;width:38px;height:38px;background:#d93a22;border-color:#8f2014;color:#fff;opacity:0;transition:opacity .3s}
+#cine.awake>.xbtn,#cine>.xbtn:focus-visible{opacity:1}
+#cinestage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;display:grid;grid-template-columns:520px 1fr 520px;grid-template-rows:96px minmax(0,1fr);gap:18px;padding:24px;box-sizing:border-box;color:var(--ink)}
+#cinestage>header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 22px;background:#ffc21a;border:4px solid var(--ink);border-radius:18px}
+#cinestage>header>img{width:62px;height:62px}
+#cinestage h2{margin:0;font:600 38px/1.05 Fredoka,Nunito,"Segoe UI",sans-serif}#cinestage h2 small{display:block;font:800 16px Nunito,"Segoe UI",sans-serif}
+#cinestage>header p{margin:0 0 0 auto;display:flex;gap:10px}
+#cinestage>header p span{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:5px 12px;border-radius:12px;background:var(--c);border:3px solid var(--ink);color:#fff;font-size:13px;font-weight:700}
+#cinestage>header p b{font:600 27px/1.1 Fredoka,Nunito,"Segoe UI",sans-serif}
+#cinestage>section{display:flex;flex-direction:column;min-height:0;background:#e9edf1;border:4px solid var(--ink);border-radius:18px;overflow:hidden}
+#cinestage h3{display:flex;justify-content:space-between;margin:0;padding:8px 18px 10px;background:#2f4152;color:#fff;font:600 24px Fredoka,Nunito,"Segoe UI",sans-serif}#cinestage h3 i{font-style:normal}
+#cinestage section>div{flex:1;min-height:0;overflow:hidden;padding:0;margin:10px}
+#cinestage ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#cinestage ul.two{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+#cinestage li.none{padding:30px;text-align:center;font-size:20px;background:none;border:0}
+.ccombos li{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff;border:2px solid #8a96a3;border-radius:10px;box-shadow:inset 0 6px 0 var(--k);padding-top:12px}
+.ccombos li svg{width:62px;height:62px;flex:none}
+.ccombos li p{margin:0;min-width:0}.ccombos li b{display:block;font:600 18px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif}.ccombos li span{display:block;font-size:14px;line-height:1.25;color:var(--soft)}
+#cinestage>.chive{padding:10px;background:#f5bb33}
+.chive svg{width:100%;height:100%;min-height:0}
+.cams li{background:#fff;border:2px solid #8a96a3;border-radius:10px;overflow:hidden;padding-bottom:4px}
+.cams li header{display:flex;align-items:center;gap:8px;padding:5px 9px;background:#fdf2c9;border-bottom:2px solid #c48800}
+.cams li header img{width:34px;height:34px}.cams li header b{font:600 16px/1.1 Fredoka,Nunito,"Segoe UI",sans-serif}
+.cams li p{display:flex;justify-content:space-between;gap:8px;margin:0;padding:2px 10px;font-size:14px}.cams li p em{font-style:normal;font-weight:800;white-space:nowrap}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top"><div class="brand"><button type="button" id="homebtn" title="Back to the home screen"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTE3IDRoMzBsMTUuNSAyOEw0NyA2MEgxN0wxLjUgMzJ6IiBmaWxsPSIjZmZiMDAwIiBzdHJva2U9IiMxYjJhMzUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE5LjUgOWgyNWwxMi44IDIzLTEyLjggMjNoLTI1TDYuNzAwIDMyeiIgZmlsbD0iI2ZmZDUwOSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKDQ1IDMyIDMyKSIgZmlsbD0iIzFiMmEzNSI+PHJlY3QgeD0iMjciIHk9IjI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMjgiIHJ4PSI1Ii8+PHBhdGggZD0iTTI2IDEwLjYwMEExMiAxMiAwIDEgMCAzOCAxMC42MDBWMjBsLTYgMy41MDAtNi0zLjUwMHoiLz48cGF0aCBkPSJNMjcgMzdoMTB2NEgyN3pNMjcgNDVoMTB2NEgyN3oiIGZpbGw9IiNmZmYiLz48L2c+PC9zdmc+" class="logo" alt="" width="40" height="40"><span>Home</span></button><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><span class="grp"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button></span><span class="grp"><button id="myhives">My hives</button><button id="export" class="main">Share</button></span><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
@@ -790,17 +808,19 @@ header.top{background-color:#ffc21a;border-color:#8a5a00}
 <nav id="dock" aria-label="Panels"><button type="button" id="openopt3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><button data-open="bees"><span class="lbl">Bees</span></button><button data-open="combos"><span class="lbl">Combos</span></button><button data-open="muts"><span class="lbl">Mutations</span></button><button data-open="equips"><span class="lbl">Beequips</span></button><button data-open="decor"><span class="lbl">Stickers</span></button><button data-open="active"><span class="lbl">Stats</span><span id="dcount">0</span></button></nav><div id="scrim"></div><div id="toast" role="status" aria-live="polite"></div>
 <dialog id="home" aria-labelledby="hometitle" tabindex="-1"><div class="homewin">
 <div class="homehead"><img id="homelogo" alt=""><div><h2 id="hometitle">HiveUtils</h2><p>Tools for Bee Swarm Simulator</p></div><button class="xbtn" aria-label="Go to the hive builder">&#10005;</button></div>
-<div class="tools"><button type="button" class="tool" id="gobuild"><img src="img/icon/basic-egg.webp" alt=""><b>Hive Builder</b><span>Plan your hive, optimize combos, set amulets and beequips, then share it.</span><i>Open</i></button><button type="button" class="tool" id="golibrary"><img src="img/icon/beequip-case.webp" alt=""><b>Hive Library</b><span>Ready-made hives to load and change as you like.</span><i>Open</i></button>
-<div class="tool soon"><b>More tools</b><span>Coming soon.</span></div></div>
+<div class="tools"><button type="button" class="tool" id="gobuild"><img src="img/icon/basic-egg.webp" alt=""><b>Hive Builder</b><span>Plan your hive, optimize combos, set amulets and beequips, then share it.</span><i>Open</i></button>
+<div class="tool soon"><b>Hive Library</b><span>Coming soon.</span></div></div>
 <div class="homefoot"><span>A fan-made site, maintained by GrandDom.</span><a href="https://ko-fi.com/granddom" target="_blank" rel="noopener">Support me on Ko-fi</a></div>
 </div></dialog>
 <dialog id="tour" aria-labelledby="tourtitle"><div id="tourshield" aria-hidden="true"></div><div id="spot" aria-hidden="true"></div><svg id="tourline" class="leaders" aria-hidden="true"></svg><div id="demo" aria-hidden="true"></div><div id="tourcard"><div class="dhead"><h2 id="tourtitle"></h2><button class="xbtn" aria-label="Close tutorial">&#10005;</button></div><p id="tourtext"></p><small id="tournote">On a practice hive. Yours comes back after.</small><div class="dbtns"><small id="tourstep"></small><span class="grow"></span><button type="button" id="tourback">Back</button><button type="button" id="tournext" class="main">Next</button></div></div></dialog>
 <dialog id="amdlg" aria-labelledby="amtitle" tabindex="-1"><div class="dhead"><h2 id="amtitle">Amulets</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="amtabs" class="tabs" role="tablist"><button type="button" role="tab" data-view="one">Amulet</button><button type="button" role="tab" data-view="all">All stats</button></div><div id="ambody"><div id="amone"><section class="well"><h4>Amulets</h4><div id="amtypes"></div></section><div id="amcard"></div></div><div id="amtotals"></div></div><p id="amerr" role="alert"></p><button type="button" id="amexport" class="main">Export amulets</button></dialog>
-<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="preview" aria-labelledby="pvtitle" tabindex="-1"><div class="dhead"><h2 id="pvtitle">Picture preview</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><section class="well pvwell"><h4>Downloads as <b id="pvfile"></b></h4><div class="pvbox"><img id="pvimg" alt=""></div></section><div class="dbtns"><button id="pvok">Back</button><button id="pvsave" class="main">Download</button></div></dialog><dialog id="share" aria-labelledby="sharetitle" tabindex="-1"><div class="dhead"><h2 id="sharetitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="sharetext"></p><div class="only-export">
+<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="cine" aria-label="Cinematic view" tabindex="-1"><div id="cinestage"></div><button class="xbtn" aria-label="Close">&#10005;</button></dialog>
+<dialog id="preview" aria-labelledby="pvtitle" tabindex="-1"><div class="dhead"><h2 id="pvtitle">Picture preview</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><section class="well pvwell"><h4>Downloads as <b id="pvfile"></b></h4><div class="pvbox"><img id="pvimg" alt=""></div></section><div class="dbtns"><button id="pvok">Back</button><button id="pvsave" class="main">Download</button></div></dialog><dialog id="share" aria-labelledby="sharetitle" tabindex="-1"><div class="dhead"><h2 id="sharetitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="sharetext"></p><div class="only-export">
 <section class="way"><h3>Link</h3><p>Whoever opens it sees your hive.</p><div class="saverow"><input id="linkbox" readonly aria-label="Link to this hive"><button id="copylink" class="main">Copy link</button></div></section>
 <section class="way pic"><h3>Picture</h3><p>Good for Discord. You see it before it saves.</p><button id="picture" class="main">Preview picture</button></section>
+<section class="way"><h3>Cinematic view</h3><p>Your hive, combos and amulets full screen, for videos and streams.</p><button id="cinego">Open cinematic view</button></section>
 <section class="way code"><h3>Hive code</h3><p>A backup you can bring back with Import.</p><div class="dbtns"><button id="copy">Copy code</button><button id="save">Save as file</button></div></section></div><textarea id="code" rows="4" spellcheck="false" aria-label="Hive code"></textarea><p id="shareerr" role="alert"></p><input type="file" id="file" accept=".txt,text/plain" hidden><div class="dbtns only-import"><button id="back">Back</button><span class="grow"></span><button id="pickfile">Choose file</button><button id="apply" class="main">Import hive</button></div></dialog><dialog id="ask" aria-labelledby="asktitle" aria-describedby="asktext"><div class="dhead"><h2 id="asktitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="asktext"></p><div class="askbtns"><button type="button" id="askno" autofocus>Cancel</button><button type="button" id="askyes"></button></div></dialog>
-<dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button><button id="tolibrary" class="widebtn">Browse the hive library</button></dialog><dialog id="library" aria-labelledby="libtitle" tabindex="-1"><div class="dhead"><h2 id="libtitle">Hive library</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Starting points put together from combos by the optimiser. Load one, then make it yours.</p><ul id="liblist"></ul></dialog><svg id="lines" class="leaders" aria-hidden="true"></svg><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
+<dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button></dialog><svg id="lines" class="leaders" aria-hidden="true"></svg><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
 <script>
 const ICONS="Bucko,Precise,Looker,Brave,Exhausted,Vector,Honey,Hasty,Shocked,Rage,Frosty,Bear,Ninja,Spicy,Digital,Bomber,Rascal,Crimson,Fire,Cool,Riley,Tadpole,Bubble,Baby,Demon,Rad,Windy,Buoyant,Stubborn,Gummy,Vicious,Diamond,Carpenter,Festive,Fuzzy,Puppy,Demo,Cobalt,Tabby,Photon,Commander,Shy,Lion,Music,Basic,Bumble";
 const COMBOS=`Battle Momentum|Haste grants +2% Bee Attack Speed per stack||Hasty.1.1,Ninja.1.2,Lion.1.3
@@ -1347,7 +1367,7 @@ addEventListener("resize",()=>requestAnimationFrame(slotLines));
 let openedBy=null;const popups=[];
 const nameOf=b=>b.id?"#"+b.id:[...b.attributes].filter(a=>a.name.startsWith("data-")).map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join("");
 addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(b&&!b.classList.contains("xbtn"))openedBy={el:b,name:nameOf(b)}},true);
-function popupLines(){document.querySelectorAll("dialog:not(#home):not(#tour)").forEach(d=>{let svg=d.querySelector(":scope>.dlgline");
+function popupLines(){document.querySelectorAll("dialog:not(#home):not(#tour):not(#cine)").forEach(d=>{let svg=d.querySelector(":scope>.dlgline");
  if(!d.open||d!==popups.at(-1)){if(svg)svg.innerHTML="";return}
  if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","leaders dlgline");svg.setAttribute("aria-hidden","true");d.append(svg)}
  const f=d.from,b=f&&(f.el.isConnected?f.el:f.name&&document.querySelector("button"+f.name)),a=b&&!d.contains(b)&&b.getBoundingClientRect(),c=d.getBoundingClientRect();
@@ -1355,7 +1375,7 @@ function popupLines(){document.querySelectorAll("dialog:not(#home):not(#tour)").
   ?`<rect x="${a.left-4}" y="${a.top-4}" width="${a.width+8}" height="${a.height+8}" rx="10"/>`+leader(a,c):""})}
 const dlgSize=new ResizeObserver(popupLines),dlgOpen=new MutationObserver(list=>{list.forEach(({target:d})=>{const i=popups.indexOf(d);
   if(!d.open){if(i>=0)popups.splice(i,1)}else if(i<0){popups.push(d);d.from=openedBy}});popupLines()});
-document.querySelectorAll("dialog:not(#home):not(#tour)").forEach(d=>{dlgOpen.observe(d,{attributes:true,attributeFilter:["open"]});dlgSize.observe(d)});
+document.querySelectorAll("dialog:not(#home):not(#tour):not(#cine)").forEach(d=>{dlgOpen.observe(d,{attributes:true,attributeFilter:["open"]});dlgSize.observe(d)});
 addEventListener("resize",()=>requestAnimationFrame(popupLines));
 /* One pointer handler covers clicking, painting and dragging. */
 addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest("#menu"))return;const n=slotAt(e),card=e.target.closest("#bees [data-b],#combolist [data-i]");
@@ -1647,22 +1667,35 @@ $("copy").onclick=()=>copy(encode(),"Code copied");
 $("copylink").onclick=()=>copy(link(),"Link copied",$("linkbox"));
 /* A picture can't load anything from elsewhere while it is drawn, so every icon is embedded first. */
 const asData=url=>fetch(url,{referrerPolicy:"no-referrer"}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)}));
-async function picture(){const board=$("board"),svg=board.cloneNode(true),vb=board.viewBox.baseVal,NS="http://www.w3.org/2000/svg",make=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
- svg.removeAttribute("id");svg.querySelectorAll(".stkx,.fx").forEach(e=>e.remove());svg.setAttribute("xmlns",NS);svg.setAttribute("width",vb.width*3);svg.setAttribute("height",vb.height*3);svg.setAttribute("font-family","Fredoka,Nunito,Segoe UI,sans-serif");
- const live=board.querySelectorAll(".empty,.num");svg.querySelectorAll(".empty,.num").forEach((el,i)=>{const c=getComputedStyle(live[i]);for(const p of["fill","stroke","stroke-width","font-size","font-weight"])el.setAttribute(p,c.getPropertyValue(p))});
- const defs=make("defs",{});document.querySelectorAll("filter[id^=t-],clipPath[id^=c-]").forEach(f=>defs.appendChild(f.cloneNode(true)));svg.prepend(defs);
- const cache={};await Promise.all([...svg.querySelectorAll("image")].map(async el=>{const url=el.getAttribute("href");
-  try{el.setAttribute("href",await(cache[url]=cache[url]||asData(url)))}
-  catch(e){const w=+el.getAttribute("width"),t=make("text",{x:+el.getAttribute("x")+w/2,y:+el.getAttribute("y")+w*.68,"text-anchor":"middle","font-size":w*.45,"font-weight":800,fill:"#1b2a35"});t.textContent=el.dataset.q?initials(el.dataset.q):"";el.replaceWith(t)}}));
- const load=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const SVGNS="http://www.w3.org/2000/svg";
+/* the colour filters and clips the bee faces refer to */
+function faceDefs(){const defs=document.createElementNS(SVGNS,"defs");document.querySelectorAll("filter[id^=t-],clipPath[id^=c-]").forEach(f=>{if(!f.closest("[data-copy]"))defs.appendChild(f.cloneNode(true))});return defs}
+/* a copy of the board that looks right away from the page's styles */
+function boardCopy(){const board=$("board"),svg=board.cloneNode(true),live=board.querySelectorAll(".empty,.num");svg.removeAttribute("id");svg.querySelectorAll(".stkx,.fx").forEach(e=>e.remove());
+ svg.querySelectorAll(".empty,.num").forEach((el,i)=>{const c=getComputedStyle(live[i]);for(const p of["fill","stroke","stroke-width","font-size","font-weight"])el.setAttribute(p,c.getPropertyValue(p))});return svg}
+/* an SVG as a picture for the canvas, with everything it shows embedded */
+const artCache={};
+async function svgImage(svg,width,height){svg.setAttribute("xmlns",SVGNS);svg.setAttribute("width",width);svg.setAttribute("height",height);svg.setAttribute("font-family","Fredoka,Nunito,Segoe UI,sans-serif");svg.prepend(faceDefs());
+ await Promise.all([...svg.querySelectorAll("image")].map(async el=>{const url=el.getAttribute("href");
+  try{el.setAttribute("href",await(artCache[url]=artCache[url]||asData(url)))}
+  catch(e){delete artCache[url];const w=+el.getAttribute("width"),t=document.createElementNS(SVGNS,"text");Object.entries({x:+el.getAttribute("x")+w/2,y:+el.getAttribute("y")+w*.68,"text-anchor":"middle","font-size":w*.45,"font-weight":800,fill:"#1b2a35"}).forEach(([k,v])=>t.setAttribute(k,v));t.textContent=el.dataset.q?initials(el.dataset.q):"";el.replaceWith(t)}}));
  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"}));
- const art=await load(url),logo=await load(document.querySelector(".brand img").src),ams=await Promise.all(amWorn().map(k=>load(amPic(k))));URL.revokeObjectURL(url);
+ try{return await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url})}finally{URL.revokeObjectURL(url)}}
+const markupSvg=html=>{const d=document.createElement("div");d.innerHTML=html;return d.firstElementChild};
+const loadImage=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+/* each kind of bee on the hive, the most common first */
+const beeKinds=()=>Object.entries(hive.filter(Boolean).reduce((o,b)=>{const x=o[b.bee]||(o[b.bee]={n:0,g:false});x.n++;x.g=x.g||b.g;return o},{})).sort((a,b)=>b[1].n-a[1].n||a[0].localeCompare(b[0]));
+async function picture(){const vb=$("board").viewBox.baseVal;
+ const art=await svgImage(boardCopy(),vb.width*3,vb.height*3),logo=await loadImage(document.querySelector(".brand img").src),ams=await Promise.all(amWorn().map(k=>loadImage(amPic(k))));
+ const combos=new Map(),bees=new Map();
+ for(const m of ACT)if(!combos.has(m.i)){const s=markupSvg(shape(m.i)),[,,w,h]=s.getAttribute("viewBox").split(" ").map(Number);combos.set(m.i,await svgImage(s,w*2,h*2))}
+ for(const[name,k]of beeKinds())bees.set(name,await svgImage(markupSvg(`<svg viewBox="-30 -28 60 56">${face(name,0,0,27,k.g)}</svg>`),120,112));
  await Promise.all(["600 30px Fredoka","700 15px Nunito"].map(f=>document.fonts.load(f)));
- return drawCard(art,logo,ams,vb.width/vb.height)}
+ return drawCard(art,logo,ams,vb.width/vb.height,{combos,bees})}
 /* The saved picture is a card: a title bar with the totals, the hive, and beside it the combos and amulets on it. */
-function drawCard(art,logo,ams,ratio){const bees=hive.filter(Boolean),PAD=16,HEAD=92,FOOT=40,HW=430,HH=HW/ratio,SIDE=330,ROW=52,
- combos=ACT.map(m=>m.i),amH=ams.length?44+Math.ceil(ams.length/4)*74:0,kinds=Object.entries(bees.reduce((o,b)=>(o[b.bee]=(o[b.bee]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),
- beeH=kinds.length?44+Math.ceil(kinds.length/2)*26:0,side=44+Math.max(combos.length,1)*ROW+(beeH?beeH+PAD:0)+(amH?amH+PAD:0),
+function drawCard(art,logo,ams,ratio,icons){const bees=hive.filter(Boolean),PAD=16,HEAD=92,FOOT=40,HW=430,HH=HW/ratio,SIDE=340,ROW=58,
+ combos=ACT.map(m=>m.i),amH=ams.length?44+Math.ceil(ams.length/4)*74:0,kinds=beeKinds(),
+ beeH=kinds.length?48+Math.ceil(kinds.length/5)*56:0,side=44+Math.max(combos.length,1)*ROW+(beeH?beeH+PAD:0)+(amH?amH+PAD:0),
  body=Math.max(HH+20,side),W=PAD*3+HW+20+SIDE,H=HEAD+PAD+body+PAD+FOOT,cv=document.createElement("canvas"),g=cv.getContext("2d");
  cv.width=W*2;cv.height=H*2;g.scale(2,2);
  const box=(x,y,w,h,r,fill,line,thick=3)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(line){g.lineWidth=thick;g.strokeStyle=line;g.stroke()}};
@@ -1683,11 +1716,13 @@ function drawCard(art,logo,ams,ratio){const bees=hive.filter(Boolean),PAD=16,HEA
  const sx=PAD*2+HW+20,heading=(t,y,h,fill,n)=>{box(sx,y,SIDE,h,12,"#e9edf1","#1b2a35");box(sx,y,SIDE,34,[12,12,0,0],fill,"#1b2a35");text(t,sx+12,y+18,16,true,"#fff");if(n!==undefined)text(String(n),sx+SIDE-12,y+18,16,true,"#fff","right")};
  const comboH=body-(amH?amH+PAD:0)-(beeH?beeH+PAD:0);heading("Combos",top,comboH,"#2f4152",combos.length);
  if(!combos.length)text("No combos yet",sx+SIDE/2,top+66,14,false,"#4a5864","center");
- combos.forEach((i,k)=>{const y=top+42+k*ROW,c=LIST[i];box(sx+8,y,SIDE-16,ROW-7,8,"#fff","#9da5ae",2);box(sx+8,y,9,ROW-7,[8,0,0,8],hue(i));
-  text(c.name,sx+26,y+15,15,true,"#1b2a35","left",SIDE-44);text(c.fx,sx+26,y+33,11.5,false,"#4a5864","left",SIDE-44)});
+ /* a picture fitted inside a space, keeping its shape */
+ const fit=(img,x,y,w,h)=>{const s=Math.min(w/img.width,h/img.height);g.drawImage(img,x+(w-img.width*s)/2,y+(h-img.height*s)/2,img.width*s,img.height*s)};
+ combos.forEach((i,k)=>{const y=top+42+k*ROW,c=LIST[i];box(sx+8,y,SIDE-16,ROW-6,8,"#fff","#9da5ae",2);box(sx+8,y,8,ROW-6,[8,0,0,8],hue(i));
+  fit(icons.combos.get(i),sx+20,y+4,54,ROW-14);text(c.name,sx+84,y+17,15,true,"#1b2a35","left",SIDE-102);text(c.fx,sx+84,y+36,11.5,false,"#4a5864","left",SIDE-102)});
  if(beeH){const y=top+comboH+PAD;heading("Bees",y,beeH,"#2f4152",kinds.length);
-  kinds.forEach(([name,n],k)=>{const bx=sx+8+(k%2)*(SIDE-12)/2,by=y+40+Math.floor(k/2)*26,w=(SIDE-20)/2;box(bx,by,w,22,6,"#fff","#9da5ae",2);
-   text(name,bx+8,by+12,12.5,false,"#1b2a35","left",w-42);text("×"+n,bx+w-7,by+12,13,true,"#1b2a35","right")})}
+  const cell=(SIDE-16)/5;kinds.forEach(([name,x],k)=>{const bx=sx+8+(k%5)*cell,by=y+40+Math.floor(k/5)*56;fit(icons.bees.get(name),bx+(cell-48)/2,by,48,45);
+   g.font=font(12,true);const w=g.measureText("×"+x.n).width+10;box(bx+cell-w-3,by+33,w,17,8,"#1b2a35","#fff",1.5);text("×"+x.n,bx+cell-3-w/2,by+42,12,true,"#fff","center")})}
  if(amH){const y=top+comboH+PAD+(beeH?beeH+PAD:0);heading("Amulets",y,amH,"#2f4152",ams.length);
   ams.forEach((pic,k)=>{const cx=sx+14+(k%4)*78,cy=y+44+Math.floor(k/4)*74;box(cx,cy,68,66,10,"#fff","#9da5ae",2);g.drawImage(pic,cx+8,cy+7,52,52)})}
  box(0,H-FOOT,W,FOOT,0,"#1b2a35");text("hiveutils.github.io",W/2,H-FOOT/2+1,19,true,"#fff","center");
@@ -1722,7 +1757,7 @@ $("askno").onclick=()=>$("ask").close();$("askyes").onclick=()=>{$("ask").close(
 $("clear").onclick=()=>{drop();if(!hive.some(Boolean))return toast("The hive is already empty");const n=hive.filter(Boolean).length;
  ask("Clear the hive?",`This removes ${n===1?"your 1 bee":`all ${n} bees`}. Undo brings them back.`,"Clear hive",()=>{snap();hive=Array(50).fill(null);panels();all();toast("Cleared. Undo brings it back")})};
 $("undo").onclick=()=>step(past,future);$("redo").onclick=()=>step(future,past);
-addEventListener("keydown",e=>{const k=e.key.toLowerCase();if($("share").open||$("hives").open||$("amdlg").open||$("preview").open||$("tour").open||$("ask").open||$("home").open||$("library").open||(e.target.matches("input,select,textarea")&&k!=="escape"))return;
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();if($("share").open||$("hives").open||$("amdlg").open||$("preview").open||$("tour").open||$("ask").open||$("cine").open||$("home").open||(e.target.matches("input,select,textarea")&&k!=="escape"))return;
  if(k==="escape"){sheet();drop();panels();draw()}
  if((k==="delete"||k==="backspace")&&sel&&hive[sel-1]){e.preventDefault();remove([sel])}
  if((e.ctrlKey||e.metaKey)&&(k==="z"||k==="y")){e.preventDefault();$(k==="y"||e.shiftKey?"redo":"undo").click()}});
@@ -1923,28 +1958,28 @@ $("optrun").onclick=()=>{const b=$("optrun");b.disabled=true;b.textContent="Work
 const go=v=>{view(v);$("optim").scrollTop=0};
 $("opttabs").onclick=e=>{const b=e.target.closest("[data-view]");if(b)go(b.dataset.view)};
 $("optout").onclick=e=>{if(e.target.id!=="optapply"||!found)return;snap();hive=found.next;$("optim").close();all();toast("Hive updated. Undo brings the old one back.")};
-/* The hive library: ready-made hives anyone can start from. Each is a hive code, so adding one is a line here.
-   These three were put together from combos by the optimiser, then filled up with gifted bees of their colour. */
-const LIBRARY=[
- {name:"Red starter",colour:"#c2371f",code:"HIVE1:Shy*,Shy*,Fuzzy*,Rage*,Stubborn*,Fuzzy*,Demon*,Shy*,Spicy*,Stubborn*,Rascal*,Rascal*,Windy*,Commander*,Bomber*,Rascal*,Fire*,Fire*,Precise*,Fire*,Demon*,Fuzzy*,Demon*,Demo*,Gummy*,Brave*,Looker*,Rascal*,Fuzzy*/Attack,Demon*,Rage*,Rad*,Photon*,Precise*,Rage*/Attack,Lion*,Rad*,Looker*,Commander*,Lion*/Attack,Rad*/Convert Rate,Rad*,Riley*,Exhausted*,Rage*,Honey*/Convert Rate,Fuzzy*/Convert Rate,Shy*,Bear*,Baby*"},
- {name:"Blue starter",colour:"#2569a8",code:"HIVE1:Music*,Lion*,Baby*,Ninja*,Carpenter*,Bubble*,Music*,Cool*,Bomber*,Bucko*,Frosty*,Music*,Cool*,Bumble*,Cool*,Digital*,Vector*,Bumble*,Vector*,Bumble*,Tadpole*,Bumble*,Vicious*,Bucko*,Cool*,Diamond*,Shocked*,Vector*,Frosty*,Cool*,Buoyant*,Frosty*,Looker*,Frosty*,Cool*,Frosty*,Festive*,Frosty*,Hasty*,Puppy*,Bumble*,Frosty*,Ninja*,Ninja*,Tadpole*,Bumble*,Basic*,Bumble*,Lion*,Baby*"},
- {name:"Colourless starter",colour:"#64707c",code:"HIVE1:Basic*,Basic*,Basic*,Basic*,Basic*,Exhausted*,Demo*,Exhausted*,Demo*,Bomber*,Commander*,Commander*,Looker*,Looker*,Puppy*,Music*,Shocked*,Baby*,Carpenter*,Bomber*,Honey*,Honey*,Lion*,Lion*,Stubborn*,Fuzzy*,Stubborn*,Honey*,Lion*,Honey*,Photon*,Exhausted*,Demo*,Commander*,Demo*,Fuzzy*,Music*,Tabby*,Basic*,Bomber*,Music*,Basic*,Brave*,Brave*,Hasty*,Music*,Looker*,Looker*,Hasty*,Hasty*"}];
-/* a small drawing of the hive, laid out from the real board */
-function miniHive(cells){const board=$("board"),parts=cells.map((h,k)=>{const b=board.querySelector(`g[data-n="${k+1}"]`).getBBox(),x=b.x+b.width/2,y=b.y+b.height/2,r=b.width/2;
- const pts=Array.from({length:6},(_,i)=>(x+r*Math.cos(i*Math.PI/3)).toFixed(1)+","+(y+r*Math.sin(i*Math.PI/3)).toFixed(1)).join(" ");
- return`<polygon points="${pts}" fill="#ffe08a" stroke="#c48800" stroke-width="3"/>`+(h?face(h.bee,x,y,r*.92,h.g):"")});
- return`<svg viewBox="${board.getAttribute("viewBox")}" aria-hidden="true">${parts.join("")}</svg>`}
-function showLibrary(){drop();panels();draw();
- $("liblist").innerHTML=LIBRARY.map((x,i)=>{const hiveOf=decode(x.code),bees=hiveOf.filter(Boolean);
-  /* the combos are read off the hive itself, so the list can't drift from the code */
-  const combos=best(matches(hiveOf)).map(a=>LIST[a.i].name);
-  return`<li style="--c:${x.colour}"><h3>${x.name}</h3>${miniHive(hiveOf)}<p><b>${bees.length} bees · ${combos.length} combos</b><small>${combos.join(", ")}</small></p><button type="button" class="main" data-lib="${i}">Use this hive</button></li>`}).join("");
- $("library").showModal();$("library").focus()}
-$("liblist").onclick=e=>{const b=e.target.closest("[data-lib]");if(!b)return;const x=LIBRARY[+b.dataset.lib],next=decode(x.code);
- const load=()=>{snap();hive=next;if(owned<50)setOwned(50);$("library").close();panels();all();toast(`Loaded ${x.name}. Undo goes back`)};
- if(!hive.some(Boolean))return load();ask(`Use the ${x.name}?`,"It replaces the hive you have now. Undo brings your bees back.","Use hive",load)};
-$("golibrary").onclick=()=>{$("home").close();showLibrary()};
-$("tolibrary").onclick=()=>{$("hives").close();showLibrary()};
+/* Cinematic view: the hive, its combos and every amulet stat on one 16:9 screen, for videos and streams.
+   It is laid out at 1600 by 900 and scaled to the window, so a recording always looks the same. */
+function cineFit(){const d=$("cine");if(!d.open)return;$("cinestage").style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+function cineDraw(){const bees=hive.filter(Boolean),count=list=>bees.filter(b=>list.includes(b.bee)).length,red=count(RED),blue=count(BLUE),worn=amWorn();
+ const chip=(v,l,c)=>`<span style="--c:${c}"><b>${v}</b>${l}</span>`;
+ $("cinestage").innerHTML=`<header><img src="${document.querySelector(".brand img").src}" alt=""><h2>HiveUtils<small>hiveutils.github.io</small></h2><p>${chip(`${bees.length}/${owned}`,"bees","#2f4152")}${chip(bees.filter(b=>b.g).length,"gifted","#8f6600")}${chip(red,"red","#c2371f")}${chip(blue,"blue","#2569a8")}${chip(bees.length-red-blue,"colourless","#64707c")}</p></header>
+ <section class="ccombos"><h3>Combos<i>${ACT.length}</i></h3><div><ul class="${ACT.length>7?"two":""}">${ACT.map(m=>`<li style="--k:${hue(m.i)}">${shape(m.i)}<p><b>${LIST[m.i].name}</b><span>${LIST[m.i].fx}</span></p></li>`).join("")||"<li class=\"none\">No combos yet</li>"}</ul></div></section>
+ <section class="chive" data-copy></section>
+ <section class="cams"><h3>Amulets<i>${worn.length}</i></h3><div><ul class="${worn.length>3?"two":""}">${worn.map(k=>`<li><header><img src="${amPic(k)}" alt=""><b>${AMU[k].name}</b></header>${amRolls(k,amPicks[k]).map(([id,v])=>`<p><span>${AMSTATS[id][0]}</span><em>${amVal(id,v)||"Passive"}</em></p>`).join("")||"<p><span>No stats picked</span></p>"}</li>`).join("")||"<li class=\"none\">No amulets equipped</li>"}</ul></div></section>`;
+ $("cinestage").querySelector(".chive").append(boardCopy())}
+/* a long list is shrunk until all of it shows, since a video can't scroll */
+function cineShrink(){$("cinestage").querySelectorAll("section>div").forEach(d=>{const list=d.firstElementChild;list.style.zoom=1;
+ for(let z=1;z>.4&&list.getBoundingClientRect().height>d.getBoundingClientRect().height+1;z-=.04)list.style.zoom=z})}
+let cineIdle;
+function cineWake(){const d=$("cine");d.classList.add("awake");clearTimeout(cineIdle);cineIdle=setTimeout(()=>d.classList.remove("awake"),2200)}
+function showCine(){drop();panels();draw();$("share").close();
+ document.documentElement.requestFullscreen?.().catch(()=>{});
+ cineDraw();$("cine").showModal();$("cine").focus();cineFit();cineShrink();cineWake()}
+$("cinego").onclick=showCine;
+$("cine").addEventListener("pointermove",cineWake);$("cine").addEventListener("pointerdown",cineWake);
+$("cine").addEventListener("close",()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$("cinestage").innerHTML=""});
+addEventListener("resize",cineFit);
 /* The tutorial shows each step being done on the real interface: a pointer presses the real buttons, on a practice
    hive. Nothing is saved while it runs (see `demoing`), and your own hive is put back afterwards. */
 const STILL=matchMedia("(prefers-reduced-motion:reduce)"),DEMOWINDOWS=["amdlg","share","optim"];
