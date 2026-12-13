@@ -763,32 +763,49 @@ header.top{background-color:#ffc21a;border-color:#8a5a00}
 #preview .pvbox{display:flex;justify-content:center}
 #preview #pvimg{max-width:100%;max-height:calc(100dvh - 210px);height:auto;border-radius:8px}
 /* the cinematic view */
-#cine{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;cursor:none;background:#16222c center/cover;background-image:url(background.jpg?v=2)!important;box-shadow:inset 0 0 0 200vmax #0d162066}
+#cine{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;cursor:none;background:#16222c center/cover;background-image:url(background.jpg?v=2)!important;box-shadow:inset 0 0 0 200vmax #0a111acc}
 #cine.awake{cursor:auto}
 #cine>.xbtn{position:fixed;right:12px;top:12px;width:38px;height:38px;background:#d93a22;border-color:#8f2014;color:#fff;opacity:0;transition:opacity .3s}
 #cine.awake>.xbtn,#cine>.xbtn:focus-visible{opacity:1}
-#cinestage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;display:grid;grid-template-columns:520px 1fr 520px;grid-template-rows:96px minmax(0,1fr);gap:18px;padding:24px;box-sizing:border-box;color:var(--ink)}
-#cinestage>header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 22px;background:#ffc21a;border:4px solid var(--ink);border-radius:18px}
-#cinestage>header>img{width:62px;height:62px}
-#cinestage h2{margin:0;font:600 38px/1.05 Fredoka,Nunito,"Segoe UI",sans-serif}#cinestage h2 small{display:block;font:800 16px Nunito,"Segoe UI",sans-serif}
-#cinestage>header p{margin:0 0 0 auto;display:flex;gap:10px}
-#cinestage>header p span{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:5px 12px;border-radius:12px;background:var(--c);border:3px solid var(--ink);color:#fff;font-size:13px;font-weight:700}
-#cinestage>header p b{font:600 27px/1.1 Fredoka,Nunito,"Segoe UI",sans-serif}
-#cinestage>section{display:flex;flex-direction:column;min-height:0;background:#e9edf1;border:4px solid var(--ink);border-radius:18px;overflow:hidden}
-#cinestage h3{display:flex;justify-content:space-between;margin:0;padding:8px 18px 10px;background:#2f4152;color:#fff;font:600 24px Fredoka,Nunito,"Segoe UI",sans-serif}#cinestage h3 i{font-style:normal}
-#cinestage section>div{flex:1;min-height:0;overflow:hidden;padding:0;margin:10px}
-#cinestage ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-#cinestage ul.two{display:grid;grid-template-columns:1fr 1fr;align-content:start}
-#cinestage li.none{padding:30px;text-align:center;font-size:20px;background:none;border:0}
-.ccombos li{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff;border:2px solid #8a96a3;border-radius:10px;box-shadow:inset 0 6px 0 var(--k);padding-top:12px}
-.ccombos li svg{width:62px;height:62px;flex:none}
-.ccombos li p{margin:0;min-width:0}.ccombos li b{display:block;font:600 18px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif}.ccombos li span{display:block;font-size:14px;line-height:1.25;color:var(--soft)}
-#cinestage>.chive{padding:10px;background:#f5bb33}
-.chive svg{width:100%;height:100%;min-height:0}
-.cams li{background:#fff;border:2px solid #8a96a3;border-radius:10px;overflow:hidden;padding-bottom:4px}
-.cams li header{display:flex;align-items:center;gap:8px;padding:5px 9px;background:#fdf2c9;border-bottom:2px solid #c48800}
-.cams li header img{width:34px;height:34px}.cams li header b{font:600 16px/1.1 Fredoka,Nunito,"Segoe UI",sans-serif}
-.cams li p{display:flex;justify-content:space-between;gap:8px;margin:0;padding:2px 10px;font-size:14px}.cams li p em{font-style:normal;font-weight:800;white-space:nowrap}
+#cinestage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;display:grid;grid-template-columns:420px 1fr 620px;grid-template-rows:104px minmax(0,1fr);gap:24px;padding:30px 36px;box-sizing:border-box;color:#fff}
+#cinestage.four{grid-template-columns:300px 390px minmax(0,1fr) 400px;gap:18px}
+/* the title, and the counts */
+#cinestage>header{grid-column:1/-1;display:flex;align-items:center;gap:20px}
+#cinestage>header>img{width:92px;height:92px}
+#cinestage h2{margin:0;font:600 60px/1 Fredoka,Nunito,"Segoe UI",sans-serif;letter-spacing:.5px}
+#cinestage h2 small{display:block;margin-top:6px;font:800 19px Nunito,"Segoe UI",sans-serif;color:#ffc21a;letter-spacing:0}
+#cinestage>header p{margin:0 0 0 auto;display:flex;gap:12px}
+#cinestage>header p span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:112px;height:94px;border-radius:16px;background:#121c27;border-bottom:7px solid var(--c);font-size:15px;font-weight:800;color:#c3cfda;text-transform:uppercase;letter-spacing:1px}
+#cinestage>header p b{font:600 40px/1.05 Fredoka,Nunito,"Segoe UI",sans-serif;color:var(--c);letter-spacing:0}
+/* panels are only as tall as what's in them, and sit level with the middle of the hive */
+#cinestage>section{display:flex;flex-direction:column;align-self:center;max-height:100%;min-height:0;box-sizing:border-box;background:#121c27f2;border:2px solid #34485c;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #0007}
+#cinestage h3{display:flex;align-items:center;justify-content:space-between;margin:0;padding:14px 20px 12px;border-bottom:4px solid #ffc21a;font:600 28px/1 Fredoka,Nunito,"Segoe UI",sans-serif}
+#cinestage h3 i{font-style:normal;font-size:20px;min-width:38px;padding:5px 8px;border-radius:10px;background:#ffc21a;color:#121c27;text-align:center}
+#cinestage section>div{flex:0 1 auto;min-height:0;overflow:hidden;margin:14px}
+#cinestage ul{list-style:none;margin:0;padding:0;display:block;column-gap:10px}
+#cinestage section li{break-inside:avoid;margin:0 0 10px;background:#1d2b3a;border-radius:14px;overflow:hidden;min-width:0}
+#cinestage section li:last-child{margin-bottom:0}
+#cinestage section li.none{padding:34px 20px;text-align:center;font-size:20px;color:#93a4b5;background:none}
+.ccombos li{display:flex;align-items:center;gap:14px;padding:14px;border-left:8px solid var(--k)}
+.ccombos li svg{width:78px;height:78px;flex:none}
+.ccombos li p{margin:0;min-width:0}.ccombos li b{display:block;font:600 22px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif}.ccombos li span{display:block;margin-top:3px;font-size:16px;line-height:1.3;color:#aebdcc}
+/* the hive stands on the background by itself */
+#cinestage>section.chive{align-self:stretch;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.chive svg{width:100%;height:100%;min-height:0;filter:drop-shadow(0 16px 22px #000b)}
+.cams li{padding-bottom:7px}
+.cams li header{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:4px;background:#263a4f}
+.cams li header img{width:46px;height:46px;flex:none}.cams li header b{font:600 19px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif;min-width:0}
+.cams li p{display:flex;justify-content:space-between;gap:10px;margin:0;padding:3px 12px;font-size:16px;font-weight:600;color:#c9d5e0}.cams li p em{font-style:normal;font-weight:800;color:#ffd04d;white-space:nowrap}
+.ceq li header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#263a4f}
+.ceq .eqicon{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;background:none;border:0}.ceq .eqicon img{width:100%;height:100%;object-fit:contain}
+.ceq li header b{font:600 17px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif;min-width:0}
+.ceq .on{display:flex;flex-wrap:wrap;gap:3px;padding:7px 10px}.ceq .face{width:30px;height:28px}
+.ceq li p{margin:0;padding:0 10px 9px;font-size:14px;line-height:1.4;font-weight:600;color:#c9d5e0}
+.ceq ul.brief li:not(.rolled) p{display:none}
+.ceq ul.brief li header{flex-direction:column;gap:3px;text-align:center}.ceq ul.brief header b{align-self:stretch}
+.ceq ul.brief .on{justify-content:center}
+/* four panels side by side line up along the top */
+#cinestage.four>section:not(.chive){align-self:start}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top"><div class="brand"><button type="button" id="homebtn" title="Back to the home screen"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTE3IDRoMzBsMTUuNSAyOEw0NyA2MEgxN0wxLjUgMzJ6IiBmaWxsPSIjZmZiMDAwIiBzdHJva2U9IiMxYjJhMzUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE5LjUgOWgyNWwxMi44IDIzLTEyLjggMjNoLTI1TDYuNzAwIDMyeiIgZmlsbD0iI2ZmZDUwOSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKDQ1IDMyIDMyKSIgZmlsbD0iIzFiMmEzNSI+PHJlY3QgeD0iMjciIHk9IjI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMjgiIHJ4PSI1Ii8+PHBhdGggZD0iTTI2IDEwLjYwMEExMiAxMiAwIDEgMCAzOCAxMC42MDBWMjBsLTYgMy41MDAtNi0zLjUwMHoiLz48cGF0aCBkPSJNMjcgMzdoMTB2NEgyN3pNMjcgNDVoMTB2NEgyN3oiIGZpbGw9IiNmZmYiLz48L2c+PC9zdmc+" class="logo" alt="" width="40" height="40"><span>Home</span></button><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><span class="grp"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button></span><span class="grp"><button id="myhives">My hives</button><button id="export" class="main">Share</button></span><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
@@ -1958,19 +1975,40 @@ $("optrun").onclick=()=>{const b=$("optrun");b.disabled=true;b.textContent="Work
 const go=v=>{view(v);$("optim").scrollTop=0};
 $("opttabs").onclick=e=>{const b=e.target.closest("[data-view]");if(b)go(b.dataset.view)};
 $("optout").onclick=e=>{if(e.target.id!=="optapply"||!found)return;snap();hive=found.next;$("optim").close();all();toast("Hive updated. Undo brings the old one back.")};
-/* Cinematic view: the hive, its combos and every amulet stat on one 16:9 screen, for videos and streams.
+/* Cinematic view: the hive, its combos, beequips and every amulet stat on one 16:9 screen, for videos, streams
+   and screenshots. Nothing scrolls: a list too long for its column is shrunk until all of it shows.
    It is laid out at 1600 by 900 and scaled to the window, so a recording always looks the same. */
 function cineFit(){const d=$("cine");if(!d.open)return;$("cinestage").style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+/* only what this bee's beequip really has: a waxed stat is left out unless it was actually waxed on */
+function cineStats(h){const got=(ROLLS[h.q]||[]).map(([kind,name,range],i)=>{const v=(h.ev||{})[i],wax=range==="wax";
+  if(kind==="A")return wax&&!(h.ex||[]).includes(name)?"":`+Ability: ${name}`;
+  if(wax&&!v)return"";return`${kind==="H"?"Hive: ":""}${v?esc(v):range} ${name}`}).filter(Boolean);
+ return got.length?`<p>${got.join(" · ")}</p>`:""}
 function cineDraw(){const bees=hive.filter(Boolean),count=list=>bees.filter(b=>list.includes(b.bee)).length,red=count(RED),blue=count(BLUE),worn=amWorn();
- const chip=(v,l,c)=>`<span style="--c:${c}"><b>${v}</b>${l}</span>`;
- $("cinestage").innerHTML=`<header><img src="${document.querySelector(".brand img").src}" alt=""><h2>HiveUtils<small>hiveutils.github.io</small></h2><p>${chip(`${bees.length}/${owned}`,"bees","#2f4152")}${chip(bees.filter(b=>b.g).length,"gifted","#8f6600")}${chip(red,"red","#c2371f")}${chip(blue,"blue","#2569a8")}${chip(bees.length-red-blue,"colourless","#64707c")}</p></header>
- <section class="ccombos"><h3>Combos<i>${ACT.length}</i></h3><div><ul class="${ACT.length>7?"two":""}">${ACT.map(m=>`<li style="--k:${hue(m.i)}">${shape(m.i)}<p><b>${LIST[m.i].name}</b><span>${LIST[m.i].fx}</span></p></li>`).join("")||"<li class=\"none\">No combos yet</li>"}</ul></div></section>
+ /* bees wearing the same beequip with the same numbers share a card */
+ const wear=new Map();bees.filter(h=>h.q).forEach(h=>{const key=h.q+"|"+rolled(h),x=wear.get(key)||wear.set(key,{h,on:[]}).get(key);x.on.push(h)});
+ const equips=[...wear.values()].sort((a,b)=>a.h.q.localeCompare(b.h.q)),worns=bees.filter(h=>h.q).length;
+ $("cinestage").classList.toggle("four",!!equips.length);
+ const stat=(v,l,c)=>`<span style="--c:${c}"><b>${v}</b>${l}</span>`;
+ const panel=(cls,title,count,items,none)=>`<section class="${cls}"><h3>${title}<i>${count}</i></h3><div><ul>${items||`<li class="none">${none}</li>`}</ul></div></section>`;
+ $("cinestage").innerHTML=`<header><img src="${document.querySelector(".brand img").src}" alt=""><h2>My Hive<small>Made with hiveutils.github.io</small></h2><p>${stat(`${bees.length}/${owned}`,"Bees","#fff")}${stat(bees.filter(b=>b.g).length,"Gifted","#ffc21a")}${stat(red,"Red","#f0604a")}${stat(blue,"Blue","#4ea3ee")}${stat(bees.length-red-blue,"Colourless","#b9c4ce")}</p></header>
+ ${panel("ccombos","Combos",ACT.length,ACT.map(m=>`<li style="--k:${hue(m.i)}">${shape(m.i)}<p><b>${LIST[m.i].name}</b><span>${LIST[m.i].fx}</span></p></li>`).join(""),"No combos yet")}
  <section class="chive" data-copy></section>
- <section class="cams"><h3>Amulets<i>${worn.length}</i></h3><div><ul class="${worn.length>3?"two":""}">${worn.map(k=>`<li><header><img src="${amPic(k)}" alt=""><b>${AMU[k].name}</b></header>${amRolls(k,amPicks[k]).map(([id,v])=>`<p><span>${AMSTATS[id][0]}</span><em>${amVal(id,v)||"Passive"}</em></p>`).join("")||"<p><span>No stats picked</span></p>"}</li>`).join("")||"<li class=\"none\">No amulets equipped</li>"}</ul></div></section>`;
+ ${equips.length?panel("ceq","Beequips",worns,equips.map(({h,on})=>`<li class="${rolled(h)?"rolled":""}"><header>${eqIcon(h.q)}<b>${h.q}${on.length>1?" × "+on.length:""}</b></header><span class="on">${[...new Set(on.map(x=>x.bee))].map(miniBee).join("")}</span>${cineStats(h)}</li>`).join("")):""}
+ ${panel("cams","Amulets",worn.length,worn.map(k=>`<li><header><img src="${amPic(k)}" alt=""><b>${AMU[k].name}</b></header>${amRolls(k,amPicks[k]).map(([id,v])=>`<p><span>${AMSTATS[id][0]}</span><em>${amVal(id,v)||"Passive"}</em></p>`).join("")||"<p><span>No stats picked</span></p>"}</li>`).join(""),"No amulets equipped")}`;
  $("cinestage").querySelector(".chive").append(boardCopy())}
-/* a long list is shrunk until all of it shows, since a video can't scroll */
-function cineShrink(){$("cinestage").querySelectorAll("section>div").forEach(d=>{const list=d.firstElementChild;list.style.zoom=1;
- for(let z=1;z>.4&&list.getBoundingClientRect().height>d.getBoundingClientRect().height+1;z-=.04)list.style.zoom=z})}
+/* A long list is shrunk until all of it shows, since a video can't scroll. */
+function cineZoom(d){const list=d.firstElementChild,fits=z=>{list.style.zoom=z;return list.getBoundingClientRect().height<=d.getBoundingClientRect().height+1&&[...list.querySelectorAll("header b")].every(b=>b.scrollWidth<=b.clientWidth+1)};
+ if(fits(1))return 1;let lo=.15,hi=1;for(let k=0;k<8;k++){const mid=(lo+hi)/2;fits(mid)?lo=mid:hi=mid}fits(lo);return lo}
+/* each list is packed into however many columns leave it largest */
+function cinePack(d,most){const list=d.firstElementChild;let best=[0,1];
+ for(let n=1;n<=Math.min(most,list.children.length);n++){list.style.columnCount=n;const z=cineZoom(d);if(z>best[0]+.01)best=[z,n]}
+ list.style.columnCount=best[1];return cineZoom(d)}
+function cineShrink(){const at=c=>$("cinestage").querySelector(`.${c}>div`);
+ cinePack(at("ccombos"),2);cinePack(at("cams"),3);
+ const d=at("ceq");if(!d)return;const list=d.firstElementChild;list.classList.remove("brief");
+ /* too many to read: the standard ranges go, and the numbers typed in stay */
+ if(cinePack(d,5)<.66){list.classList.add("brief");cinePack(d,5)}}
 let cineIdle;
 function cineWake(){const d=$("cine");d.classList.add("awake");clearTimeout(cineIdle);cineIdle=setTimeout(()=>d.classList.remove("awake"),2200)}
 function showCine(){drop();panels();draw();$("share").close();
