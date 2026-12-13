@@ -256,7 +256,9 @@ ul{list-style:none}li[hidden]{display:none!important}ul li.nomatch{padding:14px;
 .incombo{border-top:4px solid var(--c);padding-top:8px;display:flex;flex-direction:column;gap:6px}.incombo>b,.incombo>small{display:block}
 .owned{display:flex;gap:8px;align-items:center;font-size:13px}.owned{flex-wrap:nowrap}#owned{flex:1;min-width:0;height:22px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}#owned::-webkit-slider-runnable-track{height:12px;border-radius:6px;border:2px solid var(--line);background:repeating-linear-gradient(90deg,#0000 0 calc(4% - 2px),var(--tile) calc(4% - 2px) 4%),linear-gradient(90deg,var(--honey) var(--p,100%),#c9ced4 var(--p,100%))}#owned::-moz-range-track{height:12px;border-radius:6px;border:2px solid var(--line);background:repeating-linear-gradient(90deg,#0000 0 calc(4% - 2px),var(--tile) calc(4% - 2px) 4%),linear-gradient(90deg,var(--honey) var(--p,100%),#c9ced4 var(--p,100%))}#owned::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-5px;border-radius:50%;background:#fff;border:3px solid var(--ink)}#owned::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink)}#ownedn{width:3.2ch;flex:none;text-align:center;font:inherit;font-weight:800;background:#fff;border:2px solid var(--line);border-radius:7px;padding:2px 0}.bee.down{opacity:.4}.bee.down:hover{opacity:.75}.pick{max-height:360px;overflow:auto}.pick .bee{cursor:pointer}.pick .bee svg{width:40px;height:37px}
 #toast{position:fixed;left:50%;bottom:24px;z-index:9;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);background:var(--win);color:var(--ink);border:3px solid var(--edge);border-radius:12px;box-shadow:0 10px 26px #0005;padding:8px 16px 8px 12px;font-size:14px;font-weight:600;line-height:1.3;opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .2s,transform .2s}#toast:not(.show){visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}#toast.show{opacity:1;transform:translate(-50%,0)}#toast::before{content:"";flex:none;width:16px;height:18px;background:var(--honey);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-#ghost{position:fixed;z-index:7;pointer-events:none;background:var(--honey);border-radius:99px;padding:4px 12px}
+#ghost{position:fixed;z-index:7;pointer-events:none;opacity:.92;filter:drop-shadow(0 8px 8px #0007)}#ghost svg{display:block}
+body.dragging,body.dragging *{cursor:grabbing!important}
+#bees [data-b],#combolist [data-i]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 dialog{margin:auto;width:min(460px,calc(100vw - 32px));background:var(--grit),var(--win);color:var(--ink);border:3px solid var(--edge);border-radius:12px;padding:18px;box-shadow:0 18px 44px #000a}dialog::backdrop{background:#0b0f12b3}
 dialog:focus{outline:0}.dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}dialog h2{font-size:19px}dialog h3{font-size:14px;margin:12px 0 4px}dialog small{color:var(--soft);font-size:12px}.xbtn{flex:none;width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center}.dsec{display:flex;align-items:center;justify-content:space-between;gap:10px}.dsec h3{margin-bottom:0}.codehead+*{margin-top:0}.grow{flex:1}.widebtn{display:block;width:100%}#share[data-mode=export] .only-import,#share[data-mode=import] .only-export{display:none}#share[data-mode=export] textarea{margin-top:0}#linkbox{flex:1;min-width:0;background:#fff;border:2px solid var(--line);border-radius:8px;padding:5px 8px;color:var(--ink);font:12px ui-monospace,Consolas,monospace}dialog textarea{width:100%;margin-top:12px;padding:10px;border:2px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical;word-break:break-all}
@@ -1294,7 +1296,15 @@ function hint(){const h=$("hint"),touch=TOUCH.matches;
  h.className="holding";h.innerHTML=`<span>${held.kind==="move"?"Moving":held.kind==="brush"?"Applying":"Placing"} <b>${held.name}</b>: ${how}</span><button id="done">${held.kind==="bee"||held.kind==="brush"?"Done":"Cancel"}</button>`;$("done").onclick=()=>{drop();panels();draw()}}
 $("hint").onpointerenter=()=>{if(held)return;clearTimeout(tipTimer);tipTimer=setTimeout(()=>$("hint").classList.remove("faded"),350)};
 $("hint").onpointerleave=()=>{if(!held)fadeTip(2500)};
-function ghost(e){const g=$("ghost");if(!drag||!drag.on||!e){g.hidden=true;return}g.hidden=false;g.textContent=held?held.name:"";g.style.left=e.clientX+14+"px";g.style.top=e.clientY+14+"px"}
+/* What is being dragged is drawn as itself, at the size it will be on the hive, held by the bee that lands on the slot. */
+let ghostOf;
+function ghost(e){const g=$("ghost");if(!drag||!drag.on||!e||!held||!held.shape){g.hidden=true;return}
+ const scale=$("board").getScreenCTM()?.a||1,key=held.shape.map(s=>[s.bee,s.g,s.c,s.u]).join()+"|"+held.grab+"|"+scale.toFixed(3);
+ if(key!==ghostOf){ghostOf=key;const q=held.shape,mc=q.reduce((a,s)=>a+s.c,0)/q.length,mu=q.reduce((a,s)=>a+s.u,0)/q.length;
+  const at=held.grab>=0?q[held.grab]:q.slice().sort((a,b)=>Math.hypot(a.c-mc,a.u-mu)-Math.hypot(b.c-mc,b.u-mu))[0];
+  const P=q.map(s=>[(s.c-at.c)*R*1.5,-(s.u-at.u)*H/2]),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs)-R,y0=Math.min(...ys)-R,w=Math.max(...xs)+R-x0,h=Math.max(...ys)+R-y0;
+  g.innerHTML=`<svg viewBox="${x0} ${y0} ${w} ${h}" width="${w*scale}" height="${h*scale}">${q.map((s,i)=>face(s.bee,...P[i],R-1,s.g??gift)).join("")}</svg>`;g.dataset.x=x0*scale;g.dataset.y=y0*scale}
+ g.hidden=false;g.style.left=e.clientX+ +g.dataset.x+"px";g.style.top=e.clientY+ +g.dataset.y+"px"}
 function closeMenu(){$("menu").hidden=true}
 const COMPACT=matchMedia("(max-width:1100px)"),TOUCH=matchMedia("(pointer:coarse)");
 const sheet=name=>{document.body.dataset.sheet=name||"";document.querySelectorAll("#dock button").forEach(b=>b.classList.toggle("on",!!name&&b.dataset.open===(name==="active"?"active":tab)))};
@@ -1393,28 +1403,51 @@ const dlgSize=new ResizeObserver(popupLines),dlgOpen=new MutationObserver(list=>
 document.querySelectorAll("dialog:not(#home):not(#tour):not(#cine)").forEach(d=>{dlgOpen.observe(d,{attributes:true,attributeFilter:["open"]});dlgSize.observe(d)});
 addEventListener("resize",()=>requestAnimationFrame(popupLines));
 /* One pointer handler covers clicking, painting and dragging. */
+/* where a drag is aiming: a finger hides what is under it, so touch aims a little above */
+const aim=e=>({clientX:e.clientX,clientY:drag&&drag.on&&drag.type==="touch"?e.clientY-36:e.clientY});
+/* the slot under a point; while dragging, the gaps and the rim count as the nearest slot, so a near miss still lands */
+function slotNear(p){const n=slotAt(p);if(n)return n;
+ const el=document.elementFromPoint(p.clientX,p.clientY);if(!el||!el.closest(".stage")||el.closest("button"))return null;
+ const m=$("board").getScreenCTM();if(!m)return null;const q=new DOMPoint(p.clientX,p.clientY).matrixTransform(m.inverse());
+ let best=null,far=R*1.3;for(let k=1;k<=50;k++){const[x,y]=pos(k),d=Math.hypot(q.x-x,q.y-y);if(d<far){far=d;best=k}}return best}
+function startDrag(){const touch=drag.type==="touch";drag.on=true;sel=null;closeMenu();$("tip").hidden=true;document.body.classList.add("dragging");
+ if(drag.src){const d=drag.src.dataset;held=d.b?pickUp(d.b):group(+d.i);
+  /* the list isn't redrawn under a finger, which would lose the touch */
+  if(!touch)panels();if(COMPACT.matches)sheet()}
+ else if(!held&&hive[drag.n-1])held=lift([drag.n],drag.n,hive[drag.n-1].bee)}
+function endDrag(){const d=drag;drag=null;if(d)clearTimeout(d.press);document.body.classList.remove("dragging");ghost();return d}
 addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest("#menu"))return;const n=slotAt(e),card=e.target.closest("#bees [data-b],#combolist [data-i]");
  if(sel&&!n){sel=null;closeMenu();draw()}
- if(card){if(e.pointerType!=="touch"){e.preventDefault();drag={x:e.clientX,y:e.clientY,src:card,on:false}}return}
+ if(card){drag={x:e.clientX,y:e.clientY,src:card,on:false,type:e.pointerType};
+  /* a mouse drags at once; a finger holds a moment first, so that swiping still scrolls the list */
+  if(e.pointerType==="touch")drag.press=setTimeout(()=>{if(!drag||drag.src!==card)return;startDrag();navigator.vibrate?.(12);ghost({clientX:drag.x,clientY:drag.y-36})},230);
+  else e.preventDefault();return}
  if(!n)return;e.preventDefault();$("tip").hidden=true;drag={x:e.clientX,y:e.clientY,n,on:false,type:e.pointerType,painted:false};
  if(held&&held.kind==="brush"){drag.painted=true;stroke=false;brushAt(n)}
  else if(held&&held.kind==="bee"){drag.painted=true;snap();const r=result(held,n);hive=r.next;if(RARITY[held.name]==="Event"){toast(held.name+" placed");held=null;panels()}all()}});
-addEventListener("pointermove",e=>{if(stickerHeld())return;const n=slotAt(e);
- if(drag&&!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7){drag.on=true;sel=null;closeMenu();
-  if(drag.src){const d=drag.src.dataset;held=d.b?pickUp(d.b):group(+d.i);panels()}
-  else if(!held&&hive[drag.n-1])held=lift([drag.n],drag.n,hive[drag.n-1].bee)}
- if(drag&&drag.painted){if(n&&n!==drag.n&&held){drag.n=n;if(held.kind==="brush")brushAt(n);else{hive=result(held,n).next;all()}}return}
- ghost(e);if(n!==hover){hover=n;if(held)draw()}
+addEventListener("pointermove",e=>{if(stickerHeld())return;
+ if(drag&&!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7){
+  if(drag.src&&drag.type==="touch")return void endDrag();
+  startDrag()}
+ if(drag&&drag.painted){const n=slotAt(e);if(n&&n!==drag.n&&held){drag.n=n;if(held.kind==="brush")brushAt(n);else{hive=result(held,n).next;all()}}return}
+ const p=aim(e),n=drag&&drag.on?slotNear(p):slotAt(e),fits=!!(n&&held&&result(held,n));
+ /* over a slot it fits, the hive itself shows where it will go; anywhere else the bees follow the pointer */
+ ghost(fits?null:p);if(n!==hover){hover=n;if(held)draw()}
  if(!held&&!drag&&e.pointerType!=="touch"){tip(e,n);const k=n?OWN[n]??null:null;if(k!==hi&&!e.target.closest("#active,#combolist")){hi=k;draw()}}});
-addEventListener("pointerup",e=>{const d=drag;if(!d)return;const n=slotAt(e);drag=null;ghost();
+addEventListener("pointerup",e=>{const d=drag;if(!d)return;const p=aim(e),n=d.on?slotNear(p):slotAt(e);endDrag();
  if(d.painted)return;
- if(d.on){if(!held)return;const h=held;
-  if(n)put(n);held=null;hover=null;panels();return draw()}
+ if(d.on){
+  /* the press that began a drag must not also count as a tap on the card */
+  if(d.src){const eat=c=>{c.stopPropagation();c.preventDefault()};addEventListener("click",eat,{capture:true,once:true});setTimeout(()=>removeEventListener("click",eat,true),60)}
+  if(!held)return;if(n)put(n);held=null;hover=null;panels();return draw()}
  if(d.src)return;
  if(n!==d.n)return;
  if(held){if(d.type==="touch"&&armed!==n){armed=hover=n;return draw()}armed=null;hover=null;put(n);return}
  open(n)});
-addEventListener("pointercancel",()=>{if(drag){const was=drag.on;drag=null;ghost();if(was){held=null;panels();draw()}}});
+addEventListener("pointercancel",()=>{const d=endDrag();if(d&&d.on){held=null;hover=null;panels();draw()}});
+document.addEventListener("touchmove",e=>{if(drag&&drag.on)e.preventDefault()},{passive:false});
+/* holding a finger on a card picks it up, so the browser's own menu stays out of the way */
+$("tools").addEventListener("contextmenu",e=>{if(e.target.closest("[data-b],[data-i]"))e.preventDefault()});
 $("board").addEventListener("pointerleave",e=>{if(e.pointerType==="touch")return;$("tip").hidden=true;hi=null;if(!drag){hover=armed=null}draw()});
 $("board").addEventListener("contextmenu",e=>{e.preventDefault();const n=slotAt(e);if(held){drop();panels();return draw()}if(n&&hive[n-1]){remove([n]);toast("Removed. Ctrl+Z brings it back")}});
 $("active").onmouseover=e=>{if(stickerHeld())return;const l=e.target.closest("li[data-k]");const k=l?+l.dataset.k:null;if(k!==hi){hi=k;draw()}};
