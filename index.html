@@ -597,7 +597,9 @@ dialog{-webkit-user-select:none;user-select:none}
 #ask{width:min(360px,calc(100vw - 32px))}#ask h2{overflow-wrap:anywhere}#ask p{margin:4px 0 14px}
 .askbtns{display:flex;gap:8px}.askbtns button{flex:1}#askyes{background:#b3261e;border-color:#7d1a15;color:#fff}
 /* the tutorial acting it out on the real interface: dimming, then what is being used, then the card and the pointer */
-body.touring #tour[open]{display:contents}
+/* The dialog must not be a layer of its own, or its card can't sit above what is raised for it and the hive draws
+   over the tutorial. "Absolute" with no z-index makes no layer in any browser; "display:contents" is not reliable. */
+body.touring #tour[open]{position:absolute;inset:auto;left:0;top:0;width:0;height:0;overflow:visible;z-index:auto}
 #tourshield{position:fixed;inset:0;z-index:30}
 body.touring #spot{z-index:30}body.touring #tourline{z-index:31}
 body.touring .demoup{z-index:32!important;pointer-events:none}
@@ -758,6 +760,11 @@ header.top{background-color:#ffc21a;border-color:#8a5a00}
 }
 /* the key under the label depends on what is in hand */
 @media(min-width:1101px){#hint.holding.equipping::after{content:"Green: can wear it. Red: can't."}#hint.holding.brushing::after{display:none}}
+/* on a phone the panels and the bee menu take the whole screen (the tutorial keeps them clear of its own card) */
+@media(max-width:700px),(max-width:1100px) and (max-height:500px){
+ body:not(.touring) main>aside.window{left:0;right:0;top:0;bottom:0;width:auto;height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
+ body:not(.touring) #menu,body:not(.touring) #menu.up,body:not(.touring) #menu.picker{left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);width:auto;max-width:none;height:auto;max-height:none;margin:0;border:0;border-radius:0}
+}
 /* the lines and ring from a popup back to its button */
 .dlgline{z-index:1}.leaders rect{fill:none;stroke:var(--honey);stroke-width:3}
 /* sharing: one box for each way of doing it */
