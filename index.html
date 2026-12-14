@@ -1062,6 +1062,21 @@ dialog>p{margin:0 0 12px;line-height:1.45}
  #menu{gap:6px}#menu .msec{padding:0 8px 8px;gap:6px}#menu .msec>h4{margin:0 -8px 2px}
  .muts button{padding:3px 6px;min-height:28px;font-size:11px}.acts button{padding:4px}
 }
+
+/* Combos on the hive, as rows with a count at the right; under them the closest unfinished ones, greyed, with what is missing */
+#active li.crow{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;padding:7px 10px;margin:0;border:0;border-bottom:1px solid #d5dbe1;border-radius:0;background:none;box-shadow:none}
+#active li.crow:hover{background:#f3f6f8}
+#active li.crow svg{width:52px;height:46px}
+#active li.crow p{font-size:12px;margin:1px 0 0}
+#active .cn{font:800 13px/1 Nunito,sans-serif;padding:5px 8px;border-radius:6px;background:var(--honey);border:1px solid #8a5a00;color:var(--ink)}
+#active li.near{cursor:pointer}#active li.near>svg,#active li.near>div{opacity:.6}#active li.near>svg{filter:grayscale(1)}
+#active li.near:hover>svg,#active li.near:hover>div{opacity:1}#active li.near:hover>svg{filter:none}
+#active li.near .cn{background:#e9edf1;border-color:#9aa4ad;color:#3d4954}
+#active li.nearhead{margin:16px 10px 4px;font:800 11px/1 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5d6873}
+#active{background:#fff;border-radius:8px;border:1px solid #c5ccd3;padding:0}
+#active li.none{border-bottom:0}
+#active li.nearhead{display:block;padding:0;border:0;border-radius:0;background:none!important;box-shadow:none;min-height:0}
+#active li.crow,#active li.nearhead{background-image:none!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top"><div class="brand"><img class="logo" alt=""><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><span class="grp"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button></span><span class="grp"><button id="myhives">My hives</button><button id="export" class="main">Share</button></span><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
@@ -1460,8 +1475,15 @@ function all(){clean();ACT=best(matches(hive));OWN={};ACT.forEach((m,k)=>m.cells
  const nc=bs.length-r-b,g=bs.filter(h=>h.g).length;
  $("stats").innerHTML=`<div class="line"><strong>${bs.length}<small> / 50 bees</small></strong><span class="gcount">${wimg(STARURL)}${g} gifted</span></div><div class="meter" role="img" aria-label="${r} red, ${b} blue, ${nc} colourless"><i style="width:${r*2}%;background:var(--red)"></i><i style="width:${b*2}%;background:var(--blue)"></i><i style="width:${nc*2}%;background:#f4f6f8"></i></div><div class="line key"><span>${wimg(FLOWER.R,"fl")}${r} red</span><span>${wimg(FLOWER.B,"fl")}${b} blue</span><span>${wimg(FLOWER.W,"fl")}${nc} colourless</span></div>`;
  $("acount").textContent=$("dcount").textContent=ACT.length;
- $("active").innerHTML=ACT.map((m,k)=>`<li data-k="${k}" style="--k:${hue(m.i)}">${shape(m.i)}<div><b>${LIST[m.i].name}</b><p>${LIST[m.i].fx}</p></div></li>`).join("")||empty(comboPic(),"No combos yet","Drag one from the Combos tab onto the hive.");
+ const done=ACT.map((m,k)=>{const n=LIST[m.i].slots.length;return`<li data-k="${k}" class="crow">${shape(m.i)}<div><b>${LIST[m.i].name}</b><p>${LIST[m.i].fx}</p></div><span class="cn">${n}/${n}</span></li>`}).join(""),close=nearCombos();
+ $("active").innerHTML=(done||empty(comboPic(),"No combos yet","Drag one from the Combos tab onto the hive."))+(close.length?`<li class="nearhead">Almost there</li>`+close.map(x=>`<li class="crow near" data-near="${x.i}" title="Pick up ${LIST[x.i].name} to place it">${shape(x.i)}<div><b>${LIST[x.i].name}</b><p>${x.miss.length?"Needs "+x.miss.join(", "):"All the bees are here: place them in this shape"}</p></div><span class="cn">${x.got}/${x.n}</span></li>`).join(""):"");
  bonuses();abilities();loadout();document.querySelectorAll("#bees [data-b],#menu [data-pick]").forEach(b=>b.classList.toggle("down",!!downAt(b.dataset.b||b.dataset.pick)));$("undo").disabled=!past.length;$("redo").disabled=!future.length;draw();hint();markCombos();if(!demoing)try{localStorage.setItem("hive",JSON.stringify(hive))}catch(e){}}
+/* Combos not on the hive yet that its bees already half fill or more, closest first: how many of the combo's bees the hive has, and what is missing */
+function nearCombos(){const live=new Set(ACT.map(m=>m.i)),have={},gifted={};
+ hive.forEach(h=>{if(!h)return;have[h.bee]=(have[h.bee]||0)+1;if(h.g)gifted[h.bee]=(gifted[h.bee]||0)+1});
+ return LIST.map((c,i)=>{if(live.has(i))return null;const need=new Map();c.slots.forEach(s=>{const k=s.bee+(s.g?"*":"");need.set(k,(need.get(k)||0)+1)});
+  let got=0;const miss=[];need.forEach((n,k)=>{const g=k.endsWith("*"),b=k.replace("*",""),a=Math.min(n,(g?gifted[b]:have[b])||0);got+=a;if(a<n)miss.push(`${n-a} × ${g?"gifted ":""}${b}`)});
+  return{i,got,n:c.slots.length,miss}}).filter(x=>x&&x.got>0&&x.got/x.n>=.5).sort((a,b)=>b.got/b.n-a.got/a.n||b.got-a.got).slice(0,5)}
 function bonuses(){const got={};hive.forEach((h,k)=>{if(h&&h.g)(got[h.bee]=got[h.bee]||[]).push(k+1)});
  const list=Object.keys(RARITY).filter(b=>got[b]);$("bcount").textContent=list.length;
  $("bonuses").innerHTML=list.map(b=>`<li data-b="${b}"><svg viewBox="-30 -28 60 56">${face(b,0,0,27,true)}${marks(0,0,27,true,"")}</svg><div><b>${b}</b><p>${BONUS[b]}</p></div></li>`).join("")||empty(wimg(STARURL),"No hive bonuses yet","Add a gifted bee to the hive.")}
@@ -1743,6 +1765,8 @@ $("board").addEventListener("pointerleave",e=>{if(e.pointerType==="touch")return
 $("board").addEventListener("contextmenu",e=>{e.preventDefault();const n=slotAt(e);if(held){drop();panels();return draw()}if(n&&hive[n-1]){remove([n]);toast("Removed. Ctrl+Z brings it back")}});
 $("active").onmouseover=e=>{if(stickerHeld())return;const l=e.target.closest("li[data-k]");const k=l?+l.dataset.k:null;if(k!==hi){hi=k;draw()}};
 $("active").onmouseleave=()=>{hi=null;draw()};
+/* a combo that is almost there is picked up by clicking it, ready to place */
+$("active").addEventListener("click",e=>{const l=e.target.closest("li[data-near]");if(!l)return;hold(group(+l.dataset.near));if(COMPACT.matches)sheet()});
 /* pointing at a combo you already have lights it up on the hive, as the right panel does */
 $("combolist").onmouseover=e=>{if(stickerHeld()||held)return;const b=e.target.closest("[data-i]"),at=b?ACT.findIndex(m=>m.i===+b.dataset.i):-1,k=at<0?null:at;if(k!==hi){hi=k;draw()}};
 $("combolist").onmouseleave=()=>{hi=null;draw()};
@@ -1768,7 +1792,7 @@ document.querySelectorAll("[data-fold]").forEach(b=>b.onclick=e=>{e.stopPropagat
 const RLISTS=["active","bonuses","abils","curmuts","curequips"],RFIND={active:"Search combos, effects or bees",bonuses:"Search bonuses or bees",abils:"Search abilities",curmuts:"Search mutations or bees",curequips:"Search beequips"},rwords={};let rtab="active";
 /* Rows are matched on their text plus the names of the bees they involve. */
 function rfilter(){const q=(rwords[rtab]||"").trim().toLowerCase(),list=$(rtab);let shown=0,rows=0;
- [...list.children].forEach(li=>{if(li.matches(".none,.nomatch"))return;rows++;const bees=rtab==="active"?ACT[+li.dataset.k].cells.map(c=>hive[c-1].bee):[];
+ [...list.children].forEach(li=>{if(li.matches(".none,.nomatch,.nearhead"))return;rows++;const bees=rtab==="active"&&li.dataset.k?ACT[+li.dataset.k].cells.map(c=>hive[c-1].bee):[];
   li.hidden=!!q&&!(li.textContent+" "+bees.map(b=>b+" bee").join(" ")).toLowerCase().includes(q);if(!li.hidden)shown++});
  list.querySelector(".nomatch")?.remove();if(q&&rows&&!shown)list.insertAdjacentHTML("beforeend",`<li class="nomatch">Nothing matches.</li>`)}
 function rshow(){$("rsearch").hidden=!RFIND[rtab];$("rsearch").placeholder=RFIND[rtab]||"";$("rsearch").setAttribute("aria-label",RFIND[rtab]||"Search");$("rsearch").value=rwords[rtab]||"";rfilter()}
