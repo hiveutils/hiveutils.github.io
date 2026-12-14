@@ -941,6 +941,9 @@ header nav #openopt2:hover{background:#fff}#openopt2 svg{fill:#c48800}
  header nav .grp>button{flex:1 1 0;min-width:0;padding:7px 4px;font-size:13.5px}
  header nav #openopt2{flex:1 0 100%;margin:0}
  #navfold{flex:none;width:34px}
+ /* folded away: only the Tools button stays, at the right */
+ body.fold-top header nav>:not(#navfold){display:none!important}
+ body.fold-top header nav{justify-content:flex-end}body.fold-top #navfold{width:auto;padding:6px 10px}
 }
 /* the side buttons by the hive follow the same plain style */
 #corner button{background:#fffffff2}
@@ -1019,6 +1022,45 @@ header nav #openopt2:hover{background:#fff}#openopt2 svg{fill:#c48800}
  #turnup{display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#ffc21a;color:var(--ink)}
  #turnup svg{width:48px;height:48px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;transform:rotate(90deg)}
  #turnup p{margin:0;max-width:360px;font-size:15px;line-height:1.45}#turnup b{display:block;font-size:20px;margin-bottom:4px}
+}
+
+/* Spacing: one scale everywhere. 8px between things in a row, 10-12px between rows and sections,
+   12px inside the edges of panels and windows, and headings kept clear of what follows them. */
+#tools .pane{padding:10px;gap:10px}
+.paintnote{margin:0 4px;line-height:1.45}
+#bees.scroll{padding-top:4px}
+.well{margin-bottom:10px}
+.well[data-r],#stks .well,#equiplist .well{padding:0 8px 10px}
+.well[data-r]>h4,#menu .well[data-r]>h4,#stks .well>h4,#equiplist .well>h4{margin:0 -8px 10px}
+.well .grid{gap:6px}
+/* hive settings */
+#giftslot,.setup .bulk,.setup .owned{padding:8px 10px}
+.setup .bulk{gap:8px}.setup .owned{gap:10px}
+/* the bee menu */
+#menu{gap:10px}
+#menu .msec{padding:0 9px 10px;gap:8px}
+#menu .msec>h4{margin:0 -9px 4px}
+#menu .field{gap:10px}#menu .altrow{gap:10px}
+.muts{gap:6px}.muts button{padding:5px 6px;min-height:30px;gap:5px}
+.acts{gap:6px}.acts button{padding:7px 10px}
+/* what is on your hive */
+#rsearch{margin:10px 10px 0}
+#active{margin:10px;padding:4px 6px 8px 0}
+#active li{padding:8px 10px;margin-bottom:8px;gap:10px}
+#active li p{margin-top:2px}
+/* the "how it works" card */
+#hint p{padding:2px 12px 11px;line-height:1.45}
+/* windows */
+dialog .dhead{margin-bottom:10px}
+dialog>p{margin:0 0 12px;line-height:1.45}
+.way{padding:0 12px 12px;margin-bottom:12px}.way>h3{margin:0 -12px 10px}.way>p{margin:0 0 10px;line-height:1.45}
+.saverow,.dbtns{gap:8px}
+#hives .saverow{margin:0 0 12px}
+#hivelist li{padding:8px 10px;margin-bottom:6px;gap:8px}
+/* short phone screens keep the old tighter menu so it still fits */
+@media(max-width:1100px) and (max-height:700px){
+ #menu{gap:6px}#menu .msec{padding:0 8px 8px;gap:6px}#menu .msec>h4{margin:0 -8px 2px}
+ .muts button{padding:3px 6px;min-height:28px;font-size:11px}.acts button{padding:4px}
 }
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
@@ -1736,7 +1778,7 @@ function rshow(){$("rsearch").hidden=!RFIND[rtab];$("rsearch").placeholder=RFIND
  document.querySelectorAll("[data-tab],[data-rtab]").forEach(b=>{const k=b.dataset.tab||b.dataset.rtab;const txt=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(txt){const l=document.createElement("span");l.className="lbl";l.textContent=txt.textContent.trim();txt.replaceWith(l)}
   b.title=b.querySelector(".lbl")?.textContent||"";if(TI[k])b.insertAdjacentHTML("afterbegin",`<span class="ti" aria-hidden="true">${TI[k]}</span>`)});
  /* when a strip runs out of room, the tabs that aren't open show just their icon */
- const fit=t=>{t.classList.remove("tight");if([...t.querySelectorAll("[data-tab],[data-rtab]")].some(b=>{const l=b.querySelector(".lbl");return b.scrollWidth>b.clientWidth+1||(l&&l.scrollWidth>l.clientWidth+1)}))t.classList.add("tight")},ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+ const fit=t=>{t.classList.remove("tight");if([...t.querySelectorAll("[data-tab],[data-rtab]")].some(b=>{const l=b.querySelector(".lbl");return b.scrollWidth>b.clientWidth+1||(l&&l.scrollWidth>l.clientWidth+1)}))t.classList.add("tight")},ro=new ResizeObserver(es=>requestAnimationFrame(()=>es.forEach(e=>fit(e.target))));
  document.querySelectorAll(".tabs").forEach(t=>{ro.observe(t);t.addEventListener("click",()=>requestAnimationFrame(()=>fit(t)))})}
 $("rsearch").oninput=e=>{rwords[rtab]=e.target.value;rfilter()};
 document.querySelectorAll("[data-rtab]").forEach(t=>t.onclick=()=>{rtab=t.dataset.rtab;document.querySelectorAll("[data-rtab]").forEach(x=>x.classList.toggle("on",x===t));RLISTS.forEach(id=>$(id).hidden=id!==rtab);rshow();hi=null;draw()});
