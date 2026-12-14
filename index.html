@@ -796,16 +796,18 @@ body.cineon>header,body.cineon>main,body.cineon>nav{content-visibility:hidden}
 .ccombos ul.brief li span{display:none}.ccombos ul.brief li svg{width:66px;height:66px}
 #cinestage .chive svg{width:100%;height:100%;min-height:0;will-change:transform}
 #cinestage .camulets ul{display:flex;gap:30px;align-items:flex-start}
-#cinestage .camulets li{flex:1;display:flex;flex-direction:column;gap:18px;margin:0}
+#cinestage .camulets li{min-width:0;flex:1;display:flex;flex-direction:column;gap:18px;margin:0}
 .am header{display:flex;align-items:center;gap:10px;margin-bottom:3px}
 .am header img{width:52px;height:52px;flex:none;filter:drop-shadow(0 3px 0 #0009)}.am header b{font:600 24px/1.1 Fredoka,Nunito,"Segoe UI",sans-serif;color:#ffc21a;min-width:0}
-.am p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-size:19px;line-height:1.45;font-weight:800}
+.am p{border-bottom:1px solid #ffffff2e;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-size:19px;line-height:1.45;font-weight:800}
 .am p em{font-style:normal;font-weight:900;font-size:20px;color:#8ff28f;white-space:nowrap}
 .cequips li header{display:flex;align-items:center;gap:8px}
 .cequips .eqicon{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:none;border:0}.cequips .eqicon img{width:100%;height:100%;object-fit:contain}
 .cequips li header b{font:600 20px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif;min-width:0}
 .cequips .on{display:flex;flex-wrap:wrap;gap:3px;padding:4px 0}.cequips .face{width:32px;height:30px}
-#cinestage .cequips li p{margin:0;font-size:15px;line-height:1.4;font-weight:800;color:#e6eef5}
+/* one stat to a line: what it is on the left, how much on the right */
+#cinestage .cequips li p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font-size:15px;line-height:1.4;font-weight:800;color:#e6eef5;text-align:left;border-bottom:1px solid #ffffff2e}
+.cequips p em{font-style:normal;font-weight:900;color:#8ff28f;white-space:nowrap}
 #cinestage .cequips ul.brief li:not(.rolled) p{display:none}
 .cequips ul.brief li{text-align:center}.cequips ul.brief li header{flex-direction:column;gap:2px}.cequips ul.brief header b{align-self:stretch}
 .cequips ul.brief .on{justify-content:center}
@@ -814,15 +816,30 @@ body.cineon>header,body.cineon>main,body.cineon>nav{content-visibility:hidden}
 .rows li svg,.rows li img{width:44px;height:44px;flex:none;object-fit:contain}
 .rows li p{margin:0;flex:1;min-width:0}.rows li b{font:600 22px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif}
 .rows li em{font-style:normal;font-weight:900;font-size:21px;color:#8ff28f;white-space:nowrap}
+/* each mutation, then the bees that have it */
+.cmuts li header{display:flex;align-items:center;gap:8px}.cmuts li header svg{width:36px;height:36px;flex:none}
+.cmuts li header b{font:600 22px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif;min-width:0}
+.cmuts .who{display:flex;flex-wrap:wrap;gap:2px 14px;padding-top:4px}
+#cinestage .cmuts .who p{display:flex;align-items:center;gap:5px;margin:0;font-size:16px;font-weight:800;color:#e6eef5}
+.cmuts .who .face{width:30px;height:28px;flex:none}.cmuts .who em{font-style:normal;font-weight:900;color:#8ff28f}
+.cmuts ul.brief .who{gap:2px 8px}.cmuts ul.brief .who span{display:none}
+/* a full slide */
+#cinestage section.slide{justify-content:center}#cinestage section.slide h3{text-align:center;font-size:58px}
+.camulets .am{width:100%;max-width:520px;margin:0 auto}#cinestage .slide .am p span,#cinestage .slide .am header b{white-space:nowrap}
 /* a long list becomes pictures with their counts, which stays readable */
 #cinestage ul.rows.brief{display:flex;flex-wrap:wrap;gap:8px 16px}#cinestage ul.rows.brief li{margin:0;gap:5px}.rows.brief li p{display:none}
 /* the choices, shown with the pointer and gone with it */
-#cinepick{position:fixed;right:60px;top:12px;height:38px;opacity:0;transition:opacity .3s;text-shadow:none}
-#cine.awake>#cinepick,#cinepick:focus-visible{opacity:1}
-#cineopts{position:fixed;right:12px;top:58px;max-height:calc(100% - 72px);overflow:auto;background:#10171df2;border:2px solid #ffc21a;border-radius:8px;padding:12px 16px;color:#fff;font-weight:800;font-size:15px}
+#cinebar{position:fixed;right:60px;top:12px;display:flex;gap:6px;opacity:0;transition:opacity .3s}#cinebar button{height:38px;text-shadow:none}#cineprev,#cinenext{width:42px;padding:0;font-size:20px}
+#cine.awake>#cinebar,#cinebar:focus-within{opacity:1}
+/* the slide number comes and goes with the buttons, so it stays out of pictures */
+#cinenum{position:fixed;left:12px;top:12px;height:38px;display:flex;align-items:center;padding:0 14px;background:#10171df2;border:2px solid #ffc21a;border-radius:8px;color:#fff;font:600 20px Fredoka,Nunito,"Segoe UI",sans-serif;pointer-events:none;opacity:0;transition:opacity .3s}
+#cinenum[hidden]{display:none}#cine.awake>#cinenum{opacity:1}
+#cineopts[hidden]{display:none}#cineopts{display:flex;gap:22px;position:fixed;right:12px;top:58px;max-height:calc(100% - 72px);overflow:auto;background:#10171df2;border:2px solid #ffc21a;border-radius:8px;padding:12px 16px;color:#fff;font-weight:800;font-size:15px}
 #cineopts ul{list-style:none;margin:0;padding:0}#cineopts li.sub{padding-left:22px}
 #cineopts label{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}#cineopts input{width:17px;height:17px;accent-color:#ffc21a}#cineopts input:disabled+*{opacity:.5}
 #cinereset{color:#10171d;background:#ffc21a;border-color:#b98800;width:100%}
+#cineopts h4{margin:0 0 8px;font-size:13px;color:#ffc21a}
+#cinesets{display:flex;flex-direction:column;gap:6px;width:300px}#cinesets div{display:flex;align-items:center;gap:8px}#cinesets input{flex:none;width:17px;height:17px;accent-color:#ffc21a}#cinesets button{color:#10171d}#cinesets [data-preset]{flex:1;text-align:left}#cinesets>div{cursor:grab;user-select:none}#cinesets button:not(:disabled){cursor:grab}#cinesets .grip{flex:none;font-size:20px;line-height:1;color:#c3d0da;touch-action:none}#cinesets>div.held{cursor:grabbing;outline:2px solid #ffc21a;outline-offset:2px;border-radius:6px}#cinesets button:disabled{opacity:.45}
 #cineopts p{margin:8px 0;font-size:13px;color:#c3d0da}
 /* the compartments, shown while something is being moved */
 #cinegrid{position:absolute;left:40px;top:30px;width:1520px;height:840px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:20px;visibility:hidden;pointer-events:none}
@@ -865,7 +882,7 @@ body.cineon>header,body.cineon>main,body.cineon>nav{content-visibility:hidden}
 </div></dialog>
 <dialog id="tour" aria-labelledby="tourtitle"><div id="tourshield" aria-hidden="true"></div><div id="spot" aria-hidden="true"></div><svg id="tourline" class="leaders" aria-hidden="true"></svg><div id="demo" aria-hidden="true"></div><div id="tourcard"><div class="dhead"><h2 id="tourtitle"></h2><button class="xbtn" aria-label="Close tutorial">&#10005;</button></div><p id="tourtext"></p><small id="tournote">On a practice hive. Yours comes back after.</small><div class="dbtns"><small id="tourstep"></small><span class="grow"></span><button type="button" id="tourback">Back</button><button type="button" id="tournext" class="main">Next</button></div></div></dialog>
 <dialog id="amdlg" aria-labelledby="amtitle" tabindex="-1"><div class="dhead"><h2 id="amtitle">Amulets</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="amtabs" class="tabs" role="tablist"><button type="button" role="tab" data-view="one">Amulet</button><button type="button" role="tab" data-view="all">All stats</button></div><div id="ambody"><div id="amone"><section class="well"><h4>Amulets</h4><div id="amtypes"></div></section><div id="amcard"></div></div><div id="amtotals"></div></div><p id="amerr" role="alert"></p><button type="button" id="amexport" class="main">Export amulets</button></dialog>
-<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="cine" aria-label="Cinematic view" tabindex="-1"><div id="cinestage"><div id="cinegrid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div id="cinefrom" hidden></div><div id="cineland" hidden></div></div><button type="button" id="cinepick">Choose what to show</button><div id="cineopts" hidden><ul></ul><p>Drag a piece, or click it and click where it goes.<br>Pull its corner to resize it.</p><button type="button" id="cinereset">Reset layout</button></div><button class="xbtn" aria-label="Close">&#10005;</button></dialog>
+<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="cine" aria-label="Cinematic view" tabindex="-1"><div id="cinestage"><div id="cinegrid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div id="cinefrom" hidden></div><div id="cineland" hidden></div></div><div id="cinenum" hidden></div><div id="cinebar"><button type="button" id="cineprev" aria-label="Previous slide">&#8592;</button><button type="button" id="cinenext" aria-label="Next slide">&#8594;</button><button type="button" id="cinepick">Choose what to show</button></div><div id="cineopts" hidden><section><h4>Ready-made slides</h4><div id="cinesets"></div><p>The ← → arrows step through<br>the ticked ones. Drag to reorder.</p></section><section><h4>Show</h4><ul></ul><p>Drag a piece, or click it and click where it goes.<br>Pull its corner to resize it.</p><button type="button" id="cinereset">Reset layout</button></section></div><button class="xbtn" aria-label="Close">&#10005;</button></dialog>
 <dialog id="preview" aria-labelledby="pvtitle" tabindex="-1"><div class="dhead"><h2 id="pvtitle">Picture preview</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><section class="well pvwell"><h4>Downloads as <b id="pvfile"></b></h4><div class="pvbox"><img id="pvimg" alt=""></div></section><div class="dbtns"><button id="pvok">Back</button><button id="pvsave" class="main">Download</button></div></dialog><dialog id="share" aria-labelledby="sharetitle" tabindex="-1"><div class="dhead"><h2 id="sharetitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="sharetext"></p><div class="only-export">
 <section class="way"><h3>Link</h3><p>Whoever opens it sees your hive.</p><div class="saverow"><input id="linkbox" readonly aria-label="Link to this hive"><button id="copylink" class="main">Copy link</button></div></section>
 <section class="way pic"><h3>Picture</h3><p>Good for Discord. You see it before it saves.</p><button id="picture" class="main">Preview picture</button></section>
@@ -2055,16 +2072,15 @@ $("optout").onclick=e=>{if(e.target.id!=="optapply"||!found)return;snap();hive=f
 let cineScale=1;
 function cineFit(){const d=$("cine");if(!d.open)return;cineScale=Math.min(innerWidth/1600,innerHeight/900);$("cinestage").style.transform=`translate(-50%,-50%) scale(${cineScale})`}
 /* only what this bee's beequip really has: a waxed stat is left out unless it was actually waxed on */
-function cineStats(h){const got=(ROLLS[h.q]||[]).map(([kind,name,range],i)=>{const v=(h.ev||{})[i],wax=range==="wax";
-  if(kind==="A")return wax&&!(h.ex||[]).includes(name)?"":`+Ability: ${name}`;
-  if(wax&&!v)return"";return`${kind==="H"?"Hive: ":""}${v?esc(v):range} ${name}`}).filter(Boolean);
- return got.length?`<p>${got.join(" · ")}</p>`:""}
+function cineStats(h){return(ROLLS[h.q]||[]).map(([kind,name,range],i)=>{const v=(h.ev||{})[i],wax=range==="wax";
+  if(kind==="A")return wax&&!(h.ex||[]).includes(name)?"":`<p><span>${name}</span><em>Ability</em></p>`;
+  if(wax&&!v)return"";return`<p><span>${name}${kind==="H"?" (hive)":""}</span><em>${v?esc(v):range}</em></p>`}).join("")}
 /* What is on screen, and where. The screen is a grid of compartments, 4 across and 4 down, and each piece takes a
    rectangle of them: [across, down, wide, tall]. All of it is chosen in the view itself and kept in this browser. */
 const CINEPARTS=[["hive","Hive"],["combos","Combos"],["desc","Combo descriptions","combos"],["bees","Bees"],["abils","Ability counts"],["muts","Mutations"],["equips","Beequips"],["eqstats","Beequip stats","equips"],["amulets","Amulets"],["amstats","Amulet stats","amulets"]];
 const CINEBLOCKS=["hive","combos","equips","amulets","muts","abils","bees"],COLS=4,ROWS=4,PX=385,PY=215,GAP=20;
 const cineDefault=()=>({on:{hive:true,combos:true,desc:true,bees:false,abils:false,muts:true,equips:true,eqstats:true,amulets:true,amstats:true},
- at:{hive:[1,0,1,4],combos:[0,0,1,2],equips:[0,2,1,2],amulets:[2,0,2,3],muts:[2,3,1,1],abils:[3,3,1,1],bees:[3,3,1,1]}});
+ at:{hive:[1,0,1,4],combos:[0,0,1,2],equips:[0,2,1,2],amulets:[2,0,2,3],muts:[2,3,2,1],abils:[3,3,1,1],bees:[3,3,1,1]}});
 let cineSet=cineDefault();
 try{const s=JSON.parse(localStorage.getItem("cinegrid2"));if(s&&CINEBLOCKS.every(id=>{const r=s.at[id];return r&&r.length===4&&r[0]>=0&&r[1]>=0&&r[2]>0&&r[3]>0&&r[0]+r[2]<=COLS&&r[1]+r[3]<=ROWS}))cineSet={on:{...cineSet.on,...s.on},at:s.at}}catch(e){}
 const cineKeep=()=>{try{localStorage.setItem("cinegrid2",JSON.stringify(cineSet))}catch(e){}};
@@ -2085,7 +2101,9 @@ function cineBlock(id){const bees=hive.filter(Boolean),on=cineSet.on;if(!on[id])
  if(id==="bees"){const n=count(bees,h=>h.bee);return panel("Bees",most(n).map(b=>row(`<svg viewBox="-30 -28 60 56">${face(b,0,0,27,bees.some(h=>h.bee===b&&h.g))}</svg>`,b,n[b])).join(""),rows(n))}
  if(id==="abils"){const got=bees.flatMap(h=>[...(ABIL[h.bee]||"").split("|").filter(a=>a&&(h.g||!GIFTED_ONLY.includes(a))),...(ROLLS[h.q]||[]).filter(([kind,name,range])=>kind==="A"&&(range!=="wax"||(h.ex||[]).includes(name))).map(r=>r[1])]),n=count(got,a=>a);
   return panel("Abilities",most(n).map(a=>row(abUrl(a)?`<img src="${abUrl(a)}" alt="" onerror="this.remove()">`:"",a,n[a])).join(""),rows(n))}
- if(id==="muts"){const n=count(bees.filter(h=>h.m),h=>h.m);return panel("Mutations",most(n).map(k=>row(`<svg viewBox="-9 -9 18 18">${badge(0,0,9,k)}</svg>`,k,n[k])).join(""),"rows")}
+ if(id==="muts"){const n=count(bees.filter(h=>h.m),h=>h.m);return panel("Mutations",most(n).map(k=>{/* who has it: the same bee with the same number is listed once */
+  const who=new Map();bees.filter(h=>h.m===k).forEach(h=>{const key=h.bee+"|"+(h.mv||""),x=who.get(key)||who.set(key,{h,n:0}).get(key);x.n++});
+  return`<li><header><svg viewBox="-9 -9 18 18">${badge(0,0,9,k)}</svg><b>${k} × ${n[k]}</b></header><div class="who">${[...who.values()].map(({h,n})=>`<p>${miniBee(h.bee)}<span>${h.bee}${n>1?" × "+n:""}</span>${h.mv?`<em>${esc(h.mv)}</em>`:""}</p>`).join("")}</div></li>`}).join(""))}
  if(id==="equips"){/* bees wearing the same beequip with the same numbers share a card */
   const wear=new Map();bees.filter(h=>h.q).forEach(h=>{const key=h.q+"|"+rolled(h),x=wear.get(key)||wear.set(key,{h,on:[]}).get(key);x.on.push(h)});
   return panel("Beequips",[...wear.values()].sort((a,b)=>a.h.q.localeCompare(b.h.q)).map(({h,on:who})=>`<li class="${rolled(h)?"rolled":""}"><header>${eqIcon(h.q)}<b>${h.q}${who.length>1?" × "+who.length:""}</b></header><span class="on">${[...new Set(who.map(x=>x.bee))].map(miniBee).join("")}</span>${on.eqstats?cineStats(h):""}</li>`).join(""),on.eqstats?"":"brief")}
@@ -2100,24 +2118,29 @@ function cineZoom(d,most=1,floor=0){const list=d.firstElementChild,lines=[...lis
  if(fits(most))return most;if(floor&&!fits(floor))return 0;
  let lo=floor||.15,hi=most;for(let k=0;k<6;k++){const mid=(lo+hi)/2;fits(mid)?lo=mid:hi=mid}cineSize(list,lo);return lo}
 /* packed into however many columns leave it largest */
-function cinePack(d,most){const list=d.firstElementChild;if(list.classList.contains("rows")&&list.classList.contains("brief"))return cineZoom(d);
+function cinePack(d,most,cap=1){const list=d.firstElementChild;if(list.classList.contains("rows")&&list.classList.contains("brief"))return cineZoom(d,cap);
  let best=[0,1];
- for(let n=1;n<=Math.min(most,list.children.length);n++){list.style.columnCount=n;const z=cineZoom(d,1,best[0]&&best[0]+.02);if(z>best[0])best=[z,n];if(best[0]===1)break}
+ for(let n=1;n<=Math.min(most,list.children.length);n++){list.style.columnCount=n;const z=cineZoom(d,cap,best[0]&&best[0]+.02);if(z>best[0])best=[z,n];if(best[0]===cap)break}
  list.style.columnCount=best[1];cineSize(list,best[0]);return best[0]}
 /* make one piece's writing as large as its compartments allow */
-function cineFill(s){const id=s.dataset.part,d=s.querySelector(":scope>div");if(!d)return;const list=d.firstElementChild,wide=d.clientWidth,most=Math.max(1,Math.round(wide/190));
+function cineFill(s){const id=s.dataset.part,d=s.querySelector(":scope>div");if(!d)return;const list=d.firstElementChild,wide=d.clientWidth,most=Math.max(1,Math.round(wide/190)),r=cineSet.at[id],big=r[2]*r[3]>=8,cap=big?2.6:1;
+ if(big)s.classList.add("slide");
  if(id==="combos"){list.style.columnCount=1;
   /* a lot of combos go side by side, and past that they keep their picture and name only */
-  if(cineZoom(d,1.25)<.9&&cinePack(d,most+1)<.8){list.classList.add("brief");cinePack(d,most+1)}}
+  if(big)cinePack(d,most,cap);else if(cineZoom(d,1.25)<.9&&cinePack(d,most+1)<.8){list.classList.add("brief");cinePack(d,most+1)}}
  else if(id==="equips"){/* too many to read: the standard ranges go, and the numbers typed in stay */
-  if(cinePack(d,most+2)<.7){list.classList.add("brief");cinePack(d,most+2)}}
+  if(cinePack(d,most+2,cap)<.45){list.classList.add("brief");cinePack(d,most+2,cap)}}
  else if(id==="amulets"){const cards=[...list.querySelectorAll(".am")];
   /* dealt into columns of about the same length, whichever number leaves the text larger */
   const deal=n=>{const cols=Array.from({length:n},()=>document.createElement("li")),long=Array(n).fill(0);
    cards.forEach(c=>{const i=long.indexOf(Math.min(...long));cols[i].append(c);long[i]+=c.children.length+1.5});list.replaceChildren(...cols)};
-  let best=[0,1];for(let n=1;n<=Math.min(Math.max(1,Math.floor(wide/210)),cards.length);n++){deal(n);const z=cineZoom(d,1.3,best[0]&&best[0]+.05);if(z>best[0])best=[z,n]}
+  let best=[0,1];for(let n=1;n<=Math.min(Math.max(1,Math.floor(wide/210)),cards.length);n++){deal(n);const z=cineZoom(d,big?cap:1.3,best[0]&&best[0]+.05);if(z>best[0])best=[z,n]}
   deal(best[1]);cineSize(list,best[0])}
- else cinePack(d,most)}
+ else if(id==="muts"){/* too many to name: the bees' pictures and any numbers stay */
+  if(cinePack(d,most+1,cap)<.55){list.classList.add("brief");cinePack(d,most+1,cap)}}
+ else cinePack(d,most,cap);
+ /* on a full slide the writing sits in the middle, not along the top */
+ if(big){const z=+list.style.transform.slice(6,-1)||1;d.style.flex=`0 0 ${Math.ceil(list.offsetHeight*z)}px`}}
 /* a place for a piece whose own is taken: the same size if there is room, else smaller, else half of the biggest */
 function cineRoom([x,y,w,h],taken){for(let tall=h;tall>0;tall--)for(let wide=w;wide>0;wide--)for(let j=0;j+tall<=ROWS;j++)for(let i=0;i+wide<=COLS;i++){const r=[i,j,wide,tall];if(!taken.some(o=>crosses(r,o)))return r}
  const big=taken.slice().sort((a,b)=>b[2]*b[3]-a[2]*a[3])[0],half=big.slice(),cut=big[3]>1?3:2,first=Math.ceil(big[cut]/2);
@@ -2133,18 +2156,61 @@ function cineDraw(){const stage=$("cinestage"),html={};CINEBLOCKS.forEach(id=>{c
   const box=document.createElement("div");box.innerHTML=html[id];const el=box.firstElementChild;Object.assign(el.style,cineBox(r));
   m?m.el.replaceWith(el):stage.append(el);cineMade[id]={el,key};
   if(id==="hive")el.append(cineHive());el.insertAdjacentHTML("beforeend",`<i class="cinename">${CINEPARTS.find(p=>p[0]===id)[1]}</i><i class="cinesize"></i>`);cineFill(el)});
- $("cineopts").querySelectorAll("input").forEach(i=>{const p=CINEPARTS.find(x=>x[0]===i.value);i.checked=!!cineSet.on[i.value];i.disabled=!!p[2]&&!cineSet.on[p[2]]})}
+ $("cineopts").querySelectorAll("ul input").forEach(i=>{const p=CINEPARTS.find(x=>x[0]===i.value);i.checked=!!cineSet.on[i.value];i.disabled=!!p[2]&&!cineSet.on[p[2]]})}
+/* ready-made slides: what each shows and where. Picking one doesn't overwrite your own layout until you change
+   something. The left and right arrows step through them, for recording. */
+const FULL=[0,0,4,4],CINEPRESETS=[["Default"],
+ ["Everything",["hive","combos","equips","amulets","muts","abils","bees"],{combos:[0,0,1,2],equips:[0,2,1,2],amulets:[2,0,2,2],abils:[2,2,1,1],bees:[3,2,1,1],muts:[2,3,2,1]}],
+ ["Hive only",["hive"],{hive:[1,0,2,4]}],
+ ["Hive, combos and mutations",["hive","combos","muts"],{combos:[0,0,1,4],hive:[1,0,2,4],muts:[3,0,1,4]}],
+ ["Combos only",["combos"],{combos:FULL}],["Amulets only",["amulets"],{amulets:FULL}],
+ ["Beequips only",["equips"],{equips:FULL}],["Mutations only",["muts"],{muts:FULL}]];
+/* a slide with nothing to put on it is not offered */
+const cineHas=id=>id==="hive"||(id==="combos"?ACT.length:id==="amulets"?amWorn().length:hive.some(h=>h&&(id==="muts"?h.m:id==="equips"?h.q:true)));
+const cineReady=([,show])=>!show||show.some(cineHas);
+/* the slides in the player's own order, and the one on screen */
+const cineNamed=name=>CINEPRESETS.find(p=>p[0]===name);
+let cineNow="Default",cineOrder=CINEPRESETS.map(p=>p[0]),cineSkip=new Set();
+try{const saved=(JSON.parse(localStorage.getItem("cineorder"))||[]).filter(cineNamed);cineOrder=[...new Set([...saved,...cineOrder])]}catch(e){}
+try{cineSkip=new Set(JSON.parse(localStorage.getItem("cineskip"))||[])}catch(e){}
+function cinePreset(name){const[,show,at]=cineNamed(cineNow=name),base=cineDefault();
+ cineLet();cineSet=show?{on:Object.fromEntries(CINEPARTS.map(([id,,parent])=>[id,!!parent||show.includes(id)])),at:{...base.at,...at}}:base;cineClear();cineDraw();cineArrows()}
+function cineStep(by){const n=cineOrder.length,at=cineOrder.indexOf(cineNow),from=at<0&&by<0?0:at;
+ for(let k=1;k<=n;k++){const name=cineOrder[(((from+by*k)%n)+n)%n];if(!cineSkip.has(name)&&cineReady(cineNamed(name)))return cinePreset(name)}}
+/* a message would sit behind this view, so the arrows are greyed out instead */
+/* also the number in the top left: where this slide comes among the ticked ones */
+const cineArrows=()=>{const list=cineOrder.filter(name=>!cineSkip.has(name)&&cineReady(cineNamed(name))),i=list.indexOf(cineNow);
+ $("cineprev").disabled=$("cinenext").disabled=!list.length;$("cinenum").hidden=i<0;$("cinenum").textContent=`${i+1} / ${list.length}`};
+/* one row for each slide: whether the arrows include it, and the slide itself. Rows drag into any order. */
+function cineSets(){$("cinesets").innerHTML=cineOrder.map(name=>`<div data-name="${name}"><input type="checkbox" data-in="${name}" aria-label="Arrows include ${name}" ${cineSkip.has(name)?"":"checked"}><button type="button" data-preset="${name}" ${cineReady(cineNamed(name))?"":"disabled"}>${name}</button><span class="grip" aria-hidden="true">≡</span></div>`).join("");cineArrows()}
 function cineClear(){$("cinestage").querySelectorAll("[data-part]").forEach(e=>e.remove());cineMade={}}
 let cineIdle;
 function cineWake(){const d=$("cine");d.classList.add("awake");clearTimeout(cineIdle);if($("cineopts").hidden&&!cineMove)cineIdle=setTimeout(()=>d.classList.remove("awake"),2200)}
-function showCine(){drop();panels();draw();$("share").close();$("cineopts").hidden=true;for(const k in cineCopies)delete cineCopies[k];cineClear();
+function showCine(){drop();panels();draw();$("share").close();$("cineopts").hidden=true;cineNow=localStorage.getItem("cinegrid2")?"":"Default";for(const k in cineCopies)delete cineCopies[k];cineClear();
  document.documentElement.requestFullscreen?.().catch(()=>{});
- $("cine").showModal();$("cine").focus();cineFit();cineHive();document.body.classList.add("cineon");cineDraw();cineWake()}
+ $("cine").showModal();$("cine").focus();cineFit();cineHive();document.body.classList.add("cineon");cineDraw();cineArrows();cineWake()}
 $("cinego").onclick=showCine;
 /* the choices */
 $("cineopts").querySelector("ul").innerHTML=CINEPARTS.map(([id,name,parent])=>`<li class="${parent?"sub":""}"><label><input type="checkbox" value="${id}">${name}</label></li>`).join("");
-$("cineopts").onchange=e=>{cineSet.on[e.target.value]=e.target.checked;cineDraw();cineKeep()};
-$("cinepick").onclick=()=>{$("cineopts").hidden=!$("cineopts").hidden;cineWake()};
+$("cineopts").querySelector("ul").onchange=e=>{cineSet.on[e.target.value]=e.target.checked;cineDraw();cineKeep()};
+$("cinepick").onclick=()=>{$("cineopts").hidden=!$("cineopts").hidden;cineSets();cineWake()};
+const cineStore=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}};
+$("cinesets").onchange=e=>{const name=e.target.dataset.in;e.target.checked?cineSkip.delete(name):cineSkip.add(name);cineStore("cineskip",[...cineSkip]);cineArrows()};
+$("cineprev").onclick=$("cinenext").onclick=e=>{$("cineopts").hidden=true;cineStep(e.currentTarget.id==="cinenext"?1:-1);cineWake()};
+/* the choices close so the screen is clean for the picture */
+$("cinesets").onclick=e=>{const b=e.target.closest("[data-preset]");if(!b)return;$("cineopts").hidden=true;cinePreset(b.dataset.preset);$("cine").focus();cineWake()};
+/* a mouse drags a row from anywhere on it; a finger uses the grip, so the panel can still be scrolled */
+let cineRow=null;
+$("cinesets").addEventListener("pointerdown",e=>{const row=e.target.closest("#cinesets>div");if(!row||e.button!==0||e.target.closest("input")||(e.pointerType==="touch"&&!e.target.closest(".grip")))return;e.preventDefault();cineRow={row,y:e.clientY,on:false}});
+addEventListener("pointermove",e=>{const d=cineRow;if(!d)return;if(!d.on){if(Math.abs(e.clientY-d.y)<6)return;d.on=true;d.row.classList.add("held")}
+ const rows=$("cinesets"),next=[...rows.children].filter(r=>r!==d.row).find(r=>{const b=r.getBoundingClientRect();return e.clientY<b.top+b.height/2})||null;
+ if(d.row.nextElementSibling!==next)rows.insertBefore(d.row,next)},true);
+addEventListener("pointerup",()=>{const d=cineRow;cineRow=null;if(!d||!d.on)return;
+ cineOrder=[...$("cinesets").children].map(r=>r.dataset.name);cineStore("cineorder",cineOrder);cineSets();cineWake();
+ /* the press that began the drag must not also pick the slide */
+ const eat=c=>{c.stopPropagation();c.preventDefault()};addEventListener("click",eat,{capture:true,once:true});setTimeout(()=>removeEventListener("click",eat,true),60)},true);
+addEventListener("pointercancel",()=>{if(cineRow){cineRow=null;cineSets()}},true);
+$("cine").addEventListener("keydown",e=>{const by={ArrowRight:1,ArrowLeft:-1}[e.key];if(by&&!e.target.closest("#cineopts")){e.preventDefault();e.stopPropagation();cineStep(by)}});
 $("cinereset").onclick=()=>{cineSet={...cineDefault(),on:cineSet.on};cineClear();cineDraw();cineKeep()};
 /* Moving things. Drag a piece, or click it and click again where it should go: the compartments show, and nothing
    moves until it is put down. Over another piece the two swap. The corner changes a piece's size. */
