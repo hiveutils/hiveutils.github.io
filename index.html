@@ -642,6 +642,8 @@ body.touring #lines{z-index:33}body.touring #tourcard{z-index:34}
 .well[data-r=Mythic]{--a:#8350c4;--b:#653a9c;--w:#d3c0ef;--t:#f0e8fc}
 .well[data-r=Event]{--a:#2f8f43;--b:#236e33;--w:#b9e1c0;--t:#e4f5e7}
 .well[data-r]>h4{margin:0 -6px 7px;padding:4px 10px 3px;background:var(--a);color:#fff;font-size:13px}
+/* the heading runs edge to edge and follows the box's corners, in the bee picker too */
+.well[data-r]>h4{border-radius:7px 7px 0 0}#menu .well[data-r]>h4{margin:0 -6px 7px}
 .well[data-r] .bee{background:var(--t);border-color:var(--b);border-bottom-width:4px}
 .well[data-r] .bee:hover:not(:disabled){background:#fff}
 .well[data-r] .bee.on,.well[data-r] .bee.on:hover:not(:disabled){background:#ffd509;border-color:var(--ink)}
@@ -778,6 +780,25 @@ header.top{background-color:#ffc21a;border-color:#8a5a00}
 /* the picture, seen before it is saved */
 #preview .pvbox{display:flex;justify-content:center}
 #preview #pvimg{max-width:100%;max-height:calc(100dvh - 210px);height:auto;border-radius:8px}
+/* comparing two hives: one table, shaded by row, with a picture on each */
+#cmp{width:min(520px,calc(100vw - 24px))}
+#cmpnote{margin:0 0 8px}
+#cmptable{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;table-layout:fixed;border:2px solid var(--ink);border-radius:8px;background:#fff}
+#cmptable th,#cmptable td{padding:3px 8px;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;height:36px}
+#cmptable thead>tr>*{background:#2f4152;color:#fff;font-weight:800;vertical-align:middle}
+#cmptable thead>tr>:first-child{width:44%;border-radius:5px 0 0 0}#cmptable thead th:first-of-type{width:54px}#cmptable thead>tr>:last-child{width:54px;border-radius:0 5px 0 0}
+#cmptable tbody th{text-align:left;font-weight:700}
+#cmptable tbody th[scope=rowgroup]{height:28px;background:var(--honey);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-weight:900}
+#cmptable tbody tr:nth-child(odd)>*{background:#eceff2}
+#cmptable tbody tr+tr>*{border-top:1px solid #c3cad1}
+#cmptable th>span{display:flex;align-items:center;gap:8px}
+#cmptable th i{flex:none;width:30px;height:28px;display:flex;align-items:center;justify-content:center}
+#cmptable th i>*{max-width:30px;max-height:28px;object-fit:contain}#cmptable th i svg{width:30px;height:28px}
+#cmptable th .eqicon{width:28px;height:28px;border:0;background:none;font-size:9px}#cmptable th .eqicon img{width:100%;height:100%;object-fit:contain}
+#cmptable td:nth-of-type(2){font-weight:900}
+#cmptable tbody tr td.up{background:#bfe8c6;color:#0d5421;font-weight:900}#cmptable tbody tr td.down{background:#f7c6c0;color:#8c1d14;font-weight:900}
+#cmptable tbody:last-child tr:last-child>:first-child{border-radius:0 0 0 5px}#cmptable tbody:last-child tr:last-child>:last-child{border-radius:0 0 5px 0}
+#cmpback{margin-top:12px}
 /* the cinematic view */
 #cine{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;cursor:none;background:#16222c center/cover;background-image:url(background.jpg?v=2)!important}
 #cine::before{content:"";position:fixed;inset:0;background:#080d12c2;pointer-events:none}
@@ -915,7 +936,7 @@ body.cineon>header,body.cineon>main,body.cineon>nav{content-visibility:hidden}
 <section class="way pic"><h3>Picture</h3><p>Good for Discord. You see it before it saves.</p><button id="picture" class="main">Preview picture</button></section>
 <section class="way"><h3>Cinematic view</h3><p>Your hive, combos and amulets on one clean screen, for videos and streams.</p><button id="cinego">Open cinematic view</button></section>
 <section class="way code"><h3>Hive code</h3><p>A backup you can bring back with Import.</p><div class="dbtns"><button id="copy">Copy code</button><button id="save">Save as file</button></div></section></div><textarea id="code" rows="4" spellcheck="false" aria-label="Hive code"></textarea><p id="shareerr" role="alert"></p><input type="file" id="file" accept=".txt,text/plain" hidden><div class="dbtns only-import"><button id="back">Back</button><span class="grow"></span><button id="pickfile">Choose file</button><button id="apply" class="main">Import hive</button></div></dialog><dialog id="ask" aria-labelledby="asktitle" aria-describedby="asktext"><div class="dhead"><h2 id="asktitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="asktext"></p><div class="askbtns"><button type="button" id="askno" autofocus>Cancel</button><button type="button" id="askyes"></button></div></dialog>
-<dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button></dialog><svg id="lines" class="leaders" aria-hidden="true"></svg><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
+<dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button></dialog><dialog id="cmp" aria-labelledby="cmptitle" tabindex="-1"><div class="dhead"><h2 id="cmptitle">Compare hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="cmpnote"></p><table id="cmptable"></table><button type="button" id="cmpback" class="widebtn">Back to My hives</button></dialog><svg id="lines" class="leaders" aria-hidden="true"></svg><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
 <script>
 const ICONS="Bucko,Precise,Looker,Brave,Exhausted,Vector,Honey,Hasty,Shocked,Rage,Frosty,Bear,Ninja,Spicy,Digital,Bomber,Rascal,Crimson,Fire,Cool,Riley,Tadpole,Bubble,Baby,Demon,Rad,Windy,Buoyant,Stubborn,Gummy,Vicious,Diamond,Carpenter,Festive,Fuzzy,Puppy,Demo,Cobalt,Tabby,Photon,Commander,Shy,Lion,Music,Basic,Bumble";
 const COMBOS=`Battle Momentum|Haste grants +2% Bee Attack Speed per stack||Hasty.1.1,Ninja.1.2,Lion.1.3
@@ -1290,10 +1311,12 @@ const slotsBy=key=>{const got={};hive.forEach((h,k)=>{if(h&&h[key])(got[h[key]]=
 /* The numbers typed in for one bee's beequip, as one line of text. */
 const rolled=h=>Object.entries(h.ev||{}).map(([i,v])=>((ROLLS[h.q]||[])[i]||[])[1]+" "+v).concat((h.ex||[]).map(a=>a+" (waxed)")).join(", ");
 /* Every ability the hive can produce: what each bee drops, plus what its beequip grants. */
-function abilities(){const got={};
- hive.forEach((h,k)=>{if(!h)return;const add=a=>(got[a]=got[a]||[]).push(k+1);
+function abilitySlots(cells){const got={};
+ cells.forEach((h,k)=>{if(!h)return;const add=a=>(got[a]=got[a]||[]).push(k+1);
   (ABIL[h.bee]||"").split("|").forEach(a=>{if(a&&(h.g||!GIFTED_ONLY.includes(a)))add(a)});
   (ROLLS[h.q]||[]).forEach(([kind,name,range])=>{if(kind==="A"&&(range!=="wax"||(h.ex||[]).includes(name)))add(name)})});
+ return got}
+function abilities(){const got=abilitySlots(hive);
  const list=Object.keys(got).sort((a,b)=>got[b].length-got[a].length||a.localeCompare(b));
  $("abcount").textContent=list.length;
  $("abils").innerHTML=list.map(a=>`<li><span class="abicon">${abUrl(a)?`<img src="${abUrl(a)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><div><b>${a} × ${got[a].length}</b></div></li>`).join("")||empty(wimg(abUrl("Haste")),"No abilities yet","Add bees to the hive.")}
@@ -1482,13 +1505,17 @@ function tip(e,n){const t=$("tip"),h=n&&hive[n-1];if(!h||held||sel||drag){t.hidd
  t.hidden=false;t.style.left=Math.min(e.clientX+16,innerWidth-t.offsetWidth-8)+"px";t.style.top=Math.max(8,Math.min(e.clientY+16,innerHeight-t.offsetHeight-8))+"px"}
 const slotAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest("#grid g[data-n]");return g?+g.dataset.n:null};
 /* A floating card is tied by a line to what it is about, so there is never a doubt which bee or button it means. */
-function leader(a,b){const clamp=(v,lo,hi)=>Math.min(Math.max(v,lo),hi),
- x=clamp(b.left+b.width/2,a.left,a.right),y=clamp(b.top+b.height/2,a.top,a.bottom),u=clamp(x,b.left,b.right),v=clamp(y,b.top,b.bottom);
+function leader(a,b,hex){const clamp=(v,lo,hi)=>Math.min(Math.max(v,lo),hi);let x,y,u,v;
+ if(hex){/* a hive slot is a flat-topped hexagon, so the corners of its box are empty: start on its outline, aimed from its middle */
+  const w=a.width/2,h=a.height/2,cx=a.left+w,cy=a.top+h;u=clamp(cx,b.left,b.right);v=clamp(cy,b.top,b.bottom);
+  if(u!==cx&&v!==cy){u+=Math.sign(u-cx)*4;v+=Math.sign(v-cy)*4}/* the card's corners are rounded */
+  const dx=u-cx,dy=v-cy,t=Math.min(1,h/Math.abs(dy),w*h/(Math.abs(dx)*h+Math.abs(dy)*w/2));x=cx+dx*t;y=cy+dy*t}
+ else{x=clamp(b.left+b.width/2,a.left,a.right);y=clamp(b.top+b.height/2,a.top,a.bottom);u=clamp(x,b.left,b.right);v=clamp(y,b.top,b.bottom)}
  if(Math.hypot(u-x,v-y)<6)return"";const d=`M${x} ${y}L${u} ${v}`;
  return`<path class="edge" d="${d}"/><path d="${d}"/><circle cx="${x}" cy="${y}" r="5"/>`}
 /* the hover card and the slot menu; on narrow screens the menu is a sheet, not a floating card */
 function slotLines(){$("lines").innerHTML=["tip","menu"].map(id=>{const card=$(id),slot=!card.hidden&&!COMPACT.matches&&$("board").querySelector(`g[data-n="${card.dataset.n}"]`);
- return slot?leader(slot.getBoundingClientRect(),card.getBoundingClientRect()):""}).join("")}
+ return slot?leader((slot.querySelector("polygon")||slot).getBoundingClientRect(),card.getBoundingClientRect(),true):""}).join("")}
 const lineWatch=new MutationObserver(slotLines),lineSize=new ResizeObserver(slotLines);
 ["tip","menu"].forEach(id=>{lineWatch.observe($(id),{attributes:true,attributeFilter:["hidden","style","data-n"]});lineSize.observe($(id))});
 addEventListener("resize",()=>requestAnimationFrame(slotLines));
@@ -1884,14 +1911,15 @@ $("picture").onclick=()=>{hi=null;draw();picture().then(b=>{showPicture(b,"my-hi
 /* Named hives, kept in this browser. */
 const saves=()=>{try{const v=JSON.parse(localStorage.getItem("saves"));return Array.isArray(v)?v.filter(x=>x&&typeof x.name==="string"&&typeof x.code==="string"):[]}catch(e){return[]}};
 const keep=list=>{try{localStorage.setItem("saves",JSON.stringify(list));return true}catch(e){toast("This browser won't let the site save");return false}};
-function hiveList(){$("hivelist").innerHTML=saves().map((x,i)=>`<li><span><b>${esc(x.name)}</b><small>${x.code.slice(6).split("|")[0].split(",").filter(Boolean).length} bees</small></span><button data-load="${i}">Load</button><button data-del="${i}" class="danger">Delete</button></li>`).join("")||`<li class="none">No saved hives yet.</li>`}
+function hiveList(){$("hivelist").innerHTML=saves().map((x,i)=>`<li><span><b>${esc(x.name)}</b><small>${x.code.slice(6).split("|")[0].split(",").filter(Boolean).length} bees</small></span><button data-load="${i}">Load</button><button data-compare="${i}">Compare</button><button data-del="${i}" class="danger">Delete</button></li>`).join("")||`<li class="none">No saved hives yet.</li>`}
 $("myhives").onclick=()=>{drop();panels();draw();hiveList();$("hivename").value="";$("hives").showModal();$("hives").focus()};
 $("savehive").onclick=()=>{if(!hive.some(Boolean))return $("hivename").placeholder="The hive is empty";const list=saves(),name=$("hivename").value.trim()||"Hive "+(list.length+1),i=list.findIndex(x=>x.name===name),item={name,code:encode()};
  if(i<0)list.push(item);else list[i]=item;if(keep(list)){$("hivename").value="";hiveList()}};
 $("hivename").onkeydown=e=>{if(e.key==="Enter")$("savehive").click()};
 $("hivelist").onclick=e=>{const b=e.target.closest("button");if(!b)return;const list=saves(),d=b.dataset;
  if(d.del!==undefined){if(b.textContent!=="Sure?")return b.textContent="Sure?";list.splice(+d.del,1);if(keep(list))hiveList();return}
- const x=list[+d.load];let next;try{next=decode(x.code)}catch(err){$("hives").close();return toast("That saved hive is damaged")}
+ const x=list[+(d.load??d.compare)];let next;try{next=decode(x.code)}catch(err){$("hives").close();return toast("That saved hive is damaged")}
+ if(d.compare!==undefined)return showCompare(x.name,next);
  const load=()=>{snap();hive=next;useDecor(next);useAmulets(next);$("hives").close();panels();all();toast(`Loaded ${esc(x.name)}. Undo goes back`)};
  if(!hive.some(Boolean))return load();ask(`Load ${x.name}?`,"It replaces the hive you have now. Undo brings the bees back.","Load hive",load)};
 $("save").onclick=()=>{const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([encode()],{type:"text/plain"}));l.download="my-hive.txt";l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1000)};
@@ -1905,7 +1933,7 @@ $("askno").onclick=()=>$("ask").close();$("askyes").onclick=()=>{$("ask").close(
 $("clear").onclick=()=>{drop();if(!hive.some(Boolean))return toast("The hive is already empty");const n=hive.filter(Boolean).length;
  ask("Clear the hive?",`This removes ${n===1?"your 1 bee":`all ${n} bees`}. Undo brings them back.`,"Clear hive",()=>{snap();hive=Array(50).fill(null);panels();all();toast("Cleared. Undo brings it back")})};
 $("undo").onclick=()=>step(past,future);$("redo").onclick=()=>step(future,past);
-addEventListener("keydown",e=>{const k=e.key.toLowerCase();if($("share").open||$("hives").open||$("amdlg").open||$("preview").open||$("tour").open||$("ask").open||$("cine").open||(e.target.matches("input,select,textarea")&&k!=="escape"))return;
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();if($("share").open||$("hives").open||$("cmp").open||$("amdlg").open||$("preview").open||$("tour").open||$("ask").open||$("cine").open||(e.target.matches("input,select,textarea")&&k!=="escape"))return;
  if(k==="escape"){sheet();drop();panels();draw()}
  if((k==="delete"||k==="backspace")&&sel&&hive[sel-1]){e.preventDefault();remove([sel])}
  if((e.ctrlKey||e.metaKey)&&(k==="z"||k==="y")){e.preventDefault();$(k==="y"||e.shiftKey?"redo":"undo").click()}});
@@ -1918,6 +1946,34 @@ function fromLink(){if(!location.hash.startsWith("#h="))return;
 addEventListener("hashchange",()=>{fromLink();drop();panels();all()});
 fromLink();applyFolds();panels();all();
 
+/* The hive on the board beside a saved one: a single list of counts, and only the lines that differ. */
+function sideBy(cells){const bees=cells.filter(Boolean),n=(list,name)=>list.reduce((o,x)=>(o[name(x)]=(o[name(x)]||0)+1,o),{});
+ const red=bees.filter(h=>RED.includes(h.bee)).length,blue=bees.filter(h=>BLUE.includes(h.bee)).length;
+ return{Totals:{Bees:bees.length,Gifted:bees.filter(h=>h.g).length,Red:red,Blue:blue,Colourless:bees.length-red-blue},
+  Combos:n(best(matches(cells),cells),m=>LIST[m.i].name),
+  Abilities:Object.fromEntries(Object.entries(abilitySlots(cells)).map(([a,at])=>[a,at.length])),
+  "Hive bonuses":Object.fromEntries(bees.filter(h=>h.g).map(h=>[h.bee,1])),
+  Bees:n(bees,h=>h.bee),
+  Mutations:n(bees.filter(h=>h.m),h=>h.m),
+  Beequips:n(bees.filter(h=>h.q),h=>h.q)}}
+const CMPPIC={Totals:k=>k==="Bees"?miniBee("Basic"):k==="Gifted"?wimg(STARURL):wimg(FLOWER[k[0]==="C"?"W":k[0]]),
+ Combos:k=>shape(LIST.findIndex(c=>c.name===k)),
+ Abilities:k=>abUrl(k)?`<img src="${abUrl(k)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:"",
+ "Hive bonuses":k=>`<svg viewBox="-30 -28 60 56">${face(k,0,0,27,true)}</svg>`,
+ Bees:k=>miniBee(k),
+ Mutations:k=>`<svg viewBox="-9 -9 18 18">${badge(0,0,9,k)}</svg>`,
+ Beequips:k=>eqIcon(k)};
+function showCompare(name,other){const now=sideBy(hive),then=sideBy(other);let html="",differs=false;
+ for(const part in now){const a=now[part],b=then[part],all=part==="Totals";
+  const rows=Object.keys({...a,...b}).filter(k=>all||(a[k]||0)!==(b[k]||0)).sort((x,y)=>all?0:((b[y]||0)-(a[y]||0))-((b[x]||0)-(a[x]||0))||x.localeCompare(y));
+  if(!rows.length)continue;
+  html+=`<tbody><tr><th colspan="4" scope="rowgroup">${part}</th></tr>`+rows.map(k=>{const x=a[k]||0,y=b[k]||0,by=y-x;if(by)differs=true;
+   const show=v=>part==="Hive bonuses"?v?"Yes":"No":v;
+   return`<tr><th scope="row"><span><i>${CMPPIC[part](k)}</i>${k}</span></th><td>${show(x)}</td><td>${show(y)}</td><td class="${by>0?"up":by<0?"down":""}">${by&&part!=="Hive bonuses"?(by>0?"+":"−")+Math.abs(by):""}</td></tr>`}).join("")+`</tbody>`}
+ $("cmpnote").textContent=differs?"What would change if you switched.":"Both have the same bees, combos, abilities, mutations and beequips.";
+ $("cmptable").innerHTML=`<thead><tr><td></td><th scope="col">Now</th><th scope="col">${esc(name)}</th><td></td></tr></thead>`+html;
+ $("hives").close();$("cmp").showModal();$("cmp").focus();$("cmp").scrollTop=0}
+$("cmpback").onclick=()=>{$("cmp").close();$("myhives").click()};
 /* Combo optimiser: fit a ranked list of combos into the hive, changing as little as possible.
    Combos never share a bee (as in best()), and moving a bee you already have costs nothing but the move,
    so the new bees needed follow from which combos fit; the search then picks where each one sits so that
