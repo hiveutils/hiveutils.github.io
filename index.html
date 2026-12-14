@@ -350,21 +350,6 @@ body[data-sheet=tools] #scrim,body[data-sheet=active] #scrim{display:block;posit
 #menu.up{top:calc(8px + env(safe-area-inset-top));bottom:auto}
 .muts{grid-template-columns:repeat(3,minmax(0,1fr))}.muts button{font-size:10.5px;padding:4px 5px;gap:4px}.muts svg{width:14px;height:14px}
 }
-@media(max-width:1100px) and (orientation:landscape){
-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);grid-template-rows:auto auto minmax(0,1fr)}
-main{display:contents}
-.stage{grid-column:1;grid-row:1/4;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:8px;padding:6px 8px;min-width:0;height:100%}
-#hint{grid-column:1;grid-row:1;align-self:center}#hint.holding{flex-direction:column;border-radius:12px;text-align:center;padding:8px}
-#board{grid-column:2;grid-row:1/3;height:100%;width:100%}
-header.top{grid-column:2;grid-row:1;grid-template-columns:1fr;padding:8px 10px 0 2px}header nav{grid-template-columns:repeat(6,1fr)}header nav button{grid-column:span 2}header nav button#undo,header nav button#redo{grid-column:span 3}header nav button#navfold{grid-column:1/-1;order:3;padding:0}body.fold-top header nav{grid-template-columns:auto}body.fold-top header nav button#navfold{grid-column:auto;padding:2px 8px}
-#noicons{grid-column:2;grid-row:2;padding:4px 8px 0}
-#dock{grid-column:2;grid-row:3;align-self:end;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 10px 8px 2px}#dock .lbl{font-size:10px;letter-spacing:-.3px}#dock button{padding-left:1px;padding-right:1px}
-main>aside.window{left:auto;top:0;height:auto;width:min(380px,62vw);border-radius:16px 0 0 16px}
-#menu,#menu.up{left:auto;right:8px;top:8px;bottom:8px;width:min(320px,52vw);max-height:none;margin:0}
-}
-@media(max-width:1100px) and (orientation:landscape) and (max-height:420px){
-header.top{gap:4px}h1,.brand .logo{display:none}header nav button{padding:3px 2px}#dock button{padding:4px 2px;font-size:10px}#dock .ti{width:20px;height:20px}#dock .lbl{font-size:10px;letter-spacing:-.3px}
-}
 @media(max-width:700px) and (orientation:portrait){
 header.top{grid-template-columns:auto 1fr;grid-template-areas:"brand count" "meter meter" "key key" "nav nav";gap:5px 10px;padding:8px 10px}
 .brand{grid-area:brand;align-self:center}#stats{display:contents}#stats>.line:first-child{grid-area:count;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:1px;line-height:1.1}
@@ -373,10 +358,6 @@ header.top{grid-template-columns:auto 1fr;grid-template-areas:"brand count" "met
 @media(max-width:1100px) and (max-height:700px){
 #menu{gap:5px;padding:7px;max-height:60dvh}#menu header>svg{width:34px;height:32px}#menu h4{display:none}#menu .gift{padding:3px 8px 3px 10px}
 .muts button{padding:2px 5px;min-height:30px}.acts button{padding:3px;font-size:12px}
-}
-@media(max-width:1100px) and (orientation:landscape){
-#menu,#menu.up{max-height:none}
-dialog{padding:12px}dialog textarea{height:84px;margin-top:8px}
 }
 @media(max-width:340px){header nav{display:flex;justify-content:space-between;gap:2px;padding:2px}header nav button{padding:5px 4px;font-size:12px}#navfold{min-width:26px}}
 button,.window,header.top,#menu,dialog,.tabs,.tabs button,.well,#combolist,#active,#bonuses,#abils,#curmuts,#curequips,#active li,#bonuses li,#abils li,#curmuts li,#curequips li,.gift,#hint p,#hint.holding,#toast,#tip,.eqstats,.eqpic,#dock{background-image:var(--grit)!important}
@@ -633,7 +614,6 @@ body.touring #lines{z-index:33}body.touring #tourcard{z-index:34}
  body.touring #tools,body.touring #activewin{max-height:calc(100dvh - var(--tourh) - 24px)!important}
  body.touring #menu,body.touring #menu.up{top:auto;bottom:8px;max-height:calc(100dvh - var(--tourh) - 24px)}
 }
-@media(max-width:1100px) and (orientation:landscape){body.touring #tourcard{width:240px}}
 /* each rarity has its own flat colour: a solid title bar, a tinted well and matching tiles */
 .well[data-r]{--a:#64819e;--b:#4b6580;--w:#c5d2df;--t:#eaf0f6;padding:0 6px 7px;background:var(--w);border:2px solid var(--b);box-shadow:none}
 .well[data-r=Common]{--a:#96603a;--b:#764826;--w:#ddc6b2;--t:#f5e9de}
@@ -755,10 +735,6 @@ header.top{background-color:#ffc21a;border-color:#8a5a00}
  .brand{grid-area:brand;background:#fff4d1;border:2px solid #8a5a00;border-radius:10px;padding:4px 8px 4px 5px}
  #stats{grid-area:stats;display:flex;flex-direction:column;justify-content:center}
  header nav{grid-area:nav}
-}
-/* a phone on its side: the header is a narrow column, so it wraps and nothing runs off the edge */
-@media(max-width:1100px) and (orientation:landscape){
- .brand{flex-wrap:wrap;gap:4px 8px;min-width:0}.brand small{display:none}.brand .support{margin-left:auto}
 }
 /* the key under the label depends on what is in hand */
 @media(min-width:1101px){#hint.holding.equipping::after{content:"Green: can wear it. Red: can't."}#hint.holding.brushing::after{display:none}}
@@ -911,9 +887,142 @@ body.cineon>header,body.cineon>main,body.cineon>nav{content-visibility:hidden}
 /* a finger can't hover, so the handles show whenever the buttons do */
 @media(hover:none){#cine.awake .cinetext .cinedel,#cine.awake .cinetext .cinegrow{display:block}
  #cinestage .cinedel,#cinestage .cinegrow,#cinestage .cinesize{transform:scale(var(--k,1))}}
+/* A tidier pass, kept in one file so any part of it can be taken back.
+   The header is one plain bar across the top; colours fill a picture rather than run along an edge as a strip;
+   labels are text or ordinary buttons, not capsules. */
+
+/* Buttons as on an ordinary website: plain text face, a thin border, a soft shadow, no raised 3D edge or paper grain. */
+:is(button,.tabs button,#dock button){background-image:none!important}
+button{font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-weight:700;border-width:1px;border-bottom-width:1px;border-radius:7px;box-shadow:0 1px 2px #1b2a3524}
+button:active:not(:disabled){transform:none;border-bottom-width:1px}
+button.main,button.main:hover:not(:disabled){border-color:#c48800}
+.tabs button.on,.tabs button.on:hover:not(:disabled){border-width:1px 1px 0}
+#menu .mfoot .danger,#tools>.tabs button.x,#activewin>.tabs button.x,#menu:not(.picker)>header button,#menu.picker>header button{border-color:#b52a17}
+.switch,.switch:active:not(:disabled){border-width:2px}
+.well[data-r] .bee,.bee,.eq,#combolist .combo{border-width:1px;border-bottom-width:1px}
+
+/* The header: the site's honey bar across the top, with a firm edge. Each part sits in its own bordered box:
+   the name, the totals, and the buttons in joined groups (editing; saving and sharing). One filled button: Share. */
+header.top{margin:0;border:0;border-bottom:3px solid #8a5a00;border-radius:0;background-color:#ffc21a;box-shadow:0 3px 10px #7a4b0033}
+.brand .logo{width:36px;height:36px;flex:none;filter:none}
+.brand small{color:#5c3d00}
+.brand .support,.brand .support:hover{border:1px solid #8a5a00;border-radius:7px;box-shadow:0 1px 2px #7a4b0033;background:#fffdf2}
+.brand .support:hover{background:#fff}
+#stats{background:#fff8e1!important;border:1px solid #8a5a00!important;border-radius:8px!important}
+#stats .meter{background:#e9dcb4}
+/* buttons on the bar: white with a brown edge; groups share their borders */
+header nav{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:10px!important;align-items:center}
+header nav .grp{background:none!important;border:0!important;padding:0!important;gap:0!important;display:flex}
+header nav button,header nav button:hover:not(:disabled){background:#fffdf5;border:1px solid #8a5a00;color:var(--ink);box-shadow:none;font-weight:700}
+header nav button:hover:not(:disabled){background:#fff}
+header nav button:disabled{opacity:1;color:#8c7a55;background:#f6e7b8}
+header nav .grp>button{border-radius:0;margin:0}
+header nav .grp>button+button{border-left:0}
+header nav .grp>button:first-child{border-radius:7px 0 0 7px}header nav .grp>button:last-child{border-radius:0 7px 7px 0}
+header nav .grp{box-shadow:0 1px 2px #7a4b0033;border-radius:7px}
+header nav #clear,header nav #clear:hover:not(:disabled){color:#b3261e}
+header nav #export,header nav #export:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
+header nav #export:hover:not(:disabled){background:#2f4152}
+header nav #openopt2,header nav #openopt2:hover{background:#fffdf5;color:var(--ink);box-shadow:0 1px 2px #7a4b0033}
+header nav #openopt2:hover{background:#fff}#openopt2 svg{fill:#c48800}
+#navfold,#navfold:hover:not(:disabled){background:#fffdf5;border:1px solid #8a5a00}
+@media(min-width:1101px){
+ header.top{padding:8px 16px;gap:16px}
+ .brand{background:none!important;border:0!important;padding:0!important}
+ #stats{padding:5px 14px!important}
+}
+@media(max-width:1100px){
+ .brand{background:none!important;border:0!important}
+ #stats{padding:4px 9px 5px!important}
+ /* the same joined groups as on a computer, in one row: Undo, Redo and Clear; My hives and Share; then the arrow */
+ header nav{display:flex!important;flex-wrap:wrap;gap:6px!important;align-items:stretch}
+ header nav .grp{display:flex!important;flex:1 1 auto;min-width:0}
+ header nav .grp:first-of-type{flex-grow:3}header nav .grp:last-of-type{flex-grow:2}
+ header nav .grp>button{flex:1 1 0;min-width:0;padding:7px 4px;font-size:13.5px}
+ header nav #openopt2{flex:1 0 100%;margin:0}
+ #navfold{flex:none;width:34px}
+}
+/* the side buttons by the hive follow the same plain style */
+#corner button{background:#fffffff2}
+
+/* combos: the colour is already in each combo's picture, so no strip along the top */
+#combolist .combo,#active li[data-k],#combolist .combo.live,#combolist .combo.live:hover:not(:disabled){box-shadow:none;padding-top:6px}
+
+/* "+ Add to hive" reads as a small button, not a capsule */
+.cstate{border-radius:5px;padding:2px 9px 3px}
+
+/* the hover card: level, gifted and the rest as one line of text, and the combo with its own picture */
+#tip .facts{gap:2px 0}
+#tip .fact{background:none;border:0;border-radius:0;padding:0 8px 0 0;margin-right:8px;border-right:1px solid var(--line)}
+#tip .fact:last-child{border-right:0;margin-right:0}
+#tip .in,#menu .incombo,.incombo{border-left-width:2px;border-top-width:2px;border-left-color:var(--line)}
+#menu .incombo{border-left-color:#2f4152}
+.incombo{border-top:0;padding-top:0}
+.cmbhead{display:flex;align-items:center;gap:8px}.cmbhead svg{width:40px;height:36px;flex:none}.cmbhead>div{min-width:0}.cmbhead b,.cmbhead small{display:block}
+
+/* a mutation card's colour is in its badge; the heading keeps a plain edge */
+.mutcard header{border-left:0}
+
+/* small labels with bees in them: rounded boxes, not capsules */
+.req .pill{border-radius:6px}
+.gift em{border-radius:5px}
+
+/* the About window */
+#about{width:min(600px,calc(100vw - 24px));padding:0}
+#about .dhead{position:sticky;top:0;z-index:1;margin:0;padding:14px 18px;background:#1f2d38;color:#fff}
+#about .dhead h2{display:flex;align-items:center;gap:10px;font-size:20px}#about .dhead img{width:32px;height:32px}
+#about .dhead small{display:block;color:#a9b8c6;font:600 12.5px Nunito,"Segoe UI",sans-serif}
+#about .abody{padding:14px 18px 18px}
+#about h3{margin:18px 0 8px;font-size:15px;color:var(--ink)}
+#about p{margin:0 0 8px;line-height:1.5}
+#about .feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+#about .feats li{display:flex;gap:10px;align-items:flex-start;line-height:1.35}
+#about .feats i{flex:none;width:34px;height:32px;display:flex;align-items:center;justify-content:center}
+#about .feats i>*{max-width:34px;max-height:32px}#about .feats svg{width:34px;height:32px}
+#about .feats b{display:block}#about .feats span{font-size:13px;color:var(--soft)}
+#about .counts{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:8px}
+#about .counts b{display:block;font-size:20px;line-height:1.1}#about .counts span{font-size:12px;color:var(--soft)}
+#about .links{display:flex;flex-wrap:wrap;gap:8px}
+#about .links a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 1px 2px #1b2a3524}
+#about .links a:hover{border-color:var(--edge)}
+#about .credits{font-size:13px;color:var(--soft);margin:0;padding-left:18px}#about .credits li{margin:3px 0}
+#about .fine{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+#about a{color:#1c5a9b}
+@media(max-width:560px){#about .feats{grid-template-columns:1fr}}
+/* on a short screen the four side buttons keep only their pictures, so they stay clear of the hint */
+@media(max-height:500px){#corner span{display:none}#corner button{padding:5px 6px}}
+
+/* nothing twice: Optimize Combos lives in the header (the bar at the bottom on phones), cinematic view by the hive */
+#openopt{display:none!important}
+#share .way:has(#cinego){display:none}
+
+/* text that was hard to read */
+.well[data-r=Epic]{--a:#8a6200}
+.tabs button .count{background:#55606b}
+
+/* scroll bars drawn to match: a slim rounded handle, no arrows, the track left plain */
+/* Chrome, Edge and Safari draw the handle below; they ignore it once scrollbar-color is set, so that is only for Firefox */
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#8a96a3 transparent}}
+@supports selector(::-webkit-scrollbar){*,.scroll,#ambody{scrollbar-width:auto;scrollbar-color:auto}}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#8a96a3;border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#5d6873;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-corner{background:transparent}
+/* narrower desktop windows: the tip button keeps just its heart, and Optimize stays on one line */
+@media(min-width:1101px) and (max-width:1300px){.brand .support span{display:none}.brand .support{padding:6px 8px}#openopt2 span{max-width:none;white-space:nowrap}header.top{gap:10px}}
+
+/* A phone on its side has too little height for the hive and its controls, so it is asked to turn upright.
+   Windows opened on top (cinematic view, the tutorial) still show over this. */
+#turnup{display:none}
+@media(max-width:1100px) and (orientation:landscape) and (max-height:500px){
+ #turnup{display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#ffc21a;color:var(--ink)}
+ #turnup svg{width:48px;height:48px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;transform:rotate(90deg)}
+ #turnup p{margin:0;max-width:360px;font-size:15px;line-height:1.45}#turnup b{display:block;font-size:20px;margin-bottom:4px}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
-<header class="top"><div class="brand"><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><span class="grp"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button></span><span class="grp"><button id="myhives">My hives</button><button id="export" class="main">Share</button></span><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
+<header class="top"><div class="brand"><img class="logo" alt=""><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><span class="grp"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button></span><span class="grp"><button id="myhives">My hives</button><button id="export" class="main">Share</button></span><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
 <div id="noicons" hidden>Bee icons didn't load, so short names are showing. Check your connection and reload.</div>
 <main>
 <aside id="tools" class="window">
@@ -922,21 +1031,29 @@ body.cineon>header,body.cineon>main,body.cineon>nav{content-visibility:hidden}
 <div class="pane" id="tab-muts" hidden><div id="mutslot"></div></div>
 <div class="pane" id="tab-equips" hidden><div id="equipslot"></div><div class="scroll" id="equiplist"></div></div>
 <div class="pane" id="tab-decor" hidden><div class="bulk"><button type="button" id="stkclear">Remove all</button><label id="stkn"></label></div><input id="stksearch" type="search" placeholder="Search stickers and skins" aria-label="Search stickers and skins"><div class="scroll" id="stks"></div></div>
-<div class="pane" id="tab-combos" hidden><button type="button" id="openopt" class="main">Optimize Combos</button><p class="chow"><b>Click a combo</b>, then click the hive. Or drag it on.</p><input id="search" type="search" placeholder="Search combo, bee or effect"><div class="scroll" id="combolist"></div></div>
+<div class="pane" id="tab-combos" hidden><button type="button" id="openopt" class="main">Optimize Combos</button><p class="chow"><b>Click a combo</b>, then click the hive. Or drag it on.</p><input id="search" type="search" aria-label="Search combos" placeholder="Search combo, bee or effect"><div class="scroll" id="combolist"></div></div>
 </aside>
-<section class="stage"><div id="hint"></div><svg id="board" viewBox="4 13 390 858"><g id="wall" pointer-events="none"></g><g id="grid"></g><g id="stzone" pointer-events="none"></g><g id="decor"></g></svg><div id="rack" aria-label="Amulets"></div><div id="corner"><button type="button" id="quickcine" aria-label="Cinematic view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Cinematic</span></button><button type="button" id="quickpic" aria-label="Save hive as an image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5l5 5 5-5M4 20h16"/></svg><span>Save image</span></button><button type="button" id="helpbtn" aria-label="Tutorial"><b>?</b><span>Tutorial</span></button></div></section>
+<section class="stage"><div id="hint"></div><svg id="board" viewBox="4 13 390 858"><g id="wall" pointer-events="none"></g><g id="grid"></g><g id="stzone" pointer-events="none"></g><g id="decor"></g></svg><div id="rack" aria-label="Amulets"></div><div id="corner"><button type="button" id="quickcine" aria-label="Cinematic view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Cinematic</span></button><button type="button" id="quickpic" aria-label="Save hive as an image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5l5 5 5-5M4 20h16"/></svg><span>Save image</span></button><button type="button" id="helpbtn" aria-label="Tutorial"><b>?</b><span>Tutorial</span></button><button type="button" id="aboutbtn" aria-label="About HiveUtils"><b>i</b><span>About</span></button></div></section>
 <aside id="activewin" class="window"><div class="tabs"><button data-rtab="active" class="on">Combos <span class="count" id="acount">0</span></button><button data-rtab="bonuses">Bonuses <span class="count" id="bcount">0</span></button><button data-rtab="abils">Abilities <span class="count" id="abcount">0</span></button><button data-rtab="curmuts">Mutations <span class="count" id="mcount">0</span></button><button data-rtab="curequips">Beequips <span class="count" id="qcount">0</span></button><button class="x" data-close aria-label="Close">✕</button><button class="fold" data-fold="right" aria-label="Collapse or expand the combos panel"></button></div><input id="rsearch" type="search" autocomplete="off"><ul class="scroll" id="active"></ul><ul class="scroll" id="bonuses" hidden></ul><ul class="scroll" id="abils" hidden></ul><ul class="scroll" id="curmuts" hidden></ul><ul class="scroll" id="curequips" hidden></ul></aside>
 </main>
 <nav id="dock" aria-label="Panels"><button type="button" id="openopt3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><button data-open="bees"><span class="lbl">Bees</span></button><button data-open="combos"><span class="lbl">Combos</span></button><button data-open="muts"><span class="lbl">Mutations</span></button><button data-open="equips"><span class="lbl">Beequips</span></button><button data-open="decor"><span class="lbl">Stickers</span></button><button data-open="active"><span class="lbl">Stats</span><span id="dcount">0</span></button></nav><div id="scrim"></div><div id="toast" role="status" aria-live="polite"></div>
 <dialog id="tour" aria-labelledby="tourtitle"><div id="tourshield" aria-hidden="true"></div><div id="spot" aria-hidden="true"></div><svg id="tourline" class="leaders" aria-hidden="true"></svg><div id="demo" aria-hidden="true"></div><div id="tourcard"><div class="dhead"><h2 id="tourtitle"></h2><button class="xbtn" aria-label="Close tutorial">&#10005;</button></div><p id="tourtext"></p><small id="tournote">On a practice hive. Yours comes back after.</small><div class="dbtns"><small id="tourstep"></small><span class="grow"></span><button type="button" id="tourback">Back</button><button type="button" id="tournext" class="main">Next</button></div></div></dialog>
 <dialog id="amdlg" aria-labelledby="amtitle" tabindex="-1"><div class="dhead"><h2 id="amtitle">Amulets</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="amtabs" class="tabs" role="tablist"><button type="button" role="tab" data-view="one">Amulet</button><button type="button" role="tab" data-view="all">All stats</button></div><div id="ambody"><div id="amone"><section class="well"><h4>Amulets</h4><div id="amtypes"></div></section><div id="amcard"></div></div><div id="amtotals"></div></div><p id="amerr" role="alert"></p><button type="button" id="amexport" class="main">Export amulets</button></dialog>
-<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="cine" aria-label="Cinematic view" tabindex="-1"><div id="cinestage"><div id="cinegrid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div id="cinefrom" hidden></div><div id="cineland" hidden></div><p id="cinemark"><img alt="">HiveUtils</p></div><div id="cinenum" hidden></div><p id="cineturn">Turn your phone sideways for a bigger view.</p><div id="cinebar"><span id="cinetools" hidden><button type="button" id="cineprev" aria-label="Previous slide">&#8592;</button><button type="button" id="cinenext" aria-label="Next slide">&#8594;</button><button type="button" id="cineaddtext">Add text</button><button type="button" id="cinepick">Choose what to show</button></span><button type="button" id="cinemore" aria-label="Show the buttons" aria-expanded="false" aria-controls="cinetools">&#9776;</button></div><div id="cineopts" hidden><section><h4>Ready-made slides</h4><div id="cinesets"></div><p>The ← → arrows step through<br>the ticked ones. Drag to reorder.</p><button type="button" id="cineslides">Export slides as pictures</button><div id="cinefiles"><button type="button" id="cineexport">Export layout</button><button type="button" id="cineimport">Import layout</button></div><input type="file" id="cinefile" accept=".json,application/json" hidden><p id="cinemsg" role="status" hidden></p></section><section><h4>Show</h4><ul></ul><p>Drag a piece, or click it and click where it goes.<br>Pull its corner to resize it.<br>Click a title to rename it.<br>Add text puts words anywhere.</p><button type="button" id="cinereset">Reset layout</button></section></div><button class="xbtn" aria-label="Close">&#10005;</button></dialog>
+<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" aria-label="Search all combos" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="cine" aria-label="Cinematic view" tabindex="-1"><div id="cinestage"><div id="cinegrid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div id="cinefrom" hidden></div><div id="cineland" hidden></div><p id="cinemark"><img alt="">HiveUtils</p></div><div id="cinenum" hidden></div><p id="cineturn">Turn your phone sideways for a bigger view.</p><div id="cinebar"><span id="cinetools" hidden><button type="button" id="cineprev" aria-label="Previous slide">&#8592;</button><button type="button" id="cinenext" aria-label="Next slide">&#8594;</button><button type="button" id="cineaddtext">Add text</button><button type="button" id="cinepick">Choose what to show</button></span><button type="button" id="cinemore" aria-label="Show the buttons" aria-expanded="false" aria-controls="cinetools">&#9776;</button></div><div id="cineopts" hidden><section><h4>Ready-made slides</h4><div id="cinesets"></div><p>The ← → arrows step through<br>the ticked ones. Drag to reorder.</p><button type="button" id="cineslides">Export slides as pictures</button><div id="cinefiles"><button type="button" id="cineexport">Export layout</button><button type="button" id="cineimport">Import layout</button></div><input type="file" id="cinefile" accept=".json,application/json" hidden><p id="cinemsg" role="status" hidden></p></section><section><h4>Show</h4><ul></ul><p>Drag a piece, or click it and click where it goes.<br>Pull its corner to resize it.<br>Click a title to rename it.<br>Add text puts words anywhere.</p><button type="button" id="cinereset">Reset layout</button></section></div><button class="xbtn" aria-label="Close">&#10005;</button></dialog>
 <dialog id="preview" aria-labelledby="pvtitle" tabindex="-1"><div class="dhead"><h2 id="pvtitle">Picture preview</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><section class="well pvwell"><h4>Downloads as <b id="pvfile"></b></h4><div class="pvbox"><img id="pvimg" alt=""></div></section><div class="dbtns"><button id="pvok">Back</button><button id="pvsave" class="main">Download</button></div></dialog><dialog id="share" aria-labelledby="sharetitle" tabindex="-1"><div class="dhead"><h2 id="sharetitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="sharetext"></p><div class="only-export">
 <section class="way"><h3>Link</h3><p>Whoever opens it sees your hive.</p><div class="saverow"><input id="linkbox" readonly aria-label="Link to this hive"><button id="copylink" class="main">Copy link</button></div></section>
 <section class="way pic"><h3>Picture</h3><p>Good for Discord. You see it before it saves.</p><button id="picture" class="main">Preview picture</button></section>
 <section class="way"><h3>Cinematic view</h3><p>Your hive, combos and amulets on one clean screen, for videos and streams.</p><button id="cinego">Open cinematic view</button></section>
 <section class="way code"><h3>Hive code</h3><p>A backup you can bring back with Import.</p><div class="dbtns"><button id="copy">Copy code</button><button id="save">Save as file</button></div></section></div><textarea id="code" rows="4" spellcheck="false" aria-label="Hive code"></textarea><p id="shareerr" role="alert"></p><input type="file" id="file" accept=".txt,text/plain" hidden><div class="dbtns only-import"><button id="back">Back</button><span class="grow"></span><button id="pickfile">Choose file</button><button id="apply" class="main">Import hive</button></div></dialog><dialog id="ask" aria-labelledby="asktitle" aria-describedby="asktext"><div class="dhead"><h2 id="asktitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="asktext"></p><div class="askbtns"><button type="button" id="askno" autofocus>Cancel</button><button type="button" id="askyes"></button></div></dialog>
-<dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button></dialog><dialog id="cmp" aria-labelledby="cmptitle" tabindex="-1"><div class="dhead"><h2 id="cmptitle">Compare hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="cmpnote"></p><table id="cmptable"></table><button type="button" id="cmpback" class="widebtn">Back to My hives</button></dialog><svg id="lines" class="leaders" aria-hidden="true"></svg><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
+<dialog id="hives" aria-labelledby="hivestitle" tabindex="-1"><div class="dhead"><h2 id="hivestitle">My hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p>Saved in this browser only.</p><div class="saverow"><input id="hivename" maxlength="30" placeholder="Name this hive" aria-label="Hive name"><button id="savehive" class="main">Save current</button></div><ul id="hivelist"></ul><button id="import" class="widebtn">Import a code or file</button></dialog><dialog id="about" aria-labelledby="abouttitle" tabindex="-1"><div class="dhead"><h2 id="abouttitle"><img alt="">
+<span>HiveUtils<small>A free hive planner for Bee Swarm Simulator</small></span></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div class="abody">
+<p>Plan a hive before you spend tickets and royal jellies on it: place bees, see which combos, abilities and hive bonuses you get, then share it with a link.</p>
+<h3>What you can do</h3><ul class="feats" id="aboutfeats"></ul><div class="counts" id="aboutcounts"></div>
+<h3>New here?</h3><p>The tutorial walks through each part on a practice hive, and puts yours back afterwards.</p><div class="links"><a href="#" id="abouttour">Start the tutorial</a></div>
+<h3>Your data</h3><p>Your hive and saved hives stay in this browser. A share link carries the hive inside the link itself, so nothing is uploaded. The site counts visits, and nothing else is collected.</p>
+<h3>Help and feedback</h3><div class="links"><a href="https://github.com/hiveutils/hiveutils/issues" target="_blank" rel="noopener noreferrer">Report a problem</a><a href="https://github.com/hiveutils/hiveutils" target="_blank" rel="noopener noreferrer">Source code</a><a href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></div><p style="margin-top:8px;font-size:13px;color:var(--soft)">Reporting needs a free GitHub account.</p>
+<h3>Credits</h3><ul class="credits"><li>Bee icons from Roblox; beequip, ability and item pictures from the <a href="https://bee-swarm-simulator.fandom.com/" target="_blank" rel="noopener noreferrer">Bee Swarm Simulator Wiki</a>.</li><li>Sticker and hive skin icons via <a href="https://github.com/qxDawidxp/bss-sticker-tracker" target="_blank" rel="noopener noreferrer">bss-sticker-tracker</a>; amulet icons via <a href="https://github.com/Faucheuselamort/Hub-Fan-Bee-Swarm-Simulator" target="_blank" rel="noopener noreferrer">Hub-Fan-Bee-Swarm-Simulator</a>.</li><li>Amulet stats from the wiki's Amulet Stats module (CC BY-SA).</li><li>Fonts: Fredoka and Nunito (SIL Open Font License).</li></ul>
+<p class="fine">HiveUtils is an unofficial fan tool, made and maintained by GrandDom. It is not affiliated with or endorsed by Roblox or Onett. Game names and pictures belong to their owners. Code under the MIT licence.</p></div></dialog><dialog id="cmp" aria-labelledby="cmptitle" tabindex="-1"><div class="dhead"><h2 id="cmptitle">Compare hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="cmpnote"></p><table id="cmptable"></table><button type="button" id="cmpback" class="widebtn">Back to My hives</button></dialog><div id="turnup" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><p><b>Turn your phone upright</b>HiveUtils is laid out for a phone held upright. Cinematic view still works sideways.</p></div><svg id="lines" class="leaders" aria-hidden="true"></svg><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
 <script>
 const ICONS="Bucko,Precise,Looker,Brave,Exhausted,Vector,Honey,Hasty,Shocked,Rage,Frosty,Bear,Ninja,Spicy,Digital,Bomber,Rascal,Crimson,Fire,Cool,Riley,Tadpole,Bubble,Baby,Demon,Rad,Windy,Buoyant,Stubborn,Gummy,Vicious,Diamond,Carpenter,Festive,Fuzzy,Puppy,Demo,Cobalt,Tabby,Photon,Commander,Shy,Lion,Music,Basic,Bumble";
 const COMBOS=`Battle Momentum|Haste grants +2% Bee Attack Speed per stack||Hasty.1.1,Ninja.1.2,Lion.1.3
@@ -1460,7 +1577,7 @@ function menu(){const m=$("menu");if(!sel)return closeMenu();$("tip").hidden=tru
  m.classList.toggle("picker",!h||!!picking);
  if(!h||picking)m.innerHTML=`<header><b>${picking==="alt"?"Alternative bee":h?"Change bee":"Add a bee"} · slot ${sel}</b><button data-a="close" aria-label="Close">✕</button></header><div class="pick">${beeGroups("data-pick")}</div>`;
  else m.innerHTML=`<header><svg viewBox="-30 -28 60 56">${split(h,0,0,27,"m")}${marks(0,0,27,h.g,h.m,h.q,h)}</svg><div><b>${h.bee} Bee</b><small>${RARITY[h.bee]} · slot ${sel}</small></div><button data-a="close" aria-label="Close">✕</button></header>
- ${act?`<div class="incombo" style="--c:${col(act.i)}"><b>${LIST[act.i].name}</b><small>${LIST[act.i].fx}</small><div class="acts"><button data-a="movec">Move combo</button><button data-a="removec" class="danger">Remove combo</button>${h.m?`<button data-a="mutc">${h.m} on all</button>`:""}</div></div>`:""}
+ ${act?`<div class="incombo"><div class="cmbhead">${shape(act.i)}<div><b>${LIST[act.i].name}</b><small>${LIST[act.i].fx}</small></div></div><div class="acts"><button data-a="movec">Move combo</button><button data-a="removec" class="danger">Remove combo</button>${h.m?`<button data-a="mutc">${h.m} on all</button>`:""}</div></div>`:""}
  ${details(h)}
  <div class="acts mfoot"><button data-a="move">Move</button><button data-a="copy">Place more</button><button data-a="change">Change bee</button><button data-a="remove" class="danger">Remove</button></div>`;
  place(m,sel)}
@@ -1500,7 +1617,7 @@ function tip(e,n){const t=$("tip"),h=n&&hive[n-1];if(!h||held||sel||drag){t.hidd
  t.innerHTML=`<header><svg viewBox="-30 -28 60 56">${face(h.bee,0,0,27,h.g)}</svg><div><b>${h.bee} Bee</b><small>${RARITY[h.bee]} · slot ${n}</small></div></header><div class="facts">`
   +fact("Level "+(h.lv||1))+(h.g?fact("Gifted",wimg(STARURL)):"")
   +(h.m?fact(h.m+(h.mv?" "+esc(h.mv):""),`<svg viewBox="-9 -9 18 18">${badge(0,0,9,h.m)}</svg>`):"")+(h.q?fact(h.q,eqIcon(h.q)):"")+(h.alt?fact("or "+h.alt.bee+" Bee"):"")+`</div>`
-  +(m?`<div class="in" style="--c:${col(m.i)}"><b>${LIST[m.i].name}</b>${LIST[m.i].fx}</div>`:`<div class="in" style="--c:var(--line)"><small>Not part of a combo</small></div>`);
+  +(m?`<div class="in cmbhead">${shape(m.i)}<div><b>${LIST[m.i].name}</b>${LIST[m.i].fx}</div></div>`:`<div class="in" style="--c:var(--line)"><small>Not part of a combo</small></div>`);
  if(!COMPACT.matches)return place(t,n);
  t.hidden=false;t.style.left=Math.min(e.clientX+16,innerWidth-t.offsetWidth-8)+"px";t.style.top=Math.max(8,Math.min(e.clientY+16,innerHeight-t.offsetHeight-8))+"px"}
 const slotAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest("#grid g[data-n]");return g?+g.dataset.n:null};
@@ -1933,7 +2050,7 @@ $("askno").onclick=()=>$("ask").close();$("askyes").onclick=()=>{$("ask").close(
 $("clear").onclick=()=>{drop();if(!hive.some(Boolean))return toast("The hive is already empty");const n=hive.filter(Boolean).length;
  ask("Clear the hive?",`This removes ${n===1?"your 1 bee":`all ${n} bees`}. Undo brings them back.`,"Clear hive",()=>{snap();hive=Array(50).fill(null);panels();all();toast("Cleared. Undo brings it back")})};
 $("undo").onclick=()=>step(past,future);$("redo").onclick=()=>step(future,past);
-addEventListener("keydown",e=>{const k=e.key.toLowerCase();if($("share").open||$("hives").open||$("cmp").open||$("amdlg").open||$("preview").open||$("tour").open||$("ask").open||$("cine").open||(e.target.matches("input,select,textarea")&&k!=="escape"))return;
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();if($("share").open||$("hives").open||$("cmp").open||$("about").open||$("amdlg").open||$("preview").open||$("tour").open||$("ask").open||$("cine").open||(e.target.matches("input,select,textarea")&&k!=="escape"))return;
  if(k==="escape"){sheet();drop();panels();draw()}
  if((k==="delete"||k==="backspace")&&sel&&hive[sel-1]){e.preventDefault();remove([sel])}
  if((e.ctrlKey||e.metaKey)&&(k==="z"||k==="y")){e.preventDefault();$(k==="y"||e.shiftKey?"redo":"undo").click()}});
@@ -1973,6 +2090,20 @@ function showCompare(name,other){const now=sideBy(hive),then=sideBy(other);let h
  $("cmpnote").textContent=differs?"What would change if you switched.":"Both have the same bees, combos, abilities, mutations and beequips.";
  $("cmptable").innerHTML=`<thead><tr><td></td><th scope="col">Now</th><th scope="col">${esc(name)}</th><td></td></tr></thead>`+html;
  $("hives").close();$("cmp").showModal();$("cmp").focus();$("cmp").scrollTop=0}
+/* About: what the site does, with the game's own pictures, and where to get help */
+document.querySelectorAll(".brand .logo,#about .dhead img").forEach(i=>i.src=LOGO);
+function showAbout(){const f=[[miniBee("Basic"),"Build a hive","Place bees by hand or swipe across slots, gifted or not."],
+ [shape(0),"See your combos","Every combo the hive makes, outlined on the board."],
+ [wimg(STARURL),"Hive bonuses and abilities","What each gifted bee adds, and every ability the hive can use."],
+ [wimg(CASEURL),"Beequips, mutations, amulets","With the numbers you rolled."],
+ [wimg(NEONURL),"Optimize combos","Pick the combos you want; it moves as few bees as it can."],
+ [`<svg viewBox="0 0 24 24" fill="none" stroke="#1b2a35" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>`,"Cinematic view","A clean 16:9 screen for videos and streams."],
+ [`<svg viewBox="0 0 24 24" fill="none" stroke="#1b2a35" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>`,"Share and compare","A link or picture to share; compare with a saved hive."]];
+ $("aboutfeats").innerHTML=f.map(([i,b,s])=>`<li><i>${i}</i><div><b>${b}</b><span>${s}</span></div></li>`).join("");
+ $("aboutcounts").innerHTML=[[LIST.length,"combos"],[Object.keys(RARITY).length,"bees"],[Object.keys(EQUIP).length,"beequips"],[Object.keys(MUT).length,"mutations"]].map(([n,w])=>`<div><b>${n}</b><span>${w}</span></div>`).join("");
+ openedBy=null;$("about").showModal();$("about").focus();$("about").scrollTop=0}
+$("aboutbtn").onclick=showAbout;
+$("abouttour").onclick=e=>{e.preventDefault();$("about").close();$("helpbtn").click()};
 $("cmpback").onclick=()=>{$("cmp").close();$("myhives").click()};
 /* Combo optimiser: fit a ranked list of combos into the hive, changing as little as possible.
    Combos never share a bee (as in best()), and moving a bee you already have costs nothing but the move,
@@ -2508,7 +2639,7 @@ function demoPlay(name){demoStop();const run=demoRun,layer=$("demo"),still=STILL
  const scenes={
   async bees(){up($("board"));await openSheet("bees");await tap(q('#bees [data-b="Basic"]')||q("#bees [data-b]"));shut();
    /* one press, then across the slots without letting go */
-   for(let k=0;k<5&&held;k++){const n=nearest().find(n=>!hive[n-1]);if(!n)break;await move(mid(slotEl(n)),k?260:700);if(!k)await press();hive=result(held,n).next;all()}
+   for(let k=0;k<5&&held;k++){const n=nearest().find(n=>!hive[n-1]);if(!n)break;await move(mid(slotEl(n)),k?260:700);if(!k)await press();const r=held&&result(held,n);if(!r)break;hive=r.next;all()}
    await wait(500);drop();panels();draw()},
   async swap(){up($("board"));const free=open50(),a=free[free.length>>1],b=free.find(n=>n!==a&&Math.abs(n-a)>5)||free.find(n=>n!==a);
    hive[a-1]={bee:"Bomber",g:true,m:"",q:""};hive[b-1]={bee:"Cool",g:false,m:"",q:""};all();
