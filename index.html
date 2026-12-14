@@ -771,43 +771,75 @@ header.top{background-color:#ffc21a;border-color:#8a5a00}
 #preview .pvbox{display:flex;justify-content:center}
 #preview #pvimg{max-width:100%;max-height:calc(100dvh - 210px);height:auto;border-radius:8px}
 /* the cinematic view */
-#cine{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;cursor:none;background:#16222c center/cover;background-image:url(background.jpg?v=2)!important;box-shadow:inset 0 0 0 200vmax #080d12c2}
+#cine{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;cursor:none;background:#16222c center/cover;background-image:url(background.jpg?v=2)!important}
+#cine::before{content:"";position:fixed;inset:0;background:#080d12c2;pointer-events:none}
+/* the page behind is skipped while this is up */
+body.cineon>header,body.cineon>main,body.cineon>nav{content-visibility:hidden}
 #cine.awake{cursor:auto}
 #cine>.xbtn{position:fixed;right:12px;top:12px;width:38px;height:38px;background:#d93a22;border-color:#8f2014;color:#fff;opacity:0;transition:opacity .3s}
 #cine.awake>.xbtn,#cine>.xbtn:focus-visible{opacity:1}
-#cinestage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;display:grid;grid-template-columns:420px minmax(0,1fr) 700px;grid-template-rows:minmax(0,1fr);gap:30px;padding:30px 40px;box-sizing:border-box;color:#fff;text-shadow:0 2px 0 #000c,0 0 6px #000a}
+#cinestage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;color:#fff;text-shadow:0 2px 0 #000d}
 /* no panels: the writing sits straight on the dimmed game, lettered the way the game does it */
-#cinestage.noam{grid-template-columns:560px 460px;justify-content:center}
-.cleft{display:flex;flex-direction:column;gap:14px;min-height:0}
-#cinestage section{display:flex;flex-direction:column;min-height:0}
-.cleft>section{flex:1}.cleft>section.ccombos:not(:only-child){flex:0 1 auto;max-height:58%}
+#cinestage{touch-action:none;user-select:none}
+#cinestage section{position:absolute;display:flex;flex-direction:column;min-height:0;contain:layout style}
+#cine.awake [data-part]{cursor:grab}
+#cine.awake [data-part]:hover{outline:2px dashed #ffc21a99;outline-offset:4px;border-radius:6px}
 #cinestage h3{margin:0 0 10px;font:600 46px/1.1 Fredoka,Nunito,"Segoe UI",sans-serif;color:#ffc21a;-webkit-text-stroke:9px #10171d;paint-order:stroke fill;text-shadow:0 5px 0 #0009}
 #cinestage h3 i{display:none}
 #cinestage section>div{flex:1 1 auto;min-height:0;overflow:hidden}
-.cleft>section.ccombos:not(:only-child)>div{flex:0 1 auto}
-#cinestage ul{list-style:none;margin:0;padding:0;display:block;column-gap:18px}
+#cinestage ul{list-style:none;margin:0;padding:0;display:block;column-gap:18px;transform-origin:0 0}
 #cinestage section li{break-inside:avoid;margin:0 0 16px;min-width:0}
 #cinestage section li.none{font-size:22px}
 .ccombos li{display:flex;align-items:center;gap:16px}
-.ccombos li svg{width:84px;height:84px;flex:none;filter:drop-shadow(0 4px 0 #0008)}
+.ccombos li svg{width:84px;height:84px;flex:none}
 .ccombos li p{margin:0;min-width:0}.ccombos li b{display:block;font:600 27px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif}.ccombos li span{display:block;font-size:19px;line-height:1.3;font-weight:800;color:#e6eef5}
 .ccombos ul.brief li span{display:none}.ccombos ul.brief li svg{width:66px;height:66px}
-#cinestage section.chive{justify-content:center}
-#cinestage .chive svg{width:100%;height:100%;min-height:0;filter:drop-shadow(0 14px 16px #000c)}
-#cinestage .cams ul{display:flex;gap:30px;align-items:flex-start}
-#cinestage .cams li{flex:1;display:flex;flex-direction:column;gap:18px;margin:0}
+#cinestage .chive svg{width:100%;height:100%;min-height:0;will-change:transform}
+#cinestage .camulets ul{display:flex;gap:30px;align-items:flex-start}
+#cinestage .camulets li{flex:1;display:flex;flex-direction:column;gap:18px;margin:0}
 .am header{display:flex;align-items:center;gap:10px;margin-bottom:3px}
 .am header img{width:52px;height:52px;flex:none;filter:drop-shadow(0 3px 0 #0009)}.am header b{font:600 24px/1.1 Fredoka,Nunito,"Segoe UI",sans-serif;color:#ffc21a;min-width:0}
 .am p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-size:19px;line-height:1.45;font-weight:800}
 .am p em{font-style:normal;font-weight:900;font-size:20px;color:#8ff28f;white-space:nowrap}
-.ceq li header{display:flex;align-items:center;gap:8px}
-.ceq .eqicon{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:none;border:0}.ceq .eqicon img{width:100%;height:100%;object-fit:contain}
-.ceq li header b{font:600 20px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif;min-width:0}
-.ceq .on{display:flex;flex-wrap:wrap;gap:3px;padding:4px 0}.ceq .face{width:32px;height:30px}
-#cinestage .ceq li p{margin:0;font-size:15px;line-height:1.4;font-weight:800;color:#e6eef5}
-#cinestage .ceq ul.brief li:not(.rolled) p{display:none}
-.ceq ul.brief li{text-align:center}.ceq ul.brief li header{flex-direction:column;gap:2px}.ceq ul.brief header b{align-self:stretch}
-.ceq ul.brief .on{justify-content:center}
+.cequips li header{display:flex;align-items:center;gap:8px}
+.cequips .eqicon{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:none;border:0}.cequips .eqicon img{width:100%;height:100%;object-fit:contain}
+.cequips li header b{font:600 20px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif;min-width:0}
+.cequips .on{display:flex;flex-wrap:wrap;gap:3px;padding:4px 0}.cequips .face{width:32px;height:30px}
+#cinestage .cequips li p{margin:0;font-size:15px;line-height:1.4;font-weight:800;color:#e6eef5}
+#cinestage .cequips ul.brief li:not(.rolled) p{display:none}
+.cequips ul.brief li{text-align:center}.cequips ul.brief li header{flex-direction:column;gap:2px}.cequips ul.brief header b{align-self:stretch}
+.cequips ul.brief .on{justify-content:center}
+/* bees, abilities and mutations: a picture, a name and how many */
+#cinestage ul.rows li{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.rows li svg,.rows li img{width:44px;height:44px;flex:none;object-fit:contain}
+.rows li p{margin:0;flex:1;min-width:0}.rows li b{font:600 22px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif}
+.rows li em{font-style:normal;font-weight:900;font-size:21px;color:#8ff28f;white-space:nowrap}
+/* a long list becomes pictures with their counts, which stays readable */
+#cinestage ul.rows.brief{display:flex;flex-wrap:wrap;gap:8px 16px}#cinestage ul.rows.brief li{margin:0;gap:5px}.rows.brief li p{display:none}
+/* the choices, shown with the pointer and gone with it */
+#cinepick{position:fixed;right:60px;top:12px;height:38px;opacity:0;transition:opacity .3s;text-shadow:none}
+#cine.awake>#cinepick,#cinepick:focus-visible{opacity:1}
+#cineopts{position:fixed;right:12px;top:58px;max-height:calc(100% - 72px);overflow:auto;background:#10171df2;border:2px solid #ffc21a;border-radius:8px;padding:12px 16px;color:#fff;font-weight:800;font-size:15px}
+#cineopts ul{list-style:none;margin:0;padding:0}#cineopts li.sub{padding-left:22px}
+#cineopts label{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}#cineopts input{width:17px;height:17px;accent-color:#ffc21a}#cineopts input:disabled+*{opacity:.5}
+#cinereset{color:#10171d;background:#ffc21a;border-color:#b98800;width:100%}
+#cineopts p{margin:8px 0;font-size:13px;color:#c3d0da}
+/* the compartments, shown while something is being moved */
+#cinegrid{position:absolute;left:40px;top:30px;width:1520px;height:840px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:20px;visibility:hidden;pointer-events:none}
+#cinegrid b{border:2px dashed #ffffff55;border-radius:8px}
+#cinestage.arranging #cinegrid{visibility:visible}
+#cinestage.arranging [data-part]{outline:3px solid #ffffffb0!important;outline-offset:4px;border-radius:8px;cursor:grabbing}
+#cinestage .cinename,#cinestage .cinesize{position:absolute;display:none;font-style:normal}
+#cinestage.arranging .cinename{display:block;left:0;top:0;background:#fff;color:#10171d;text-shadow:none;font-weight:900;font-size:17px;border-radius:6px;padding:2px 10px}
+/* the corner that changes a piece's size */
+#cine.awake [data-part]:hover .cinesize,#cinestage.arranging .cinesize{display:block;right:-10px;bottom:-10px;width:26px;height:26px;background:#ffc21a;border:3px solid #10171d;border-radius:6px;cursor:nwse-resize}
+#cineland{position:absolute;z-index:4;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;border:5px solid #ffc21a;border-radius:10px;background:#ffc21a3d;font:600 32px/1.2 Fredoka,Nunito,"Segoe UI",sans-serif;pointer-events:none}
+#cineland.bad{border-color:#ff5a3c;background:#d0021b66}
+#cineland[hidden]{display:none}
+/* every piece is held as its own picture while arranging; the one in hand floats over the rest */
+#cinestage.arranging [data-part]{will-change:transform}
+#cinestage [data-part].lifted{z-index:3;opacity:.85;background:#10171de6;outline-color:#ffc21a!important}
+#cinefrom{position:absolute;box-sizing:border-box;border:3px dashed #ffffff80;border-radius:10px;pointer-events:none}#cinefrom[hidden]{display:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top"><div class="brand"><button type="button" id="homebtn" title="Back to the home screen"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTE3IDRoMzBsMTUuNSAyOEw0NyA2MEgxN0wxLjUgMzJ6IiBmaWxsPSIjZmZiMDAwIiBzdHJva2U9IiMxYjJhMzUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE5LjUgOWgyNWwxMi44IDIzLTEyLjggMjNoLTI1TDYuNzAwIDMyeiIgZmlsbD0iI2ZmZDUwOSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKDQ1IDMyIDMyKSIgZmlsbD0iIzFiMmEzNSI+PHJlY3QgeD0iMjciIHk9IjI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMjgiIHJ4PSI1Ii8+PHBhdGggZD0iTTI2IDEwLjYwMEExMiAxMiAwIDEgMCAzOCAxMC42MDBWMjBsLTYgMy41MDAtNi0zLjUwMHoiLz48cGF0aCBkPSJNMjcgMzdoMTB2NEgyN3pNMjcgNDVoMTB2NEgyN3oiIGZpbGw9IiNmZmYiLz48L2c+PC9zdmc+" class="logo" alt="" width="40" height="40"><span>Home</span></button><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><span class="grp"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button></span><span class="grp"><button id="myhives">My hives</button><button id="export" class="main">Share</button></span><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
@@ -833,7 +865,7 @@ header.top{background-color:#ffc21a;border-color:#8a5a00}
 </div></dialog>
 <dialog id="tour" aria-labelledby="tourtitle"><div id="tourshield" aria-hidden="true"></div><div id="spot" aria-hidden="true"></div><svg id="tourline" class="leaders" aria-hidden="true"></svg><div id="demo" aria-hidden="true"></div><div id="tourcard"><div class="dhead"><h2 id="tourtitle"></h2><button class="xbtn" aria-label="Close tutorial">&#10005;</button></div><p id="tourtext"></p><small id="tournote">On a practice hive. Yours comes back after.</small><div class="dbtns"><small id="tourstep"></small><span class="grow"></span><button type="button" id="tourback">Back</button><button type="button" id="tournext" class="main">Next</button></div></div></dialog>
 <dialog id="amdlg" aria-labelledby="amtitle" tabindex="-1"><div class="dhead"><h2 id="amtitle">Amulets</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="amtabs" class="tabs" role="tablist"><button type="button" role="tab" data-view="one">Amulet</button><button type="button" role="tab" data-view="all">All stats</button></div><div id="ambody"><div id="amone"><section class="well"><h4>Amulets</h4><div id="amtypes"></div></section><div id="amcard"></div></div><div id="amtotals"></div></div><p id="amerr" role="alert"></p><button type="button" id="amexport" class="main">Export amulets</button></dialog>
-<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="cine" aria-label="Cinematic view" tabindex="-1"><div id="cinestage"></div><button class="xbtn" aria-label="Close">&#10005;</button></dialog>
+<dialog id="optim" aria-labelledby="opttitle" tabindex="-1"><div class="dhead"><h2 id="opttitle">Optimize Combos</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><div id="opttabs" role="tablist"><button type="button" role="tab" data-view="pick">Choose combos</button><button type="button" role="tab" data-view="out">Result</button></div><div id="optpick"><p>Tap the combos you want, then put the most important first. Tick <b>Must</b> for any that have to be in. It works from the hive on the board and changes as little as it can.</p><div class="optcols"><section class="optlib" aria-labelledby="libtitle"><h3 id="libtitle"><i>1</i>All combos<small>tap to add</small></h3><input id="optsearch" type="search" placeholder="Search by effect, bee or name" autocomplete="off"><ul id="optfind"></ul></section><section class="optpicks" aria-labelledby="picktitle"><h3 id="picktitle"><i>2</i>Your priority list<small id="optn"></small></h3><ol id="optgoals" style="list-style:none"></ol><div class="dbtns"><button type="button" id="optmine">Add my hive's combos</button><button type="button" id="optempty">Clear list</button><span class="grow"></span><button type="button" id="optrun" class="main">Optimize</button></div></section></div></div><div id="optout" hidden></div></dialog><dialog id="cine" aria-label="Cinematic view" tabindex="-1"><div id="cinestage"><div id="cinegrid"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div id="cinefrom" hidden></div><div id="cineland" hidden></div></div><button type="button" id="cinepick">Choose what to show</button><div id="cineopts" hidden><ul></ul><p>Drag a piece, or click it and click where it goes.<br>Pull its corner to resize it.</p><button type="button" id="cinereset">Reset layout</button></div><button class="xbtn" aria-label="Close">&#10005;</button></dialog>
 <dialog id="preview" aria-labelledby="pvtitle" tabindex="-1"><div class="dhead"><h2 id="pvtitle">Picture preview</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><section class="well pvwell"><h4>Downloads as <b id="pvfile"></b></h4><div class="pvbox"><img id="pvimg" alt=""></div></section><div class="dbtns"><button id="pvok">Back</button><button id="pvsave" class="main">Download</button></div></dialog><dialog id="share" aria-labelledby="sharetitle" tabindex="-1"><div class="dhead"><h2 id="sharetitle"></h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="sharetext"></p><div class="only-export">
 <section class="way"><h3>Link</h3><p>Whoever opens it sees your hive.</p><div class="saverow"><input id="linkbox" readonly aria-label="Link to this hive"><button id="copylink" class="main">Copy link</button></div></section>
 <section class="way pic"><h3>Picture</h3><p>Good for Discord. You see it before it saves.</p><button id="picture" class="main">Preview picture</button></section>
@@ -1115,20 +1147,25 @@ function refuse(q,h){const e=EQUIP[q];if(e.who&&!e.who.some(w=>w===h.bee||w===RA
  if(e.need==="mutation"&&!h.m)return`${q} needs a bee with a mutation`;
  if(e.need.endsWith(" mutation")&&h.m!==e.need.slice(0,-9))return`${q} needs the ${e.need}`;return""}
 const worn=(cells,q)=>cells.filter(x=>x&&x.q===q).length;
-function clean(){const n={};let gone=0;hive.forEach(h=>{if(!h||!h.q)return;n[h.q]=(n[h.q]||0)+1;if(!Object.hasOwn(EQUIP,h.q)||refuse(h.q,h)||n[h.q]>EQUIP[h.q].max){delete h.q;delete h.ev;delete h.ex;gone++}});if(gone)toast("Removed a beequip that no longer fits")}
+/* a hive wears 15 beequips at most; changing the one a bee already has doesn't count as another */
+const MAXEQUIPS=15,equipsFull=b=>!b.q&&hive.filter(x=>x&&x.q).length>=MAXEQUIPS,FULLTEXT=`A hive can wear ${MAXEQUIPS} beequips at most`;
+function clean(){const n={};let gone=0,total=0;hive.forEach(h=>{if(!h||!h.q)return;n[h.q]=(n[h.q]||0)+1;if(!Object.hasOwn(EQUIP,h.q)||refuse(h.q,h)||n[h.q]>EQUIP[h.q].max||++total>MAXEQUIPS){delete h.q;delete h.ev;delete h.ex;gone++}});if(gone)toast("Removed a beequip that no longer fits")}
 const brushOf=(type,value)=>({kind:"brush",type,value,name:value||(type==="m"?"no mutation":"no beequip"),shape:[]});
 let lastMut="Attack",lastEquip="Bandage",stroke=false;
 /* Apply the brush to one slot. A whole swipe counts as one undo step. */
 function brushAt(n){const h=hive[n-1];if(!h)return;const r=result(held,n);
- if(!r){const e=EQUIP[held.value];return toast(refuse(held.value,h)||`Only ${e.max} ${held.value} allowed per hive`)}
+ if(!r){const e=EQUIP[held.value];return toast(refuse(held.value,h)||equipsFull(h)&&FULLTEXT||`Only ${e.max} ${held.value} allowed per hive`)}
  if((h[held.type]||"")===held.value)return;if(!stroke){snap();stroke=true}hive=r.next;all();
  const e=held.type==="q"&&EQUIP[held.value];if(e&&e.need.endsWith("ability"))toast(`Check this bee has the ${e.need}`)}
 const fits=(s,h)=>h&&h.bee===s.bee&&(!s.g||h.g);
 function matches(hive){const out=[];LIST.forEach((co,i)=>{const s0=co.slots[0];for(let n=1;n<=50;n++){const[c,u]=cell(n),dc=c-s0.c,du=u-s0.u;if((dc+du)&1)continue;
  const cells=[];if(co.slots.every(s=>{const m=at[[s.c+dc,s.u+du]];if(!m)return false;const h=hive[m-1];if(!fits(s,h)||(co.mut&&h.m!==co.mut))return false;cells.push(m);return true}))out.push({i,cells})}});return out}
 /* When the same bees could form a combo in several places, the spot the player put it in wins: those slots carry the combo's name in "k". */
-function best(ms,v=hive){let top=[],score=0,steps=0;const own=m=>m.cells.filter(c=>v[c-1]&&v[c-1].k===LIST[m.i].name).length;(function go(k,used,ids,pick,sc){if(sc>score){score=sc;top=pick.slice()}if(k>=ms.length||steps++>60000)return;
- const m=ms[k];if(!ids.has(m.i)&&m.cells.every(c=>!used.has(c))){m.cells.forEach(c=>used.add(c));ids.add(m.i);pick.push(m);go(k+1,used,ids,pick,sc+100+m.cells.length+own(m)*10);pick.pop();ids.delete(m.i);m.cells.forEach(c=>used.delete(c))}
+function best(ms,v=hive){let top=[],score=0,steps=0;const own=m=>m.cells.filter(c=>v[c-1]&&v[c-1].k===LIST[m.i].name).length;
+ /* the most that could still be added from each match on: a branch that can't beat the best found is skipped */
+ const worth=ms.map(m=>100+m.cells.length+own(m)*10),rest=[];rest[ms.length]=0;for(let k=ms.length-1;k>=0;k--)rest[k]=rest[k+1]+worth[k];
+ (function go(k,used,ids,pick,sc){if(sc>score){score=sc;top=pick.slice()}if(k>=ms.length||sc+rest[k]<=score||steps++>60000)return;
+ const m=ms[k];if(!ids.has(m.i)&&m.cells.every(c=>!used.has(c))){m.cells.forEach(c=>used.add(c));ids.add(m.i);pick.push(m);go(k+1,used,ids,pick,sc+worth[k]);pick.pop();ids.delete(m.i);m.cells.forEach(c=>used.delete(c))}
  go(k+1,used,ids,pick,sc)})(0,new Set(),new Set(),[],0);return top}
 const snap=()=>{past.push(JSON.stringify(hive));future=[];if(past.length>80)past.shift()};
 const step=(from,to)=>{if(!from.length)return;to.push(JSON.stringify(hive));hive=JSON.parse(from.pop());drop();all()};
@@ -1140,7 +1177,7 @@ function spot(h,n){const q=h.shape,[c,u]=cell(n),mc=q.reduce((a,s)=>a+s.c,0)/q.l
  const order=q.slice().sort((p,r)=>Math.hypot(p.c-mc,p.u-mu)-Math.hypot(r.c-mc,r.u-mu));if(h.grab>=0)order.unshift(q[h.grab]);
  for(const k of order){const cells=q.map(s=>at[[s.c+c-k.c,s.u+u-k.u]]);if(cells.every(Boolean))return cells}return null}
 /* Work out what the hive would look like after dropping, so preview and drop always agree. */
-function result(h,n){if(h.kind==="brush"){const b=hive[n-1],v=h.value;if(!b||(h.type==="q"&&v&&b.q!==v&&(refuse(v,b)||worn(hive,v)>=EQUIP[v].max)))return null;const next=hive.slice(),nb={...b};(h.type==="q"?setEquip:setMut)(nb,v);next[n-1]=nb;return{cells:[n],next}}
+function result(h,n){if(h.kind==="brush"){const b=hive[n-1],v=h.value;if(!b||(h.type==="q"&&v&&b.q!==v&&(refuse(v,b)||equipsFull(b)||worn(hive,v)>=EQUIP[v].max)))return null;const next=hive.slice(),nb={...b};(h.type==="q"?setEquip:setMut)(nb,v);next[n-1]=nb;return{cells:[n],next}}
  const cells=spot(h,n);if(!cells)return null;const next=hive.slice(),from=h.from||[];
  const out=cells.map(m=>hive[m-1]).filter((b,k)=>b&&!from.includes(cells[k]));from.forEach(m=>next[m-1]=null);
  h.shape.forEach((s,k)=>{const old=hive[cells[k]-1],same=h.kind==="combo"&&old&&old.bee===s.bee;
@@ -1177,7 +1214,7 @@ function draw(){let s="",lines="",mk="",lv="";const r=held&&hover?result(held,ho
  const blue=m=>["#3b8ed1","#4bf6e0"].includes(col(m.i));
  on.map((m,k)=>[m,k]).sort((a,b)=>blue(a[0])-blue(b[0])).forEach(([m,k])=>{const[d,c]=border(m.cells.map(pos),col(m.i),R);lines+=`<g opacity="${r?fade&&!m.cells.some(c=>change[c])?.4:1:m.cells.some(lifted)?.35:op(k)}">${d}${c}</g>`});
  let top="";
- if(eq){lines=`<g opacity=".2">${lines}</g>`;for(let n=1;n<=50;n++){const h=view[n-1];if(!h)continue;const[x,y]=pos(n),ok=h.q===eq||(!full&&!refuse(eq,h));
+ if(eq){lines=`<g opacity=".2">${lines}</g>`;for(let n=1;n<=50;n++){const h=view[n-1];if(!h)continue;const[x,y]=pos(n),ok=h.q===eq||(!full&&!equipsFull(h)&&!refuse(eq,h));
    top+=`<polygon points="${hexPts(x,y,R-5)}" fill="${ok?"#1fae4b":"#d0021b"}" fill-opacity="${h.q===eq?.2:.55}" stroke="${ok?"#0f6b2c":"#8a0010"}" stroke-width="6" ${ok?"":'stroke-dasharray="10 5"'} stroke-linejoin="round"/>`}}
  const ring=(n,c,dash)=>{const[x,y]=pos(n);return`<polygon points="${hexPts(x,y,R-6)}" fill="none" stroke="${c}" stroke-width="4" ${dash?'stroke-dasharray="9 6"':""} stroke-linejoin="round"/>`};
  if(sel)top+=ring(sel,"#1b2a35");
@@ -1229,9 +1266,12 @@ function needs(i){const n=new Map();LIST[i].slots.forEach(s=>{const k=s.bee+(s.g
 /* combos already on the hive are marked in the list */
 const liveCombos=()=>new Set(ACT.map(m=>m.i));
 function markCombos(){const live=liveCombos();document.querySelectorAll("#combolist [data-i]").forEach(b=>b.classList.toggle("live",live.has(+b.dataset.i)))}
+/* the last list drawn: rebuilding thousands of elements to get the same ones back is wasted work */
+let comboDrawn="";
 function combos(){const q=$("search").value.trim().toLowerCase(),live=liveCombos();
- $("combolist").innerHTML=LIST.map((c,i)=>[c,i]).filter(([c])=>!q||(c.name+" "+c.fx+" "+c.slots.map(s=>s.bee).join(" ")).toLowerCase().includes(q)).map(([c,i])=>
- `<button class="combo${held&&held.i===i?" on":""}${live.has(i)?" live":""}" data-i="${i}" style="--k:${hue(i)}">${shape(i)}<span><b>${c.name}</b><em>${c.fx}</em>${needs(i)}<span class="cstate"></span></span></button>`).join("")||`<p class="hint">No combos match.</p>`}
+ const html=LIST.map((c,i)=>[c,i]).filter(([c])=>!q||(c.name+" "+c.fx+" "+c.slots.map(s=>s.bee).join(" ")).toLowerCase().includes(q)).map(([c,i])=>
+ `<button class="combo${held&&held.i===i?" on":""}${live.has(i)?" live":""}" data-i="${i}" style="--k:${hue(i)}">${shape(i)}<span><b>${c.name}</b><em>${c.fx}</em>${needs(i)}<span class="cstate"></span></span></button>`).join("")||`<p class="hint">No combos match.</p>`;
+ if(html!==comboDrawn)$("combolist").innerHTML=comboDrawn=html}
 /* Wiki pictures used as icons: flowers cut from the wiki's flower tiles, a Star Treat for gifted, Neonberry, Beequip Case. */
 const FLOWER={"R": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEWElEQVR4AYxVbUybVRR+7ktpqbRlICijCTApFhFmhwuySRbNsmQki+JM1EQz/aHJ4vBrUX/o/NgfE//ID40alk0TzPZjMaJmv5iJH6xhGUNxFTsQB4zvklDetkA/3vfunJe+GyNr4eY+95x77jnnuee8t6mCTY4zbQ3yxyO75bnX9spNhhhumyKY8NXJx6e34ZGpe9Ewlo/p1lZ55VDLpog2JAg2V0lLlRcymYRcWAASCUDXUazacOGgd0OSrASfv+2TDu1u6JOTSPn9SPT1IdHTA21oCIhG4Z4pwNdtdVlJshL4RsIQVwahBQIIz89DpaQGgkGs9PYi+vcg6v+cNXqdaclKELLnIEVJw4S1CTTaxMgmCY6hBXz03sMZq7gjwdE3fPLdl+qlK7SMCCUzp06KCTOjsqDBPRfD0QwkNwmOvemT3xyqll2PlsiW0wHs6wzA2T0Fvi19VixR8pU1YFuK9npKovbbq2g5MQCO/aG1Qn7xer3JD4Pgpyc98uAlBfW/LKLoQghKiEI1iSQl4ERxkssENQ3W2cZnjBSRcEwpxXq6xrCncxQdrz5okCjth33Ss1QJa+FWum0uOJDyGHOeVk62QjKxy4Ha83XY2WdByZcK2KaRnc9ZkooYLbrDgZza7djVvUQ7QNk+GobItULrvYg4PUe26rQwqA6EATiPedD4lRdFFQKWPKB8jwL3SQWLdDZNYD/2Z7Au8vORU1GF7gPbpOLCVughags9Qys5r528p58WtjRaYHcCqfi/MIetegsi+wG7aUjLZXpZUlUhFxdhU2NQwiW56SNA4PbBN7KQSR1PIZVUSVudKc2CxRB5q3y6ajNXw6KlmyYElJ4auhpoUO/ySJh0SlovIDnX9h8Gfx6BpM8Wjjgxc92Oma4VxP0p45WwL7kZ0055RB5nAn5rckM5/v45MexRYWluhkKH3BbDkxZOXkTSRph7R8dfpzRM9Ev8f2ABuZ0xuMm++ilJocm+TCacdAmvHR982i94j9YzV0V/2XVM7sxH1G2FYhHgSri/ORTI98knGW+XiB4Jg3W2ce1lZOckdooRNgGZjGE2EcDe736nHsKokFyA50/9I/b/Oiv8zz6Aa8/ch8i+MnA/uSIbeTCZiySDdbbxmf5QASaerkSQYi6/4IX/CS8eOz8uyNWYTG4o5vLxZwPi5dMjYqCh1KjEJOEbm7iLnDk5V6d6CvHi96NGzCsng+Lw2eDN5OR2qwLerEUyR0Av5BQwXhffxATMQW1J2FZ9TNN6yTHrbcb++CeXRfT+QvCrcNLHX59G1NRA81ZjrNRh+GdaMhJwwKz3HuTR68rdsQPO4mK4iMhBcJEuKsoxVevCW9RS9s2ErAR/VDog6F+Mn52lsRHWpibkEaw+H4roN9Fytu+2ft+JJCtB+4cXhXt+XiQDfsjhYfAfDCeRY2PorZxidUNkJTCjy8fD4sRzBbhUF0HH7gjKhofFUx2BDW/P8TcAAAD//5qOtdwAAAAGSURBVAMASxCI5cVrE5YAAAAASUVORK5CYII=", "B": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEuElEQVR4AYxUaWxUVRT+7rnvzT5tB2YELDtRKUUSIiJuQaNoIgFUYvSfxD8kEoMLBIWiUCKExISouBA1/DAx+oMYIYohrZCqiFEQl4YSKhhauqaMnXZm+uYtx/NeoYmhnfZmzrn3neX7zrn3ZAgTXA/VH+HH6o/zyl1NPMGUIGxCBKs3Xeb70nfhkTmLsDSzANv29/Ka7ecmRDQuwcMvN3MyHsaFLg9nWkto7bBxucdBgibhwS2nxiUpS7C4/l1WdgzZfiuQth4LlzqL6M5a6M0W4eUyqN16sCxJWQLdX4uhkofsYEmqttDzb0nODjqvltDXb4u4UL0LUW6VJRjyikLAyOU9wWAodmQHPPm0bAYzwIUkaut3yylw3aBGJajZsoNrnn+TvUIVipagSZpiG+QOQLl5AR4GFzPgEdzcPNTs3DkqyQjBkm37ePGmIzx/3Q9s/70adtdKOFfTQbWulOw5FtizhGAAcPIIbMLtd+FerIH95yrc+uz3PH9DI9du+3iELCBYtvEEZ/KPI5FbAJVPBVWxgLBrCRDDdV0Bt4XMuba7YvOGfR6LrRjkIJ9GRX4Wkp0PYFndoYCE7t36GcdKs2GSAXYlOLhnBaVMeHY/PNeWZBdzKhhfbGzE8bo67F51RmwOmF2JKYA9iYGSvQSlFKozMaRyS4IbpKm0EPOqY8gPuRgolCAFiYOhSMtuwxvqxvp72nHwpQMSdxiR8C9YcecGvL22CewURXIgCkmsFAcRubMhy8W0dBQrtpxlmhytRCbJMDShaCshEHB40LBg6uHE+2tPoyrRDMc6J0DDv/kzP8LS1F/QRNDKhmQGjoF8CSXbQzrOqDCToLbBLEKmDpyGkASHQDGkPBlNFxc7Z8CxBwOrrxzXQFffIuQsUz7lpUVLcKDDpmApCKZ8KgaVKs8GVUfChCmpMOJhUxqV0VMRuCzvYlZi++Hbcei7zWBOITuQwaWOJ/B501No6c8EMa7EMrQgArGoiXjUwIVuRiHWDGp8dZ062d4qRhOVSRPhkAF/ef7kUBRkVsh7mKg/tgj7v/wAp5pfwNMHXsHRf2ZDhTJgz39sPwMwzCiUVM/M6HOu4OhraxT5roY9d6setMAzBuHKrAMKZIRhhBJQSiojA1qu79Oz0/DGN8vlDIA0SAApJGMNBaVMEcCyXbQXO9Cw9w4lUSBf+dKwa7k6vOc2xbN/gp7eCpXqB5GC9kUTSBEUhQNh6UxrA1p8lPCgp10BVbeAp/+GYvRHnH5vaQAOWSTyv9+ZXevV+XfWKnPGz0FFJBGaCMqQ9nUEJJNlGNfACTCrenD+/VVBTstbz6jmD9eNgPvA5KtRRUYP5CFqEqIhQiykAQqBpQtTi03sERHDdEdNv24ck6D59a1KxQaQqjAxc2pMBmD48TUREhGNdFUIkys1jETndaxR9zEJ/Gg9qQ3hsEI8ZqBKJmzuzTHMmhLBlHQESbHpeBa/7nxO+bFjSVmC3/c+qdgDCkVbSEzpwkSqKoyodKANhcKkprFwR+w0chrj8PW+mSpvWZheKX94aeCWmxhxw0Gv8QdObH6xbPU+5LgEftC3++aqY4WDaOg6ia+yn+BAXbVq3PHouOB+7n8AAAD//5aXqmoAAAAGSURBVAMAXA35I1h4Y6EAAAAASUVORK5CYII=", "W": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADvUlEQVR4AZRUW28TVxD+5uyuvXYSbJNLVRUhIJQnFKHWgAptQUUVqFVboYrXqs+VqkqV+mPav1C16msVeOCiEG4JQkYJwgiRKAEEtrG9vmQvPsycxHYchU042tkzM2dmvpk5s6vwnuv/O9P6fVx2BVAql3SlUjF04nAeFeYXny7uCmhHgKXVJa2ob6a1htBEZgK3Ht7ZEaTv+Y6608m0CRgEAVqtFtrtNqIoMtYfZT40e9wrFuBW4ba2lGUC1ut1AyAgnucZ3vd9zBXmY6uIBSjVymhxxrVabSDJTqeD9lob4NAjyeGBs61CLEDWzXCmzZ6P9L5LElwQLBUbAgOnf1/5R1+dvabn5ub0/fl5vTedg+5o0yK5gy6FYcg6Jq6kw5deKBSMj/hO37zCdfVyWgeYnrmsFx4t6Kl9R7F3KIfu1IRhYAKFfMHSb7lgIeGDgAGiiM8jSMvEZ3zPGA5NHEDxSbEHYio49MFB2Mo2xpKdJm060PAa8P0AgWQcNrDP/RcH7V8xEs1C7GSafL7oqBNBfISXFhIIxeI6iJqZv2nQiAjiYIpjjRhG3IJms4mUWsHhkT8xbP8Hi2Yx5vyCrL7O99NCtVo1bcSGj1QjMYgI1+/d0Ko7BUQEy7KweYksAGl9Fwn1EOHaQv+4+Rfa3ks4jtPXMSdV8GYe13GhSo2yEeRFRLL1SKpQlkIr2o8o9Hr6MLLR8I+hQ3ZP12XUlqlSZ4+f6UWVbCRrMSYiU1HKTaEaHcVy7Q/uQg5vvHG8rl+E51xi2QURGcLGSiQSGxxwfCq//pN5/LJolEQE27IMDxDcVApDQ0OmDTVM4Rm3peT/hqr7O5LD+5HNZiETho0ltkRkpJXKqtnNFF04dZ4mJyfpReU5mvKFspFlKUg2FgPato1kMoHQOQA9cp71STisc90k9mQyANvbjsM7uCrNFZbwZf4LAi8DwLt5Tuc/p/wnn1Lx1ROUWxVYSkEAHMfmoAm4rmtIgCWgZdkIdIil8hIWnz/CkY+P0I0HMzh57IQJLkGVvLbSpa9/pLMnz5DizCwlIDakCoez7JIAswHKzTJ++Op7Eh+J8/PFn3rBRd4WQA6E5DsA2F4eBiMiEBH6i7AW+X1xGy4WoL7mweb2yCQprmSzv8BEUYhvTl0QdvPRAB8LsFJdRYonSXovE7KZl5/c8uvlgWDbCbEA353+lqT3RATZBSCdTvNEJTE6Oopzn52LzV4AYwHEIJfLUcitIBqMJXo534l2BJAA42PjJAFvF+9CdiHR74beAgAA//9cjsLtAAAABklEQVQDABL9rH5EYbsnAAAAAElFTkSuQmCC"},
  STARURL="img/icon/star-treat.webp",NEONURL="img/icon/neonberry.webp",CASEURL="img/icon/beequip-case.webp",
@@ -1323,7 +1363,7 @@ function place(el,n){const b=$("board").querySelector(`g[data-n="${n}"]`).getBou
 let eqOpen=false;
 const eqMine=h=>h.q?`<span class="eqpic">${eqIcon(h.q)}</span>${statList(h.q,h)||"<p>No stats listed</p>"}`:"";
 function details(h){
- const choices=Object.keys(EQUIP).sort().filter(q=>h.q===q||(!refuse(q,h)&&worn(hive,q)<EQUIP[q].max));
+ const choices=Object.keys(EQUIP).sort().filter(q=>h.q===q||(!refuse(q,h)&&!equipsFull(h)&&worn(hive,q)<EQUIP[q].max));
  const bee=`<section class="msec"><h4>Bee</h4>${toggleRow(h.g,'data-a="gift"',"Gifted",starSvg)}
   <label class="field">Level<input data-f="lv" type="number" min="1" max="25" inputmode="numeric" placeholder="1" value="${h.lv||""}"></label>
   ${h.alt?`<div class="altrow"><svg viewBox="-30 -28 60 56">${face(h.alt.bee,0,0,27,h.alt.g)}</svg><span>Alternative: <b>${h.alt.bee}</b></span><button data-a="swap">Swap</button><button data-a="noalt" class="danger">Remove</button></div>`
@@ -1332,6 +1372,7 @@ function details(h){
   ${h.m?`<label class="field">${h.m} value<input data-f="mv" maxlength="12" placeholder="e.g. +35%" value="${esc(h.mv||"")}"></label>`:""}</section>`;
  let eq=`<section class="msec"><h4>Beequip</h4><div class="eqpick"><button type="button" class="eqcur" data-a="eqlist" aria-expanded="${eqOpen}">${eqIcon(h.q)}<span>${h.q||"No beequip"}</span><i class="chev"></i></button>
   ${eqOpen?`<ul class="eqopts">${["",...choices].map(q=>`<li><button type="button" data-eq="${q}" class="${(h.q||"")===q?"on":""}">${eqIcon(q)}<span>${q||"None"}</span></button></li>`).join("")}</ul>`:""}</div>`;
+ if(equipsFull(h))eq+=`<p><small>${FULLTEXT}. Take one off another bee first.</small></p>`;
  if(h.q)eq+=`<div class="eqmine">${eqMine(h)}</div>`;
  if(h.q&&ROLLS[h.q])eq+=`<div class="vals">${ROLLS[h.q].map(([kind,name,range],i)=>kind==="A"
    ?(range==="wax"?`<label class="wide2"><input type="checkbox" data-ex="${name}" ${(h.ex||[]).includes(name)?"checked":""}>${name} ability (waxed)</label>`:`<b class="wide2">Gives ${name}</b>`)
@@ -2018,47 +2059,133 @@ function cineStats(h){const got=(ROLLS[h.q]||[]).map(([kind,name,range],i)=>{con
   if(kind==="A")return wax&&!(h.ex||[]).includes(name)?"":`+Ability: ${name}`;
   if(wax&&!v)return"";return`${kind==="H"?"Hive: ":""}${v?esc(v):range} ${name}`}).filter(Boolean);
  return got.length?`<p>${got.join(" · ")}</p>`:""}
-function cineDraw(){const bees=hive.filter(Boolean),worn=amWorn();
- /* bees wearing the same beequip with the same numbers share a card */
- const wear=new Map();bees.filter(h=>h.q).forEach(h=>{const key=h.q+"|"+rolled(h),x=wear.get(key)||wear.set(key,{h,on:[]}).get(key);x.on.push(h)});
- const equips=[...wear.values()].sort((a,b)=>a.h.q.localeCompare(b.h.q)),worns=bees.filter(h=>h.q).length;
- const panel=(cls,title,count,items,none)=>`<section class="${cls}"><h3>${title}<i>${count}</i></h3><div><ul>${items||`<li class="none">${none}</li>`}</ul></div></section>`;
- const amCard=k=>`<div class="am"><header><img src="${amPic(k)}" alt=""><b>${AMU[k].name}</b></header>${amRolls(k,amPicks[k]).map(([id,v])=>`<p><span>${AMSTATS[id][0]}</span><em>${amVal(id,v)||"Passive"}</em></p>`).join("")||"<p><span>No stats picked</span></p>"}</div>`;
- $("cinestage").innerHTML=`<div class="cleft">${panel("ccombos","Combos",ACT.length,ACT.map(m=>`<li style="--k:${hue(m.i)}">${shape(m.i)}<p><b>${LIST[m.i].name}</b><span>${LIST[m.i].fx}</span></p></li>`).join(""),"No combos yet")}
- ${equips.length?panel("ceq","Beequips",worns,equips.map(({h,on})=>`<li class="${rolled(h)?"rolled":""}"><header>${eqIcon(h.q)}<b>${h.q}${on.length>1?" × "+on.length:""}</b></header><span class="on">${[...new Set(on.map(x=>x.bee))].map(miniBee).join("")}</span>${cineStats(h)}</li>`).join("")):""}</div>
- <section class="chive" data-copy></section>
- ${worn.length?panel("cams","Amulets",worn.length,worn.map(k=>`<li>${amCard(k)}</li>`).join("")):""}`;
- $("cinestage").classList.toggle("noam",!worn.length);
- $("cinestage").querySelector(".chive").append(boardCopy())}
-/* Each list is scaled to its panel: shrunk until all of it shows, since a video can't scroll, or grown if there's room. */
-function cineZoom(d,most=1){const list=d.firstElementChild,fits=z=>{list.style.zoom=z;return list.getBoundingClientRect().height<=d.getBoundingClientRect().height+1&&[...list.querySelectorAll("header b,p")].every(e=>e.scrollWidth<=e.clientWidth+1)};
- if(fits(most))return most;let lo=.15,hi=most;for(let k=0;k<8;k++){const mid=(lo+hi)/2;fits(mid)?lo=mid:hi=mid}fits(lo);return lo}
+/* What is on screen, and where. The screen is a grid of compartments, 4 across and 4 down, and each piece takes a
+   rectangle of them: [across, down, wide, tall]. All of it is chosen in the view itself and kept in this browser. */
+const CINEPARTS=[["hive","Hive"],["combos","Combos"],["desc","Combo descriptions","combos"],["bees","Bees"],["abils","Ability counts"],["muts","Mutations"],["equips","Beequips"],["eqstats","Beequip stats","equips"],["amulets","Amulets"],["amstats","Amulet stats","amulets"]];
+const CINEBLOCKS=["hive","combos","equips","amulets","muts","abils","bees"],COLS=4,ROWS=4,PX=385,PY=215,GAP=20;
+const cineDefault=()=>({on:{hive:true,combos:true,desc:true,bees:false,abils:false,muts:true,equips:true,eqstats:true,amulets:true,amstats:true},
+ at:{hive:[1,0,1,4],combos:[0,0,1,2],equips:[0,2,1,2],amulets:[2,0,2,3],muts:[2,3,1,1],abils:[3,3,1,1],bees:[3,3,1,1]}});
+let cineSet=cineDefault();
+try{const s=JSON.parse(localStorage.getItem("cinegrid2"));if(s&&CINEBLOCKS.every(id=>{const r=s.at[id];return r&&r.length===4&&r[0]>=0&&r[1]>=0&&r[2]>0&&r[3]>0&&r[0]+r[2]<=COLS&&r[1]+r[3]<=ROWS}))cineSet={on:{...cineSet.on,...s.on},at:s.at}}catch(e){}
+const cineKeep=()=>{try{localStorage.setItem("cinegrid2",JSON.stringify(cineSet))}catch(e){}};
+const crosses=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
+/* pixels on the stage for a rectangle of compartments */
+const cineBox=([x,y,w,h])=>({left:40+x*PX+"px",top:30+y*PY+"px",width:w*PX-GAP+"px",height:h*PY-GAP+"px"});
+/* the hive as it should look: beequips and mutations that are switched off are left off the bees too */
+const cineCopies={};
+function cineHive(){const real=hive,on=cineSet.on,key=!!on.equips+"|"+!!on.muts;if(cineCopies[key])return cineCopies[key];
+ hive=hive.map(h=>h&&{...h,q:on.equips?h.q:"",m:on.muts?h.m:""});draw();const copy=boardCopy();hive=real;draw();return cineCopies[key]=copy}
+/* each block's writing; nothing at all for a block with nothing to say */
+function cineBlock(id){const bees=hive.filter(Boolean),on=cineSet.on;if(!on[id])return"";
+ if(id==="hive")return`<section class="chive" data-part="hive" data-copy></section>`;
+ const panel=(title,items,cls="")=>items?`<section class="c${id}" data-part="${id}"><h3>${title}</h3><div><ul class="${cls}">${items}</ul></div></section>`:"";
+ const count=(list,key)=>list.reduce((o,x)=>(o[key(x)]=(o[key(x)]||0)+1,o),{}),most=o=>Object.keys(o).sort((a,b)=>o[b]-o[a]||a.localeCompare(b));
+ const row=(pic,name,n)=>`<li title="${name}">${pic}<p><b>${name}</b></p><em>× ${n}</em></li>`,rows=n=>Object.keys(n).length>12?"rows brief":"rows";
+ if(id==="combos")return panel("Combos",ACT.map(m=>`<li style="--k:${hue(m.i)}">${shape(m.i)}<p><b>${LIST[m.i].name}</b><span>${LIST[m.i].fx}</span></p></li>`).join("")||`<li class="none">No combos yet</li>`,on.desc?"":"brief");
+ if(id==="bees"){const n=count(bees,h=>h.bee);return panel("Bees",most(n).map(b=>row(`<svg viewBox="-30 -28 60 56">${face(b,0,0,27,bees.some(h=>h.bee===b&&h.g))}</svg>`,b,n[b])).join(""),rows(n))}
+ if(id==="abils"){const got=bees.flatMap(h=>[...(ABIL[h.bee]||"").split("|").filter(a=>a&&(h.g||!GIFTED_ONLY.includes(a))),...(ROLLS[h.q]||[]).filter(([kind,name,range])=>kind==="A"&&(range!=="wax"||(h.ex||[]).includes(name))).map(r=>r[1])]),n=count(got,a=>a);
+  return panel("Abilities",most(n).map(a=>row(abUrl(a)?`<img src="${abUrl(a)}" alt="" onerror="this.remove()">`:"",a,n[a])).join(""),rows(n))}
+ if(id==="muts"){const n=count(bees.filter(h=>h.m),h=>h.m);return panel("Mutations",most(n).map(k=>row(`<svg viewBox="-9 -9 18 18">${badge(0,0,9,k)}</svg>`,k,n[k])).join(""),"rows")}
+ if(id==="equips"){/* bees wearing the same beequip with the same numbers share a card */
+  const wear=new Map();bees.filter(h=>h.q).forEach(h=>{const key=h.q+"|"+rolled(h),x=wear.get(key)||wear.set(key,{h,on:[]}).get(key);x.on.push(h)});
+  return panel("Beequips",[...wear.values()].sort((a,b)=>a.h.q.localeCompare(b.h.q)).map(({h,on:who})=>`<li class="${rolled(h)?"rolled":""}"><header>${eqIcon(h.q)}<b>${h.q}${who.length>1?" × "+who.length:""}</b></header><span class="on">${[...new Set(who.map(x=>x.bee))].map(miniBee).join("")}</span>${on.eqstats?cineStats(h):""}</li>`).join(""),on.eqstats?"":"brief")}
+ const amCard=k=>`<div class="am"><header><img src="${amPic(k)}" alt=""><b>${AMU[k].name}</b></header>${on.amstats?amRolls(k,amPicks[k]).map(([i,v])=>`<p><span>${AMSTATS[i][0]}</span><em>${amVal(i,v)||"Passive"}</em></p>`).join("")||"<p><span>No stats picked</span></p>":""}</div>`;
+ return panel("Amulets",amWorn().map(k=>`<li>${amCard(k)}</li>`).join(""))}
+/* `floor` is a size to beat: if the list doesn't fit at that, one measurement says so and the search is skipped. */
+/* A list is sized by laying it out wider or narrower and scaling that to the box. Unlike zoom, the browser doesn't
+   have to restyle and reshape every word for each size tried. */
+const cineSize=(list,z)=>{list.style.width=100/z+"%";list.style.transform=`scale(${z})`};
+function cineZoom(d,most=1,floor=0){const list=d.firstElementChild,lines=[...list.querySelectorAll("header b,p")],room=d.clientHeight+1,
+  fits=z=>{cineSize(list,z);return list.offsetHeight*z<=room&&lines.every(e=>e.scrollWidth<=e.clientWidth+1)};
+ if(fits(most))return most;if(floor&&!fits(floor))return 0;
+ let lo=floor||.15,hi=most;for(let k=0;k<6;k++){const mid=(lo+hi)/2;fits(mid)?lo=mid:hi=mid}cineSize(list,lo);return lo}
 /* packed into however many columns leave it largest */
-function cinePack(d,most){const list=d.firstElementChild;let best=[0,1];
- for(let n=1;n<=Math.min(most,list.children.length);n++){list.style.columnCount=n;const z=cineZoom(d);if(z>best[0]+.01)best=[z,n]}
- list.style.columnCount=best[1];return cineZoom(d)}
-function cineShrink(){const at=c=>$("cinestage").querySelector(`.${c}>div`);
- /* a lot of combos go side by side, and past that they keep their picture and name only */
- const c=at("ccombos"),combos=c.firstElementChild;combos.classList.remove("brief");combos.style.columnCount=1;
- if(cineZoom(c,1.25)<.9&&cinePack(c,2)<.8){combos.classList.add("brief");cinePack(c,3)}
- const d=at("ceq");if(d){const list=d.firstElementChild;list.classList.remove("brief");
-  /* too many to read: the standard ranges go, and the numbers typed in stay */
-  if(cinePack(d,4)<.7){list.classList.add("brief");cinePack(d,4)}}
- const am=at("cams");if(!am)return;const list=am.firstElementChild,cards=[...list.querySelectorAll(".am")];if(!cards.length)return;
- /* the amulets are dealt into columns of about the same length, two or three, whichever leaves the text larger */
- const deal=n=>{const cols=Array.from({length:n},()=>document.createElement("li")),long=Array(n).fill(0);
-  cards.forEach(c=>{const i=long.indexOf(Math.min(...long));cols[i].append(c);long[i]+=c.children.length+1.5});list.replaceChildren(...cols);list.style.height="";return cineZoom(am,1.3)};
- const two=deal(Math.min(2,cards.length));let z=two;
- if(cards.length>4){z=deal(3);if(z<two+.05)z=deal(2)}
-}
+function cinePack(d,most){const list=d.firstElementChild;if(list.classList.contains("rows")&&list.classList.contains("brief"))return cineZoom(d);
+ let best=[0,1];
+ for(let n=1;n<=Math.min(most,list.children.length);n++){list.style.columnCount=n;const z=cineZoom(d,1,best[0]&&best[0]+.02);if(z>best[0])best=[z,n];if(best[0]===1)break}
+ list.style.columnCount=best[1];cineSize(list,best[0]);return best[0]}
+/* make one piece's writing as large as its compartments allow */
+function cineFill(s){const id=s.dataset.part,d=s.querySelector(":scope>div");if(!d)return;const list=d.firstElementChild,wide=d.clientWidth,most=Math.max(1,Math.round(wide/190));
+ if(id==="combos"){list.style.columnCount=1;
+  /* a lot of combos go side by side, and past that they keep their picture and name only */
+  if(cineZoom(d,1.25)<.9&&cinePack(d,most+1)<.8){list.classList.add("brief");cinePack(d,most+1)}}
+ else if(id==="equips"){/* too many to read: the standard ranges go, and the numbers typed in stay */
+  if(cinePack(d,most+2)<.7){list.classList.add("brief");cinePack(d,most+2)}}
+ else if(id==="amulets"){const cards=[...list.querySelectorAll(".am")];
+  /* dealt into columns of about the same length, whichever number leaves the text larger */
+  const deal=n=>{const cols=Array.from({length:n},()=>document.createElement("li")),long=Array(n).fill(0);
+   cards.forEach(c=>{const i=long.indexOf(Math.min(...long));cols[i].append(c);long[i]+=c.children.length+1.5});list.replaceChildren(...cols)};
+  let best=[0,1];for(let n=1;n<=Math.min(Math.max(1,Math.floor(wide/210)),cards.length);n++){deal(n);const z=cineZoom(d,1.3,best[0]&&best[0]+.05);if(z>best[0])best=[z,n]}
+  deal(best[1]);cineSize(list,best[0])}
+ else cinePack(d,most)}
+/* a place for a piece whose own is taken: the same size if there is room, else smaller, else half of the biggest */
+function cineRoom([x,y,w,h],taken){for(let tall=h;tall>0;tall--)for(let wide=w;wide>0;wide--)for(let j=0;j+tall<=ROWS;j++)for(let i=0;i+wide<=COLS;i++){const r=[i,j,wide,tall];if(!taken.some(o=>crosses(r,o)))return r}
+ const big=taken.slice().sort((a,b)=>b[2]*b[3]-a[2]*a[3])[0],half=big.slice(),cut=big[3]>1?3:2,first=Math.ceil(big[cut]/2);
+ half[cut-2]+=first;half[cut]=big[cut]-first;big[cut]=first;return half}
+let cineMade={};
+function cineDraw(){const stage=$("cinestage"),html={};CINEBLOCKS.forEach(id=>{const h=cineBlock(id);if(h)html[id]=h});
+ for(const id in cineMade)if(!html[id]){cineMade[id].el.remove();delete cineMade[id]}
+ /* those already on screen keep their places; a newcomer finds room around them */
+ const taken=[],order=Object.keys(html).sort((a,b)=>!!cineMade[b]-!!cineMade[a]);
+ order.forEach(id=>{let r=cineSet.at[id];if(taken.some(o=>crosses(r,o)))r=cineSet.at[id]=cineRoom(r,taken);else cineSet.at[id]=r=r.slice();taken.push(r)});
+ order.forEach(id=>{const r=cineSet.at[id],on=cineSet.on,key=r[2]+"x"+r[3]+html[id]+(id==="hive"?!!on.equips+"|"+!!on.muts:"");let m=cineMade[id];
+  if(m&&m.key===key){Object.assign(m.el.style,cineBox(r));return}
+  const box=document.createElement("div");box.innerHTML=html[id];const el=box.firstElementChild;Object.assign(el.style,cineBox(r));
+  m?m.el.replaceWith(el):stage.append(el);cineMade[id]={el,key};
+  if(id==="hive")el.append(cineHive());el.insertAdjacentHTML("beforeend",`<i class="cinename">${CINEPARTS.find(p=>p[0]===id)[1]}</i><i class="cinesize"></i>`);cineFill(el)});
+ $("cineopts").querySelectorAll("input").forEach(i=>{const p=CINEPARTS.find(x=>x[0]===i.value);i.checked=!!cineSet.on[i.value];i.disabled=!!p[2]&&!cineSet.on[p[2]]})}
+function cineClear(){$("cinestage").querySelectorAll("[data-part]").forEach(e=>e.remove());cineMade={}}
 let cineIdle;
-function cineWake(){const d=$("cine");d.classList.add("awake");clearTimeout(cineIdle);cineIdle=setTimeout(()=>d.classList.remove("awake"),2200)}
-function showCine(){drop();panels();draw();$("share").close();
+function cineWake(){const d=$("cine");d.classList.add("awake");clearTimeout(cineIdle);if($("cineopts").hidden&&!cineMove)cineIdle=setTimeout(()=>d.classList.remove("awake"),2200)}
+function showCine(){drop();panels();draw();$("share").close();$("cineopts").hidden=true;for(const k in cineCopies)delete cineCopies[k];cineClear();
  document.documentElement.requestFullscreen?.().catch(()=>{});
- cineDraw();$("cine").showModal();$("cine").focus();cineFit();cineShrink();cineWake()}
+ $("cine").showModal();$("cine").focus();cineFit();cineHive();document.body.classList.add("cineon");cineDraw();cineWake()}
 $("cinego").onclick=showCine;
+/* the choices */
+$("cineopts").querySelector("ul").innerHTML=CINEPARTS.map(([id,name,parent])=>`<li class="${parent?"sub":""}"><label><input type="checkbox" value="${id}">${name}</label></li>`).join("");
+$("cineopts").onchange=e=>{cineSet.on[e.target.value]=e.target.checked;cineDraw();cineKeep()};
+$("cinepick").onclick=()=>{$("cineopts").hidden=!$("cineopts").hidden;cineWake()};
+$("cinereset").onclick=()=>{cineSet={...cineDefault(),on:cineSet.on};cineClear();cineDraw();cineKeep()};
+/* Moving things. Drag a piece, or click it and click again where it should go: the compartments show, and nothing
+   moves until it is put down. Over another piece the two swap. The corner changes a piece's size. */
+let cineMove=null;
+const cineCell=e=>{const r=$("cinestage").getBoundingClientRect();return[Math.max(0,Math.min(COLS-1,Math.floor(((e.clientX-r.left)/cineScale-30)/PX))),Math.max(0,Math.min(ROWS-1,Math.floor(((e.clientY-r.top)/cineScale-20)/PY)))]};
+/* where the piece would end up, and what else that changes */
+function cineAim(e){const m=cineMove,[cx,cy]=cineCell(e),[x,y,w,h]=m.from,others=Object.keys(cineMade).filter(id=>id!==m.id);
+ if(m.size){const rect=[x,y,Math.max(1,cx-x+1),Math.max(1,cy-y+1)];
+  return{rect,bad:others.some(id=>crosses(rect,cineSet.at[id]))}}
+ const over=others.find(id=>{const r=cineSet.at[id];return crosses([cx,cy,1,1],r)});
+ if(over)return{rect:cineSet.at[over],swap:over};
+ const rect=[Math.max(0,Math.min(COLS-w,cx-m.grab[0])),Math.max(0,Math.min(ROWS-h,cy-m.grab[1])),w,h];
+ return{rect,bad:others.some(id=>crosses(rect,cineSet.at[id]))}}
+function cineShow(to){const m=cineMove,box=$("cineland"),name=id=>CINEPARTS.find(p=>p[0]===id)[1];m.to=to;
+ box.hidden=false;box.classList.toggle("bad",!!to.bad);Object.assign(box.style,cineBox(to.rect));
+ box.textContent=to.bad?"No room here":to.swap?"Swap with "+name(to.swap):m.size?to.rect[2]+" × "+to.rect[3]:"Drop here"}
+function cinePick(e,el,size){const id=el.dataset.part,from=cineSet.at[id].slice(),[cx,cy]=cineCell(e);
+ cineMove={id,from,size,x:e.clientX,y:e.clientY,dragged:false,grab:[Math.max(0,Math.min(from[2]-1,cx-from[0])),Math.max(0,Math.min(from[3]-1,cy-from[1]))]};
+ el.classList.add("lifted");$("cinestage").classList.add("arranging");
+ if(!size){$("cinefrom").hidden=false;Object.assign($("cinefrom").style,cineBox(from))}
+ cineShow(cineAim(e));cineWake()}
+/* the piece itself is carried: the browser keeps it as a picture and only slides it, so nothing is redrawn */
+function cineFollow(e){const m=cineMove;if(!m.size)cineMade[m.id].el.style.transform=`translate(${(e.clientX-m.x)/cineScale}px,${(e.clientY-m.y)/cineScale}px)`}
+function cineLet(){const m=cineMove,el=m&&cineMade[m.id]?.el;cineMove=null;$("cineland").hidden=$("cinefrom").hidden=true;$("cinestage").classList.remove("arranging");if(el){el.classList.remove("lifted");el.style.transform=""}return m}
+function cinePut(){const m=cineMove,to=m&&m.to;if(!to)return;cineLet();
+ if(!to.bad){if(to.swap){const was=cineSet.at[m.id];cineSet.at[m.id]=cineSet.at[to.swap];cineSet.at[to.swap]=was}else cineSet.at[m.id]=to.rect;cineDraw();cineKeep()}
+ cineWake()}
+$("cinestage").addEventListener("pointerdown",e=>{e.stopPropagation();if(e.button!==0)return;e.preventDefault();
+ if(cineMove){cineShow(cineAim(e));return cinePut()}
+ const el=e.target.closest("[data-part]");if(!el)return;$("cineopts").hidden=true;cinePick(e,el,!!e.target.closest(".cinesize"));
+ try{$("cinestage").setPointerCapture(e.pointerId)}catch(err){}});
+$("cinestage").addEventListener("pointermove",e=>{e.stopPropagation();cineWake();const m=cineMove;if(!m)return;
+ if(Math.hypot(e.clientX-m.x,e.clientY-m.y)>8)m.dragged=true;
+ cineFollow(e);
+ const to=cineAim(e);if(to.swap!==m.to.swap||to.bad!==m.to.bad||to.rect.join()!==m.to.rect.join())cineShow(to)});
+/* let go after dragging puts it down; let go after a plain click keeps hold of it until the next click */
+$("cinestage").addEventListener("pointerup",e=>{e.stopPropagation();if(cineMove&&cineMove.dragged)cinePut()});
+$("cinestage").addEventListener("pointercancel",cineLet);
+$("cine").addEventListener("cancel",e=>{if(cineMove){e.preventDefault();cineLet();cineWake()}});
 $("cine").addEventListener("pointermove",cineWake);$("cine").addEventListener("pointerdown",cineWake);
-$("cine").addEventListener("close",()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$("cinestage").innerHTML=""});
+$("cine").addEventListener("close",()=>{cineLet();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.body.classList.remove("cineon");cineClear()});
 addEventListener("resize",cineFit);
 /* the same two things, one press from the main screen */
 $("quickcine").onclick=()=>hive.some(Boolean)?showCine():toast("Add some bees first");
