@@ -798,7 +798,8 @@ body.cineon>header,body.cineon>main,body.cineon>nav{content-visibility:hidden}
 .ccombos li{display:flex;align-items:center;gap:16px}
 .ccombos li svg{width:84px;height:84px;flex:none}
 .ccombos li p{margin:0;min-width:0}.ccombos li b{display:block;font:600 27px/1.15 Fredoka,Nunito,"Segoe UI",sans-serif}.ccombos li span{display:block;font-size:19px;line-height:1.3;font-weight:800;color:#e6eef5}
-.ccombos ul.brief li span{display:none}.ccombos ul.brief li svg{width:66px;height:66px}
+.ccombos ul.runon .ef{display:inline;padding:0;text-indent:0}.ccombos ul.runon .ef:not(:last-child)::after{content:"; "}
+.ccombos ul.brief li .ef{display:none}.ccombos ul.brief li svg{width:66px;height:66px}
 #cinestage .chive svg{width:100%;height:100%;min-height:0;will-change:transform}
 #cinestage .camulets ul{display:flex;gap:30px;align-items:flex-start}
 #cinestage .camulets li{min-width:0;flex:1;display:flex;flex-direction:column;gap:18px;margin:0}
@@ -1080,6 +1081,9 @@ dialog>p{margin:0 0 12px;line-height:1.45}
 
 /* the item a combo gives when first discovered */
 .gives{display:block;margin-top:2px;font-size:11px;font-weight:700;line-height:1.3;color:#2f6b36}
+.gives .item{display:inline-block;white-space:nowrap}.gives img{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-right:3px}
+/* a combo's effects, one to a line; a long one that wraps is indented so each still reads as one */
+.ef{display:block;padding-left:8px;text-indent:-8px}.ef+.ef{margin-top:2px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top"><div class="brand"><img class="logo" alt=""><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><span class="grp"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button></span><span class="grp"><button id="myhives">My hives</button><button id="export" class="main">Share</button></span><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
@@ -1112,7 +1116,7 @@ dialog>p{margin:0 0 12px;line-height:1.45}
 <h3>New here?</h3><p>The tutorial walks through each part on a practice hive, and puts yours back afterwards.</p><div class="links"><a href="#" id="abouttour">Start the tutorial</a></div>
 <h3>Your data</h3><p>Your hive and saved hives stay in this browser. A share link carries the hive inside the link itself, so nothing is uploaded. The site counts visits, and nothing else is collected.</p>
 <h3>Help and feedback</h3><div class="links"><a href="https://github.com/hiveutils/hiveutils/issues" target="_blank" rel="noopener noreferrer">Report a problem</a><a href="https://github.com/hiveutils/hiveutils" target="_blank" rel="noopener noreferrer">Source code</a><a href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></div><p style="margin-top:8px;font-size:13px;color:var(--soft)">Reporting needs a free GitHub account.</p>
-<h3>Credits</h3><ul class="credits"><li>Bee icons from Roblox; beequip, ability and item pictures from the <a href="https://bee-swarm-simulator.fandom.com/" target="_blank" rel="noopener noreferrer">Bee Swarm Simulator Wiki</a>.</li><li>Sticker and hive skin icons via <a href="https://github.com/qxDawidxp/bss-sticker-tracker" target="_blank" rel="noopener noreferrer">bss-sticker-tracker</a>; amulet icons via <a href="https://github.com/Faucheuselamort/Hub-Fan-Bee-Swarm-Simulator" target="_blank" rel="noopener noreferrer">Hub-Fan-Bee-Swarm-Simulator</a>.</li><li>Amulet stats from the wiki's Amulet Stats module (CC BY-SA).</li><li>Fonts: Fredoka and Nunito (SIL Open Font License).</li></ul>
+<h3>Credits</h3><ul class="credits"><li>Bee and combo reward icons from Roblox; beequip, ability and item pictures from the <a href="https://bee-swarm-simulator.fandom.com/" target="_blank" rel="noopener noreferrer">Bee Swarm Simulator Wiki</a>.</li><li>Sticker and hive skin icons via <a href="https://github.com/qxDawidxp/bss-sticker-tracker" target="_blank" rel="noopener noreferrer">bss-sticker-tracker</a>; amulet icons via <a href="https://github.com/Faucheuselamort/Hub-Fan-Bee-Swarm-Simulator" target="_blank" rel="noopener noreferrer">Hub-Fan-Bee-Swarm-Simulator</a>.</li><li>Amulet stats from the wiki's Amulet Stats module (CC BY-SA).</li><li>Fonts: Fredoka and Nunito (SIL Open Font License).</li></ul>
 <p class="fine">HiveUtils is an unofficial fan tool, made and maintained by GrandDom. It is not affiliated with or endorsed by Roblox or Onett. Game names and pictures belong to their owners. Code under the MIT licence.</p></div></dialog><dialog id="cmp" aria-labelledby="cmptitle" tabindex="-1"><div class="dhead"><h2 id="cmptitle">Compare hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="cmpnote"></p><table id="cmptable"></table><button type="button" id="cmpback" class="widebtn">Back to My hives</button></dialog><div id="turnup" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><p><b>Turn your phone upright</b>HiveUtils is laid out for a phone held upright. Cinematic view still works sideways.</p></div><svg id="lines" class="leaders" aria-hidden="true"></svg><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
 <script>
 const ICONS="Bucko,Precise,Looker,Brave,Exhausted,Vector,Honey,Hasty,Shocked,Rage,Frosty,Bear,Ninja,Spicy,Digital,Bomber,Rascal,Crimson,Fire,Cool,Riley,Tadpole,Bubble,Baby,Demon,Rad,Windy,Buoyant,Stubborn,Gummy,Vicious,Diamond,Carpenter,Festive,Fuzzy,Puppy,Demo,Cobalt,Tabby,Photon,Commander,Shy,Lion,Music,Basic,Bumble";
@@ -1554,7 +1558,7 @@ function all(){clean();ACT=best(matches(hive));OWN={};ACT.forEach((m,k)=>m.cells
  const nc=bs.length-r-b,g=bs.filter(h=>h.g).length;
  $("stats").innerHTML=`<div class="line"><strong>${bs.length}<small> / 50 bees</small></strong><span class="gcount">${wimg(STARURL)}${g} gifted</span></div><div class="meter" role="img" aria-label="${r} red, ${b} blue, ${nc} colourless"><i style="width:${r*2}%;background:var(--red)"></i><i style="width:${b*2}%;background:var(--blue)"></i><i style="width:${nc*2}%;background:#f4f6f8"></i></div><div class="line key"><span>${wimg(FLOWER.R,"fl")}${r} red</span><span>${wimg(FLOWER.B,"fl")}${b} blue</span><span>${wimg(FLOWER.W,"fl")}${nc} colourless</span></div>`;
  $("acount").textContent=$("dcount").textContent=ACT.length;
- const done=ACT.map((m,k)=>{const n=LIST[m.i].slots.length;return`<li data-k="${k}" class="crow">${shape(m.i)}<div><b>${LIST[m.i].name}</b><p>${LIST[m.i].fx}</p>${gives(m.i)}</div><span class="cn">${n}/${n}</span></li>`}).join(""),close=nearCombos();
+ const done=ACT.map((m,k)=>{const n=LIST[m.i].slots.length;return`<li data-k="${k}" class="crow">${shape(m.i)}<div><b>${LIST[m.i].name}</b><p>${effects(m.i)}</p>${gives(m.i)}</div><span class="cn">${n}/${n}</span></li>`}).join(""),close=nearCombos();
  $("active").innerHTML=(done||empty(comboPic(),"No combos yet","Drag one from the Combos tab onto the hive."))+(close.length?`<li class="nearhead">Almost there</li>`+close.map(x=>`<li class="crow near" data-near="${x.i}" title="Pick up ${LIST[x.i].name} to place it">${shape(x.i)}<div><b>${LIST[x.i].name}</b><p>${x.miss.length?"Needs "+x.miss.join(", "):"All the bees are here: place them in this shape"}</p></div><span class="cn">${x.got}/${x.n}</span></li>`).join(""):"");
  bonuses();abilities();loadout();document.querySelectorAll("#bees [data-b],#menu [data-pick]").forEach(b=>b.classList.toggle("down",!!downAt(b.dataset.b||b.dataset.pick)));$("undo").disabled=!past.length;$("redo").disabled=!future.length;draw();hint();markCombos();if(!demoing)try{localStorage.setItem("hive",JSON.stringify(hive))}catch(e){}}
 /* Combos not on the hive yet that its bees already half fill or more, closest first: how many of the combo's bees the hive has, and what is missing */
@@ -1596,7 +1600,9 @@ function drawShape(i){const co=LIST[i],r=17,P=co.slots.map(s=>[s.c*r*1.5,-s.u*r*
 function needs(i){const n=new Map();LIST[i].slots.forEach(s=>{const k=s.bee+(s.g?"*":""),x=n.get(k);x?x.n++:n.set(k,{...s,n:1})});const m=LIST[i].mut;
  return`<span class="needs">${[...n.values()].map(x=>{const t=`${x.n} × ${x.g?"Gifted ":""}${x.bee} Bee`;return`<span class="need" role="img" aria-label="${t}" title="${t}"><svg viewBox="-30 -28 60 56">${face(x.bee,0,0,27,x.g)}${marks(0,0,27,x.g,"","",x,true)}</svg>${x.n>1?`<i>×${x.n}</i>`:""}</span>`}).join("")}${m?`<span class="need mut" title="${m} mutation"><svg viewBox="-9 -9 18 18">${badge(0,0,9,m)}</svg>${m}</span>`:""}</span>`}
 /* what the game hands out the first time a combo is made */
-const gives=i=>`<small class="gives">Discovery reward: ${LIST[i].gives}</small>`;
+const gives=i=>{const r=LIST[i].gives;return`<small class="gives">Discovery reward: <span class="item"><img src="img/item/${slug(r.split(" × ")[0])}.webp" alt="" loading="lazy">${r}</span></small>`};
+/* a combo's effects, one to a line */
+const effects=i=>LIST[i].fx.split("; ").map(f=>`<span class="ef">${f}</span>`).join("");
 /* combos already on the hive are marked in the list */
 const liveCombos=()=>new Set(ACT.map(m=>m.i));
 function markCombos(){const live=liveCombos();document.querySelectorAll("#combolist [data-i]").forEach(b=>b.classList.toggle("live",live.has(+b.dataset.i)))}
@@ -1604,7 +1610,7 @@ function markCombos(){const live=liveCombos();document.querySelectorAll("#combol
 let comboDrawn="";
 function combos(){const q=$("search").value.trim().toLowerCase(),live=liveCombos();
  const html=LIST.map((c,i)=>[c,i]).filter(([c])=>!q||(c.name+" "+c.fx+" "+c.gives+" "+c.slots.map(s=>s.bee).join(" ")).toLowerCase().includes(q)).map(([c,i])=>
- `<button class="combo${held&&held.i===i?" on":""}${live.has(i)?" live":""}" data-i="${i}" style="--k:${hue(i)}">${shape(i)}<span><b>${c.name}</b><em>${c.fx}</em>${gives(i)}${needs(i)}<span class="cstate"></span></span></button>`).join("")||`<p class="hint">No combos match.</p>`;
+ `<button class="combo${held&&held.i===i?" on":""}${live.has(i)?" live":""}" data-i="${i}" style="--k:${hue(i)}">${shape(i)}<span><b>${c.name}</b><em>${effects(i)}</em>${gives(i)}${needs(i)}<span class="cstate"></span></span></button>`).join("")||`<p class="hint">No combos match.</p>`;
  if(html!==comboDrawn)$("combolist").innerHTML=comboDrawn=html}
 /* Wiki pictures used as icons: flowers cut from the wiki's flower tiles, a Star Treat for gifted, Neonberry, Beequip Case. */
 const FLOWER={"R": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEWElEQVR4AYxVbUybVRR+7ktpqbRlICijCTApFhFmhwuySRbNsmQki+JM1EQz/aHJ4vBrUX/o/NgfE//ID40alk0TzPZjMaJmv5iJH6xhGUNxFTsQB4zvklDetkA/3vfunJe+GyNr4eY+95x77jnnuee8t6mCTY4zbQ3yxyO75bnX9spNhhhumyKY8NXJx6e34ZGpe9Ewlo/p1lZ55VDLpog2JAg2V0lLlRcymYRcWAASCUDXUazacOGgd0OSrASfv+2TDu1u6JOTSPn9SPT1IdHTA21oCIhG4Z4pwNdtdVlJshL4RsIQVwahBQIIz89DpaQGgkGs9PYi+vcg6v+cNXqdaclKELLnIEVJw4S1CTTaxMgmCY6hBXz03sMZq7gjwdE3fPLdl+qlK7SMCCUzp06KCTOjsqDBPRfD0QwkNwmOvemT3xyqll2PlsiW0wHs6wzA2T0Fvi19VixR8pU1YFuK9npKovbbq2g5MQCO/aG1Qn7xer3JD4Pgpyc98uAlBfW/LKLoQghKiEI1iSQl4ERxkssENQ3W2cZnjBSRcEwpxXq6xrCncxQdrz5okCjth33Ss1QJa+FWum0uOJDyGHOeVk62QjKxy4Ha83XY2WdByZcK2KaRnc9ZkooYLbrDgZza7djVvUQ7QNk+GobItULrvYg4PUe26rQwqA6EATiPedD4lRdFFQKWPKB8jwL3SQWLdDZNYD/2Z7Au8vORU1GF7gPbpOLCVughags9Qys5r528p58WtjRaYHcCqfi/MIetegsi+wG7aUjLZXpZUlUhFxdhU2NQwiW56SNA4PbBN7KQSR1PIZVUSVudKc2CxRB5q3y6ajNXw6KlmyYElJ4auhpoUO/ySJh0SlovIDnX9h8Gfx6BpM8Wjjgxc92Oma4VxP0p45WwL7kZ0055RB5nAn5rckM5/v45MexRYWluhkKH3BbDkxZOXkTSRph7R8dfpzRM9Ev8f2ABuZ0xuMm++ilJocm+TCacdAmvHR982i94j9YzV0V/2XVM7sxH1G2FYhHgSri/ORTI98knGW+XiB4Jg3W2ce1lZOckdooRNgGZjGE2EcDe736nHsKokFyA50/9I/b/Oiv8zz6Aa8/ch8i+MnA/uSIbeTCZiySDdbbxmf5QASaerkSQYi6/4IX/CS8eOz8uyNWYTG4o5vLxZwPi5dMjYqCh1KjEJOEbm7iLnDk5V6d6CvHi96NGzCsng+Lw2eDN5OR2qwLerEUyR0Av5BQwXhffxATMQW1J2FZ9TNN6yTHrbcb++CeXRfT+QvCrcNLHX59G1NRA81ZjrNRh+GdaMhJwwKz3HuTR68rdsQPO4mK4iMhBcJEuKsoxVevCW9RS9s2ErAR/VDog6F+Mn52lsRHWpibkEaw+H4roN9Fytu+2ft+JJCtB+4cXhXt+XiQDfsjhYfAfDCeRY2PorZxidUNkJTCjy8fD4sRzBbhUF0HH7gjKhofFUx2BDW/P8TcAAAD//5qOtdwAAAAGSURBVAMASxCI5cVrE5YAAAAASUVORK5CYII=", "B": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEuElEQVR4AYxUaWxUVRT+7rnvzT5tB2YELDtRKUUSIiJuQaNoIgFUYvSfxD8kEoMLBIWiUCKExISouBA1/DAx+oMYIYohrZCqiFEQl4YSKhhauqaMnXZm+uYtx/NeoYmhnfZmzrn3neX7zrn3ZAgTXA/VH+HH6o/zyl1NPMGUIGxCBKs3Xeb70nfhkTmLsDSzANv29/Ka7ecmRDQuwcMvN3MyHsaFLg9nWkto7bBxucdBgibhwS2nxiUpS7C4/l1WdgzZfiuQth4LlzqL6M5a6M0W4eUyqN16sCxJWQLdX4uhkofsYEmqttDzb0nODjqvltDXb4u4UL0LUW6VJRjyikLAyOU9wWAodmQHPPm0bAYzwIUkaut3yylw3aBGJajZsoNrnn+TvUIVipagSZpiG+QOQLl5AR4GFzPgEdzcPNTs3DkqyQjBkm37ePGmIzx/3Q9s/70adtdKOFfTQbWulOw5FtizhGAAcPIIbMLtd+FerIH95yrc+uz3PH9DI9du+3iELCBYtvEEZ/KPI5FbAJVPBVWxgLBrCRDDdV0Bt4XMuba7YvOGfR6LrRjkIJ9GRX4Wkp0PYFndoYCE7t36GcdKs2GSAXYlOLhnBaVMeHY/PNeWZBdzKhhfbGzE8bo67F51RmwOmF2JKYA9iYGSvQSlFKozMaRyS4IbpKm0EPOqY8gPuRgolCAFiYOhSMtuwxvqxvp72nHwpQMSdxiR8C9YcecGvL22CewURXIgCkmsFAcRubMhy8W0dBQrtpxlmhytRCbJMDShaCshEHB40LBg6uHE+2tPoyrRDMc6J0DDv/kzP8LS1F/QRNDKhmQGjoF8CSXbQzrOqDCToLbBLEKmDpyGkASHQDGkPBlNFxc7Z8CxBwOrrxzXQFffIuQsUz7lpUVLcKDDpmApCKZ8KgaVKs8GVUfChCmpMOJhUxqV0VMRuCzvYlZi++Hbcei7zWBOITuQwaWOJ/B501No6c8EMa7EMrQgArGoiXjUwIVuRiHWDGp8dZ062d4qRhOVSRPhkAF/ef7kUBRkVsh7mKg/tgj7v/wAp5pfwNMHXsHRf2ZDhTJgz39sPwMwzCiUVM/M6HOu4OhraxT5roY9d6setMAzBuHKrAMKZIRhhBJQSiojA1qu79Oz0/DGN8vlDIA0SAApJGMNBaVMEcCyXbQXO9Cw9w4lUSBf+dKwa7k6vOc2xbN/gp7eCpXqB5GC9kUTSBEUhQNh6UxrA1p8lPCgp10BVbeAp/+GYvRHnH5vaQAOWSTyv9+ZXevV+XfWKnPGz0FFJBGaCMqQ9nUEJJNlGNfACTCrenD+/VVBTstbz6jmD9eNgPvA5KtRRUYP5CFqEqIhQiykAQqBpQtTi03sERHDdEdNv24ck6D59a1KxQaQqjAxc2pMBmD48TUREhGNdFUIkys1jETndaxR9zEJ/Gg9qQ3hsEI8ZqBKJmzuzTHMmhLBlHQESbHpeBa/7nxO+bFjSVmC3/c+qdgDCkVbSEzpwkSqKoyodKANhcKkprFwR+w0chrj8PW+mSpvWZheKX94aeCWmxhxw0Gv8QdObH6xbPU+5LgEftC3++aqY4WDaOg6ia+yn+BAXbVq3PHouOB+7n8AAAD//5aXqmoAAAAGSURBVAMAXA35I1h4Y6EAAAAASUVORK5CYII=", "W": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADvUlEQVR4AZRUW28TVxD+5uyuvXYSbJNLVRUhIJQnFKHWgAptQUUVqFVboYrXqs+VqkqV+mPav1C16msVeOCiEG4JQkYJwgiRKAEEtrG9vmQvPsycxHYchU042tkzM2dmvpk5s6vwnuv/O9P6fVx2BVAql3SlUjF04nAeFeYXny7uCmhHgKXVJa2ob6a1htBEZgK3Ht7ZEaTv+Y6608m0CRgEAVqtFtrtNqIoMtYfZT40e9wrFuBW4ba2lGUC1ut1AyAgnucZ3vd9zBXmY6uIBSjVymhxxrVabSDJTqeD9lob4NAjyeGBs61CLEDWzXCmzZ6P9L5LElwQLBUbAgOnf1/5R1+dvabn5ub0/fl5vTedg+5o0yK5gy6FYcg6Jq6kw5deKBSMj/hO37zCdfVyWgeYnrmsFx4t6Kl9R7F3KIfu1IRhYAKFfMHSb7lgIeGDgAGiiM8jSMvEZ3zPGA5NHEDxSbEHYio49MFB2Mo2xpKdJm060PAa8P0AgWQcNrDP/RcH7V8xEs1C7GSafL7oqBNBfISXFhIIxeI6iJqZv2nQiAjiYIpjjRhG3IJms4mUWsHhkT8xbP8Hi2Yx5vyCrL7O99NCtVo1bcSGj1QjMYgI1+/d0Ko7BUQEy7KweYksAGl9Fwn1EOHaQv+4+Rfa3ks4jtPXMSdV8GYe13GhSo2yEeRFRLL1SKpQlkIr2o8o9Hr6MLLR8I+hQ3ZP12XUlqlSZ4+f6UWVbCRrMSYiU1HKTaEaHcVy7Q/uQg5vvHG8rl+E51xi2QURGcLGSiQSGxxwfCq//pN5/LJolEQE27IMDxDcVApDQ0OmDTVM4Rm3peT/hqr7O5LD+5HNZiETho0ltkRkpJXKqtnNFF04dZ4mJyfpReU5mvKFspFlKUg2FgPato1kMoHQOQA9cp71STisc90k9mQyANvbjsM7uCrNFZbwZf4LAi8DwLt5Tuc/p/wnn1Lx1ROUWxVYSkEAHMfmoAm4rmtIgCWgZdkIdIil8hIWnz/CkY+P0I0HMzh57IQJLkGVvLbSpa9/pLMnz5DizCwlIDakCoez7JIAswHKzTJ++Op7Eh+J8/PFn3rBRd4WQA6E5DsA2F4eBiMiEBH6i7AW+X1xGy4WoL7mweb2yCQprmSzv8BEUYhvTl0QdvPRAB8LsFJdRYonSXovE7KZl5/c8uvlgWDbCbEA353+lqT3RATZBSCdTvNEJTE6Oopzn52LzV4AYwHEIJfLUcitIBqMJXo534l2BJAA42PjJAFvF+9CdiHR74beAgAA//9cjsLtAAAABklEQVQDABL9rH5EYbsnAAAAAElFTkSuQmCC"},
@@ -1722,7 +1728,7 @@ function menu(){const m=$("menu");if(!sel)return closeMenu();$("tip").hidden=tru
  m.classList.toggle("picker",!h||!!picking);
  if(!h||picking)m.innerHTML=`<header><b>${picking==="alt"?"Alternative bee":h?"Change bee":"Add a bee"} · slot ${sel}</b><button data-a="close" aria-label="Close">✕</button></header><div class="pick">${beeGroups("data-pick")}</div>`;
  else m.innerHTML=`<header><svg viewBox="-30 -28 60 56">${split(h,0,0,27,"m")}${marks(0,0,27,h.g,h.m,h.q,h)}</svg><div><b>${h.bee} Bee</b><small>${RARITY[h.bee]} · slot ${sel}</small></div><button data-a="close" aria-label="Close">✕</button></header>
- ${act?`<div class="incombo"><div class="cmbhead">${shape(act.i)}<div><b>${LIST[act.i].name}</b><small>${LIST[act.i].fx}</small></div></div><div class="acts"><button data-a="movec">Move combo</button><button data-a="removec" class="danger">Remove combo</button>${h.m?`<button data-a="mutc">${h.m} on all</button>`:""}</div></div>`:""}
+ ${act?`<div class="incombo"><div class="cmbhead">${shape(act.i)}<div><b>${LIST[act.i].name}</b><small>${effects(act.i)}</small></div></div><div class="acts"><button data-a="movec">Move combo</button><button data-a="removec" class="danger">Remove combo</button>${h.m?`<button data-a="mutc">${h.m} on all</button>`:""}</div></div>`:""}
  ${details(h)}
  <div class="acts mfoot"><button data-a="move">Move</button><button data-a="copy">Place more</button><button data-a="change">Change bee</button><button data-a="remove" class="danger">Remove</button></div>`;
  place(m,sel)}
@@ -1762,7 +1768,7 @@ function tip(e,n){const t=$("tip"),h=n&&hive[n-1];if(!h||held||sel||drag){t.hidd
  t.innerHTML=`<header><svg viewBox="-30 -28 60 56">${face(h.bee,0,0,27,h.g)}</svg><div><b>${h.bee} Bee</b><small>${RARITY[h.bee]} · slot ${n}</small></div></header><div class="facts">`
   +fact("Level "+(h.lv||1))+(h.g?fact("Gifted",wimg(STARURL)):"")
   +(h.m?fact(h.m+(h.mv?" "+esc(h.mv):""),`<svg viewBox="-9 -9 18 18">${badge(0,0,9,h.m)}</svg>`):"")+(h.q?fact(h.q,eqIcon(h.q)):"")+(h.alt?fact("or "+h.alt.bee+" Bee"):"")+`</div>`
-  +(m?`<div class="in cmbhead">${shape(m.i)}<div><b>${LIST[m.i].name}</b>${LIST[m.i].fx}</div></div>`:`<div class="in" style="--c:var(--line)"><small>Not part of a combo</small></div>`);
+  +(m?`<div class="in cmbhead">${shape(m.i)}<div><b>${LIST[m.i].name}</b>${effects(m.i)}</div></div>`:`<div class="in" style="--c:var(--line)"><small>Not part of a combo</small></div>`);
  if(!COMPACT.matches)return place(t,n);
  t.hidden=false;t.style.left=Math.min(e.clientX+16,innerWidth-t.offsetWidth-8)+"px";t.style.top=Math.max(8,Math.min(e.clientY+16,innerHeight-t.offsetHeight-8))+"px"}
 const slotAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest("#grid g[data-n]");return g?+g.dataset.n:null};
@@ -2140,26 +2146,27 @@ async function picture(){const vb=$("board").viewBox.baseVal;
  return drawCard(art,logo,ams,vb.width/vb.height,{combos,bees},await loadImage("background.jpg?v=2"))}
 /* The saved picture is laid out like a screenshot from the game: the hive on the dimmed background, and the combos,
    bees and amulets lettered straight onto it. No boxes. */
-function drawCard(art,logo,ams,ratio,icons,back){const PAD=30,HW=430,HH=HW/ratio,SIDE=440,ROW=82,GAP=34,HEAD=58,
- combos=ACT.map(m=>m.i),kinds=beeKinds(),worn=amWorn(),
- comboH=HEAD+Math.max(combos.length,1)*ROW,beeH=kinds.length?HEAD+Math.ceil(kinds.length/5)*66:0,amH=ams.length?HEAD+Math.ceil(ams.length/2)*58:0,
- side=comboH+(beeH?GAP+beeH:0)+(amH?GAP+amH:0),body=Math.max(HH,side),W=PAD*2+HW+40+SIDE,H=PAD*2+body+30,cv=document.createElement("canvas"),g=cv.getContext("2d");
+function drawCard(art,logo,ams,ratio,icons,back){const PAD=30,HW=430,HH=HW/ratio,SIDE=440,ROW=82,GAP=34,HEAD=58,cv=document.createElement("canvas"),g=cv.getContext("2d"),
+ font=(size,heavy)=>`${heavy?600:700} ${size}px ${heavy?"Fredoka":"Nunito"},"Segoe UI",sans-serif`,
+ /* an effect runs over two lines at most */
+ lines=(t,size,max)=>{g.font=font(size,false);const words=t.split(" "),out=[""];for(const w of words){const next=(out[out.length-1]+" "+w).trim();if(g.measureText(next).width<=max||!out[out.length-1])out[out.length-1]=next;else out.push(w)}return out.length>2?[out[0],out.slice(1).join(" ")]:out},
+ /* each effect starts a new line, and a combo with many of them gets a taller row */
+ combos=ACT.map(m=>{const fx=LIST[m.i].fx.split("; ").flatMap(f=>lines(f,14,SIDE-84));return{i:m.i,fx,h:Math.max(ROW,46+fx.length*18)}}),kinds=beeKinds(),worn=amWorn(),
+ comboH=HEAD+(combos.reduce((a,c)=>a+c.h,0)||ROW),beeH=kinds.length?HEAD+Math.ceil(kinds.length/5)*66:0,amH=ams.length?HEAD+Math.ceil(ams.length/2)*58:0,
+ side=comboH+(beeH?GAP+beeH:0)+(amH?GAP+amH:0),body=Math.max(HH,side),W=PAD*2+HW+40+SIDE,H=PAD*2+body+30;
  cv.width=W*2;cv.height=H*2;g.scale(2,2);
  const cover=Math.max(W/back.width,H/back.height);g.filter="blur(5px)";g.drawImage(back,(W-back.width*cover)/2-8,(H-back.height*cover)/2-8,back.width*cover+16,back.height*cover+16);g.filter="none";
  g.fillStyle="rgba(8,13,18,.74)";g.fillRect(0,0,W,H);
- const font=(size,heavy)=>`${heavy?600:700} ${size}px ${heavy?"Fredoka":"Nunito"},"Segoe UI",sans-serif`;
  /* outlined lettering; text that is too long loses its end and gets dots */
  const text=(t,x,y,size,heavy,fill,align="left",max=1e4)=>{g.font=font(size,heavy);g.textAlign=align;g.textBaseline="middle";g.lineJoin="round";
   if(g.measureText(t).width>max){while(t.length>1&&g.measureText(t+"…").width>max)t=t.slice(0,-1);t+="…"}
   g.lineWidth=Math.max(3,size*.18);g.strokeStyle="#0c1217";g.strokeText(t,x,y);g.fillStyle=fill;g.fillText(t,x,y);return g.measureText(t).width};
- /* an effect runs over two lines at most */
- const lines=(t,size,max)=>{g.font=font(size,false);const words=t.split(" "),out=[""];for(const w of words){const next=(out[out.length-1]+" "+w).trim();if(g.measureText(next).width<=max||!out[out.length-1])out[out.length-1]=next;else out.push(w)}return out.length>2?[out[0],out.slice(1).join(" ")]:out};
  const fit=(img,x,y,w,h)=>{const s=Math.min(w/img.width,h/img.height);g.drawImage(img,x+(w-img.width*s)/2,y+(h-img.height*s)/2,img.width*s,img.height*s)};
  g.drawImage(art,PAD,PAD+(body-HH)/2,HW,HH);
  const x=PAD+HW+40,head=(t,y)=>text(t,x,y+22,38,true,"#ffc21a");let y=PAD;
  head("Combos",y);if(!combos.length)text("None yet",x,y+HEAD+20,18,false,"#fff");
- combos.forEach((i,k)=>{const top=y+HEAD+k*ROW,c=LIST[i];fit(icons.combos.get(i),x,top,68,68);text(c.name,x+84,top+14,22,true,"#fff","left",SIDE-84);
-  lines(c.fx,14,SIDE-84).forEach((l,n)=>text(l,x+84,top+39+n*18,14,false,"#e6eef5","left",SIDE-84))});
+ let top=y+HEAD;combos.forEach(({i,fx,h})=>{const c=LIST[i];fit(icons.combos.get(i),x,top,68,68);text(c.name,x+84,top+14,22,true,"#fff","left",SIDE-84);
+  fx.forEach((l,n)=>text(l,x+84,top+39+n*18,14,false,"#e6eef5","left",SIDE-84));top+=h});
  y+=comboH+GAP;
  if(beeH){head("Bees",y);const cell=SIDE/5;kinds.forEach(([name,n],k)=>{const bx=x+(k%5)*cell,by=y+HEAD+Math.floor(k/5)*66;fit(icons.bees.get(name),bx,by,56,52);text("×"+n.n,bx+56,by+44,17,true,"#fff","center")});y+=beeH+GAP}
  if(amH){head("Amulets",y);ams.forEach((pic,k)=>{const cx=x+(k%2)*(SIDE/2),cy=y+HEAD+Math.floor(k/2)*58;g.drawImage(pic,cx,cy,48,48);
@@ -2344,7 +2351,7 @@ let goals=[];try{goals=JSON.parse(localStorage.getItem("goals")||"[]").map(g=>({
 let found=null;
 const keepGoals=()=>{if(!demoing)try{localStorage.setItem("goals",JSON.stringify(goals.map(g=>({n:LIST[g.i].key,must:g.must}))))}catch(e){}};
 function goalList(){found=null;$("optout").innerHTML="";view("pick");keepGoals();
- $("optgoals").innerHTML=goals.map((g,k)=>`<li data-k="${k}"><span class="rank" title="Drag to reorder"><i aria-hidden="true">⠿</i>${k+1}</span>${shape(g.i)}<div class="what"><b>${LIST[g.i].name}</b><small>${LIST[g.i].fx}</small>${needs(g.i)}</div>
+ $("optgoals").innerHTML=goals.map((g,k)=>`<li data-k="${k}"><span class="rank" title="Drag to reorder"><i aria-hidden="true">⠿</i>${k+1}</span>${shape(g.i)}<div class="what"><b>${LIST[g.i].name}</b><small>${effects(g.i)}</small>${needs(g.i)}</div>
   <label class="must"><input type="checkbox" data-o="must" ${g.must?"checked":""}>Must</label>
   <span class="order"><button type="button" data-o="up" aria-label="Higher priority" ${k?"":"disabled"}>▲</button><button type="button" data-o="down" aria-label="Lower priority" ${k<goals.length-1?"":"disabled"}>▼</button></span>
   <button type="button" data-o="del" class="danger" aria-label="Remove ${LIST[g.i].name}">✕</button></li>`).join("")||empty(comboPic(),"No combos picked","Tap the ones you want in the list above.");
@@ -2366,7 +2373,7 @@ function costLine(c){if(c.no)return`<span class="cost"><em class="no">${c.no}</e
 /* Every combo, so you can pick by what it does without knowing its name; the ones your hive is closest to come first. */
 function suggest(){const q=$("optsearch").value.trim().toLowerCase(),picked=new Set(goals.map(g=>g.i)),box=$("optfind"),top=box.scrollTop;
  box.innerHTML=LIST.map((c,i)=>({c,i,cost:cost(i),alone:changes([i],hive,owned).get})).filter(({c})=>!q||(c.name+" "+c.fx+" "+c.slots.map(s=>s.bee).join(" ")+" "+c.mut).toLowerCase().includes(q)).sort((a,b)=>total(a.alone)-total(b.alone))
-  .map(({c,i,cost})=>`<li><button type="button" data-add="${i}" aria-pressed="${picked.has(i)}">${shape(i)}<span class="what"><b>${c.fx}</b><small>${c.name}</small>${needs(i)}</span><span class="tick" aria-hidden="true">${picked.has(i)?"✓":"+"}</span>${costLine(cost)}</button></li>`).join("")||`<li class="nomatch">Nothing matches.</li>`;
+  .map(({c,i,cost})=>`<li><button type="button" data-add="${i}" aria-pressed="${picked.has(i)}">${shape(i)}<span class="what"><b>${effects(i)}</b><small>${c.name}</small>${needs(i)}</span><span class="tick" aria-hidden="true">${picked.has(i)?"✓":"+"}</span>${costLine(cost)}</button></li>`).join("")||`<li class="nomatch">Nothing matches.</li>`;
  box.scrollTop=top}
 
 /* a small drawing of the suggested hive, with the combos outlined */
@@ -2384,7 +2391,7 @@ const card=(icon,title,n,body,c="")=>body?`<li class="${c}"><h4>${SIGN[icon]()}<
 function tile(k,v,mut){const g=k.endsWith("*"),b=g?k.slice(0,-1):k,t=`${v} × ${g?"Gifted ":""}${b} Bee${mut?", "+mut+" mutation":""}`;
  return`<span class="tile" role="img" aria-label="${t}" title="${t}"><svg viewBox="-30 -30 60 58">${face(b,0,0,27,g)}${marks(0,0,27,g,"","",{bee:b},true)}${mut?badge(17,16,11,mut):""}</svg>${v>1?`<i>×${v}</i>`:""}<small>${b}</small></span>`}
 const bees=list=>grouped(list).map(([k,v])=>tile(k,v)).join("");
-const combo=(i,why)=>`<span class="combochip">${shape(i)}<span><b>${LIST[i].name}</b><small>${why||LIST[i].fx}</small></span></span>`;
+const combo=(i,why)=>`<span class="combochip">${shape(i)}<span><b>${LIST[i].name}</b><small>${why||effects(i)}</small></span></span>`;
 function report(r){const still=best(matches(r.next),r.next),lost=ACT.filter(a=>!still.some(m=>m.i===a.i)).map(a=>a.i);
  const must=r.left.filter(g=>g.must),other=r.left.filter(g=>!g.must);
  const withMut=list=>{const n=new Map();list.forEach(a=>{const k=a.bee+(a.g?"*":"")+"|"+(a.m||"");n.set(k,(n.get(k)||0)+1)});return[...n].map(([k,v])=>{const[b,m]=k.split("|");return tile(b,v,m)}).join("")};
@@ -2481,7 +2488,7 @@ function cineBlock(id){const bees=hive.filter(Boolean),on=cineSet.on;if(!on[id])
  const panel=(title,items,cls="")=>items?`<section class="c${id}" data-part="${id}"><h3>${esc(cineWords.titles[id]||title)}</h3><div><ul class="${cls}">${items}</ul></div></section>`:"";
  const count=(list,key)=>list.reduce((o,x)=>(o[key(x)]=(o[key(x)]||0)+1,o),{}),most=o=>Object.keys(o).sort((a,b)=>o[b]-o[a]||a.localeCompare(b));
  const row=(pic,name,n)=>`<li title="${name}">${pic}<p><b>${name}</b></p><em>× ${n}</em></li>`,rows=n=>Object.keys(n).length>12?"rows brief":"rows";
- if(id==="combos")return panel("Combos",ACT.map(m=>`<li style="--k:${hue(m.i)}">${shape(m.i)}<p><b>${LIST[m.i].name}</b><span>${LIST[m.i].fx}</span></p></li>`).join("")||`<li class="none">No combos yet</li>`,on.desc?"":"brief");
+ if(id==="combos")return panel("Combos",ACT.map(m=>`<li style="--k:${hue(m.i)}">${shape(m.i)}<p><b>${LIST[m.i].name}</b>${effects(m.i)}</p></li>`).join("")||`<li class="none">No combos yet</li>`,on.desc?"":"brief");
  if(id==="bees"){const n=count(bees,h=>h.bee);return panel("Bees",most(n).map(b=>row(`<svg viewBox="-30 -28 60 56">${face(b,0,0,27,bees.some(h=>h.bee===b&&h.g))}</svg>`,b,n[b])).join(""),rows(n))}
  if(id==="abils"){const got=bees.flatMap(h=>[...(ABIL[h.bee]||"").split("|").filter(a=>a&&(h.g||!GIFTED_ONLY.includes(a))),...(ROLLS[h.q]||[]).filter(([kind,name,range])=>kind==="A"&&(range!=="wax"||(h.ex||[]).includes(name))).map(r=>r[1])]),n=count(got,a=>a);
   return panel("Abilities",most(n).map(a=>row(abUrl(a)?`<img src="${abUrl(a)}" alt="" onerror="this.remove()">`:"",a,n[a])).join(""),rows(n))}
@@ -2510,8 +2517,9 @@ function cinePack(d,most,cap=1){const list=d.firstElementChild;if(list.classList
 function cineFill(s){const id=s.dataset.part,d=s.querySelector(":scope>div");if(!d)return;const list=d.firstElementChild,wide=d.clientWidth,most=Math.max(1,Math.round(wide/190)),r=cineSet.at[id],big=r[2]*r[3]>=8,cap=big?2.6:1;
  if(big)s.classList.add("slide");
  if(id==="combos"){list.style.columnCount=1;
-  /* a lot of combos go side by side, and past that they keep their picture and name only */
-  if(big)cinePack(d,most,cap);else if(cineZoom(d,1.25)<.9&&cinePack(d,most+1)<.8){list.classList.add("brief");cinePack(d,most+1)}}
+  /* a lot of combos go side by side; past that their effects run together, then only the picture and name stay */
+  if(big)cinePack(d,most,cap);else{const tight=()=>{list.style.columnCount=1;return cineZoom(d,1.25)<.9&&cinePack(d,most+1)<.8};
+   if(tight()){list.classList.add("runon");if(tight()){list.classList.add("brief");cinePack(d,most+1)}}}}
  else if(id==="equips"){/* too many to read: the standard ranges go, and the numbers typed in stay */
   if(cinePack(d,most+2,cap)<.45){list.classList.add("brief");cinePack(d,most+2,cap)}}
  else if(id==="amulets"){const cards=[...list.querySelectorAll(".am")];
@@ -2737,7 +2745,8 @@ $("cinestage").addEventListener("pointerup",e=>{e.stopPropagation();if(cineDrag)
 $("cinestage").addEventListener("pointercancel",()=>{cineHeld=cineDrag=null;cineLet()});
 $("cine").addEventListener("cancel",e=>{if(cineEdit){e.preventDefault();return cineTyped(false)}if(cineMove){e.preventDefault();cineLet();cineWake()}});
 $("cine").addEventListener("pointermove",cineWake);$("cine").addEventListener("pointerdown",cineWake);
-$("cine").addEventListener("close",()=>{cineLet();document.body.classList.remove("cineon");cineClear()});
+/* the browser can report a close late, after the view has been opened again */
+$("cine").addEventListener("close",()=>{if($("cine").open)return;cineLet();document.body.classList.remove("cineon");cineClear()});
 addEventListener("resize",cineFit);
 /* the same two things, one press from the main screen */
 $("quickcine").onclick=()=>hive.some(Boolean)?showCine():toast("Add some bees first");
