@@ -1084,6 +1084,72 @@ dialog>p{margin:0 0 12px;line-height:1.45}
 .gives .item{display:inline-block;white-space:nowrap}.gives img{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-right:3px}
 /* a combo's effects, one to a line; a long one that wraps is indented so each still reads as one */
 .ef{display:block;padding-left:8px;text-indent:-8px}.ef+.ef{margin-top:2px}
+/* the combo checklist (?checklist): its own screen, made to sit in a third of the screen beside the game */
+body.checklist{height:auto;min-height:100vh;min-height:100dvh;overflow:auto;display:block}
+body.checklist>header,body.checklist>main,body.checklist>#dock,body.checklist>#noicons{display:none!important}
+#checklist{width:100%;max-width:760px;margin:0 auto;padding:10px 10px 24px}
+.clbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:var(--win);border:2px solid var(--edge);border-radius:12px 12px 0 0}
+.clbar h1{font-size:19px;display:flex;align-items:center;gap:7px}.clbar h1 img{width:24px;height:24px}
+#clcount{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;white-space:nowrap;font-weight:700}
+#clcount b{font-size:17px;font-weight:800}#clcount small{font-size:11px;color:var(--soft);font-weight:700}
+#clsearch{flex:1 0 100%;order:9;min-width:0;padding:7px 11px;border:2px solid var(--line);border-radius:9px;background:#fff;font-size:14px}
+#clsearch:focus{border-color:var(--edge)}
+.clbar button,.clbar a{padding:4px 10px;font-size:13px}
+.clbar a{display:inline-block;color:var(--ink);text-decoration:none;background:var(--tile);border:2px solid var(--line);border-bottom-width:4px;border-radius:9px;font-family:Fredoka,Nunito,"Segoe UI",sans-serif;font-weight:600}
+.clbar a:hover{background:#fff;border-color:var(--edge)}
+#clhide[aria-pressed=true]{background:var(--honey2);border-color:#a37400}
+.clhint{padding:6px 10px;background:var(--bar);border:2px solid var(--edge);border-top:0;font-size:12px;color:var(--soft)}
+#clgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:2px;background:var(--edge);border:2px solid var(--edge);border-top:0;border-radius:0 0 12px 12px;overflow:hidden}
+@media (max-width:520px){#clgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cltile{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;padding:12%;background:var(--tile);border:0;border-radius:0;cursor:pointer}
+.cltile:hover:not(:disabled){background:#fff;border:0}.cltile:active:not(:disabled){transform:none}
+.cltile:focus-visible{outline:3px solid var(--honey);outline-offset:-3px}
+.cltile svg{position:absolute;inset:14%;width:72%;height:72%;overflow:visible}
+.cltile.got{background:#d3dad1}.cltile.got svg{opacity:.35;filter:grayscale(1)}
+.cltick{display:none;position:absolute;top:6px;right:6px;width:24px;height:24px;place-items:center;border-radius:50%;background:#2f8f43;color:#fff;font:800 15px/1 Nunito,sans-serif}
+.cltile.got .cltick{display:grid}
+.clhead{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--bar);font-size:14px}
+.clhead svg{height:28px;width:auto;max-width:72px;fill:var(--tile);stroke:var(--soft);stroke-width:1.6}
+.clhead em{margin-left:auto;font-style:normal;font-weight:800;color:var(--soft)}
+.clhead.done em{color:#236e33}.clhead.done em::before{content:"✓ "}
+.clnone{grid-column:1/-1;padding:30px 10px;text-align:center;background:var(--tile);font-weight:800}
+#cltip{position:fixed;z-index:10;max-width:270px;padding:8px 11px;background:var(--ink);color:#fff;border-radius:10px;pointer-events:none;font-size:12px;line-height:1.35}
+#cltip b{display:block;font-size:15px;margin-bottom:3px}#cltip .ef{color:#e6eef5}
+#cltip .gives{color:#9be3a6;margin-top:5px}#cltip .clmut{display:block;margin-top:5px;color:var(--honey2);font-weight:700}
+/* the way in, from the Combos panel */
+#cllink{display:block;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ink)}
+/* filters: they open under the search, inside the sticky bar */
+#clfbtn.set{background:var(--honey2);border-color:#a37400}
+#clfilters{flex:1 0 100%;order:10;display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.clfrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.clfrow #clfreset{margin-left:auto}
+.clsplit{position:relative;display:flex}
+.clsplit .clsw{display:flex;align-items:center;gap:6px;border-radius:9px 0 0 9px;border-right-width:1px}
+.clbox{width:15px;height:15px;border:2px solid var(--edge);border-radius:4px;background:#fff;display:grid;place-items:center}
+.clsw[aria-pressed=true] .clbox{background:#2f8f43;border-color:#236e33}
+.clsw[aria-pressed=true] .clbox::after{content:"";width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.cldrop>summary{list-style:none;cursor:pointer;height:100%;display:grid;place-items:center;padding:0 9px;background:var(--tile);border:2px solid var(--line);border-left-width:1px;border-bottom-width:4px;border-radius:0 9px 9px 0}
+.cldrop>summary::-webkit-details-marker{display:none}
+.cldrop>summary::after{content:"";width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.cldrop[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.cldrop>summary:hover{background:#fff;border-color:var(--edge)}
+.clsplit.off .cldrop>summary{opacity:.55}
+.clmenu{position:absolute;left:0;top:calc(100% + 4px);z-index:5;min-width:220px;padding:5px;background:#fff;border:2px solid var(--edge);border-radius:10px;box-shadow:0 6px 18px #0003}
+.clmenu label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:13px}
+.clmenu label:hover{background:var(--tile)}
+.clmenu input{width:16px;height:16px;accent-color:#2f8f43}
+.clmenu em{margin-left:auto;font-style:normal;color:var(--soft);font-weight:700}
+.clmenu input:disabled+span{color:var(--soft)}
+.clbees{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:3px}
+.clbar .clbee{padding:1px;aspect-ratio:1;border:2px solid transparent;border-radius:8px;background:transparent}
+.clbar .clbee:hover:not(:disabled){background:#fff;border-color:var(--line)}.clbee:active:not(:disabled){transform:none;border-bottom-width:2px}
+.clbee svg{width:100%;height:100%;display:block}
+.clbee.off svg{opacity:.25;filter:grayscale(1)}
+.clbar .clbee.off{background:#0000000d}
+#clbeesbtn{align-self:flex-start;display:flex;align-items:center;gap:7px}
+#clbeesbtn::before{content:"";width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#clbeesbtn[aria-expanded=true]::before{transform:translateY(-2px) rotate(45deg)}
+#clbeesbtn em{font-style:normal;color:#a33a1f;font-weight:800}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
 <header class="top"><div class="brand"><img class="logo" alt=""><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><span class="grp"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button></span><span class="grp"><button id="myhives">My hives</button><button id="export" class="main">Share</button></span><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
@@ -1095,7 +1161,7 @@ dialog>p{margin:0 0 12px;line-height:1.45}
 <div class="pane" id="tab-muts" hidden><div id="mutslot"></div></div>
 <div class="pane" id="tab-equips" hidden><div id="equipslot"></div><div class="scroll" id="equiplist"></div></div>
 <div class="pane" id="tab-decor" hidden><div class="bulk"><button type="button" id="stkclear">Remove all</button><label id="stkn"></label></div><input id="stksearch" type="search" placeholder="Search stickers and skins" aria-label="Search stickers and skins"><div class="scroll" id="stks"></div></div>
-<div class="pane" id="tab-combos" hidden><button type="button" id="openopt" class="main">Optimize Combos</button><p class="chow"><b>Click a combo</b>, then click the hive. Or drag it on.</p><input id="search" type="search" aria-label="Search combos" placeholder="Search combo, bee or effect"><div class="scroll" id="combolist"></div></div>
+<div class="pane" id="tab-combos" hidden><button type="button" id="openopt" class="main">Optimize Combos</button><p class="chow"><b>Click a combo</b>, then click the hive. Or drag it on.</p><a id="cllink" href="?checklist" target="_blank" rel="noopener">Combo checklist: tick off combos as you find them in game ↗</a><input id="search" type="search" aria-label="Search combos" placeholder="Search combo, bee or effect"><div class="scroll" id="combolist"></div></div>
 </aside>
 <section class="stage"><div id="hint"></div><svg id="board" viewBox="4 13 390 858"><g id="wall" pointer-events="none"></g><g id="grid"></g><g id="stzone" pointer-events="none"></g><g id="decor"></g></svg><div id="rack" aria-label="Amulets"></div><div id="corner"><button type="button" id="quickcine" aria-label="Cinematic view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Cinematic</span></button><button type="button" id="quickpic" aria-label="Save hive as an image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5l5 5 5-5M4 20h16"/></svg><span>Save image</span></button><button type="button" id="helpbtn" aria-label="Tutorial"><b>?</b><span>Tutorial</span></button><button type="button" id="aboutbtn" aria-label="About HiveUtils"><b>i</b><span>About</span></button></div></section>
 <aside id="activewin" class="window"><div class="tabs"><button data-rtab="active" class="on">Combos <span class="count" id="acount">0</span></button><button data-rtab="bonuses">Bonuses <span class="count" id="bcount">0</span></button><button data-rtab="abils">Abilities <span class="count" id="abcount">0</span></button><button data-rtab="curmuts">Mutations <span class="count" id="mcount">0</span></button><button data-rtab="curequips">Beequips <span class="count" id="qcount">0</span></button><button class="x" data-close aria-label="Close">✕</button><button class="fold" data-fold="right" aria-label="Collapse or expand the combos panel"></button></div><input id="rsearch" type="search" autocomplete="off"><ul class="scroll" id="active"></ul><ul class="scroll" id="bonuses" hidden></ul><ul class="scroll" id="abils" hidden></ul><ul class="scroll" id="curmuts" hidden></ul><ul class="scroll" id="curequips" hidden></ul></aside>
@@ -1118,208 +1184,213 @@ dialog>p{margin:0 0 12px;line-height:1.45}
 <h3>Help and feedback</h3><div class="links"><a href="https://github.com/hiveutils/hiveutils/issues" target="_blank" rel="noopener noreferrer">Report a problem</a><a href="https://github.com/hiveutils/hiveutils" target="_blank" rel="noopener noreferrer">Source code</a><a href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></div><p style="margin-top:8px;font-size:13px;color:var(--soft)">Reporting needs a free GitHub account.</p>
 <h3>Credits</h3><ul class="credits"><li>Bee and combo reward icons from Roblox; beequip, ability and item pictures from the <a href="https://bee-swarm-simulator.fandom.com/" target="_blank" rel="noopener noreferrer">Bee Swarm Simulator Wiki</a>.</li><li>Sticker and hive skin icons via <a href="https://github.com/qxDawidxp/bss-sticker-tracker" target="_blank" rel="noopener noreferrer">bss-sticker-tracker</a>; amulet icons via <a href="https://github.com/Faucheuselamort/Hub-Fan-Bee-Swarm-Simulator" target="_blank" rel="noopener noreferrer">Hub-Fan-Bee-Swarm-Simulator</a>.</li><li>Amulet stats from the wiki's Amulet Stats module (CC BY-SA).</li><li>Fonts: Fredoka and Nunito (SIL Open Font License).</li></ul>
 <p class="fine">HiveUtils is an unofficial fan tool, made and maintained by GrandDom. It is not affiliated with or endorsed by Roblox or Onett. Game names and pictures belong to their owners. Code under the MIT licence.</p></div></dialog><dialog id="cmp" aria-labelledby="cmptitle" tabindex="-1"><div class="dhead"><h2 id="cmptitle">Compare hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="cmpnote"></p><table id="cmptable"></table><button type="button" id="cmpback" class="widebtn">Back to My hives</button></dialog><div id="turnup" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><p><b>Turn your phone upright</b>HiveUtils is laid out for a phone held upright. Cinematic view still works sideways.</p></div><svg id="lines" class="leaders" aria-hidden="true"></svg><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
+<section id="checklist" hidden aria-labelledby="cltitle"><div class="clbar"><h1 id="cltitle"><img class="logo" alt="">Combo checklist</h1><span id="clcount"></span><button type="button" id="clundo" hidden>Undo</button><button type="button" id="clhide" aria-pressed="false">Hide found</button><button type="button" id="clfbtn" aria-expanded="false" aria-controls="clfilters">Filters</button><a href="./">Hive builder</a><input id="clsearch" type="search" aria-label="Search combos" placeholder="Search combo, bee, effect or reward" autocomplete="off"><div id="clfilters" hidden></div></div><p class="clhint">Click a combo when you find it in game. Point at one to see what it does.</p><div id="clgrid"></div></section><div id="cltip" hidden></div>
 <script>
 const ICONS="Bucko,Precise,Looker,Brave,Exhausted,Vector,Honey,Hasty,Shocked,Rage,Frosty,Bear,Ninja,Spicy,Digital,Bomber,Rascal,Crimson,Fire,Cool,Riley,Tadpole,Bubble,Baby,Demon,Rad,Windy,Buoyant,Stubborn,Gummy,Vicious,Diamond,Carpenter,Festive,Fuzzy,Puppy,Demo,Cobalt,Tabby,Photon,Commander,Shy,Lion,Music,Basic,Bumble";
-const COMBOS=`Battle Momentum|Haste grants +2% Bee Attack Speed per stack||Hasty.1.1,Ninja.1.2,Lion.1.3|Stinger × 5
-Jugglers|Fetch lobs Buzz Bomb||Bomber.1.1,Puppy.1.2,Bomber.1.3|Atomic Treat
-Detonation Team|+1 Max Bomb Combo Stacks||Commander.1.2,Demo.2.1,Bomber.2.2|Micro-Converter × 5
-Honey Fountain|Honey Marks lob Honey Gift when first activated||Carpenter.1.1,Stubborn.2.1,Honey.2.2|Oil × 3
-Colors Of The World Unite|Red and Blue Pulse each lob a Colorless Pulse; +25% Pulse Pollen; +25% Instant Pulse Conversion||Crimson.1.2,Demo.2.1,Lion.2.2,Cobalt.3.2|Super Smoothie
-Mythic Trio|+5% Mythic Bee Pollen||Tadpole.1.2,Vector.2.1,Spicy.3.2|Super Smoothie
-Snowball Fighters|+20% chance for Blue Bomb to lob Blue Bomb||Bumble.1.1,Frosty.2.1,Ninja.3.1|Blue Extract × 3
-Molotovers|+20% chance for Red Bomb to lob Red Bomb||Rascal.1.2,Demo.2.1,Demon.3.2|Loaded Dice
-Limit Breakers|+1 Max Color Boost Stacks||Diamond.1.1,Windy.1.2,Shy.2.1|Glitter
-Locked In|+1 Max Focus Stacks||Looker.1.1,Photon.2.1,Precise.3.2|Tropical Drink
-Flow State|+10% Focus Duration|Energy|Music*.1.2,Commander*.2.1,Looker*.3.1|Purple Potion
-Cat Nap|+25% Tabby Bee Pollen; Tabby Love lobs 2 Inspires||Stubborn*.1.1,Exhausted*.1.2,Tabby*.2.2|Night Bell
-Malice|+25% Unique Instant Bomb Conversion||Demon.1.2,Vicious.1.3,Demon.2.1|Stinger × 10
-Rare Squad|+20% Rare Bee Pollen||Brave.1.1,Cool.2.1,Stubborn.3.1,Rad.4.1,Looker.5.1|Star Jelly
-Epic Squad|+20% Epic Bee Pollen||Bubble.1.1,Riley.2.1,Honey.3.1,Bucko.4.1,Fire.5.1|Star Jelly
-Legendary Squad|+20% Legendary Bee Pollen||Music.1.1,Lion.2.1,Baby.3.1,Ninja.4.1,Carpenter.5.1|Star Jelly
-Basic Squad|+20% Basic Bee Pollen||Basic.1.1,Basic.2.1,Basic.3.1,Basic.4.1,Basic.5.1|Star Jelly
-Gummy Force|+5% Honey Per Goo; Bombs lob Globs||Commander*.1.2,Precise*.1.3,Bomber*.2.1,Gummy*.2.3|Glue × 3
-The Radicals|+1 Max Red Boost Stacks||Rad.1.1,Rad.1.2,Rad.1.3,Riley.2.2|Red Extract × 3
-The Non-Chalanters|+1 Max Blue Boost Stacks||Bucko.1.2,Cool.2.1,Cool.2.2,Cool.2.3|Blue Extract × 3
-Hot Potato|Fuzz Bombs lob Inferno||Demon*.1.2,Fire*.2.1,Fuzzy*.2.2,Demon*.3.2|Red Extract × 3
-Ray Of Light|Beamstorm fully Pollinates hit flowers||Fuzzy.1.1,Photon*.1.2,Fuzzy.1.3|Glue × 2
-The Observed|+10% Critical Power||Basic.1.1,Looker.1.2,Looker.2.1|Oil × 2
-The Defenders|+2 Rare Bee Attack||Brave.1.2,Basic.2.1,Brave.2.2|Stinger × 5
-Peekaboo|Baby Love lobs Buzz Bomb||Shocked.1.2,Baby.2.1,Looker.3.1|Field Dice × 5
-Traffic Jam|+1 Max Rage Stacks||Rage.1.2,Stubborn.2.1,Stubborn.2.2|Strawberry × 50
-Hot Air Balloon|x1.2 Hive Balloon Convert Rate||Demon*.1.1,Fire*.1.2,Buoyant.2.2,Fire*.3.2|Red Balloon × 3
-The Infants|+10% Baby Love Duration||Puppy*.1.1,Tadpole*.1.2,Baby*.1.3|Star Jelly
-The Synthesizers|+10% Melody Duration||Digital.1.3,Music.2.1,Music.2.2,Cool.3.1|Micro-Converter × 5
-Triangle Trap|Enemies caught in a Triangulate are Impaled||Vector.1.1,Vicious.2.1,Vector.2.2,Vector.3.1|Stinger × 10
-Pyronado|Flames hit by Tornado lob Red Bombs||Demon.1.1,Windy.2.1,Fire.2.2,Spicy.3.1|Atomic Treat
-Explosively Cool|+10% chance for Blue Boost to lob Buzz Bomb||Cool.1.2,Bomber.2.1,Cool.3.2|Blue Extract × 2
-Call of The Pride|Scratch causes every Lion Bee to lob a Buzz Bomb+||Lion.1.1,Tabby.2.1,Lion.3.2|Smooth Dice × 3
-Tis The Season|Festive Gift lobs Snowflakes (during Beesmas Only)||Frosty*.1.2,Frosty*.2.1,Festive*.2.2,Frosty*.3.2|Snowflake × 10
-Wish Upon A Star|Melody has a 25% chance to spawn a Shooting Star||Music*.1.2,Music*.1.3,Music*.2.1|Glitter
-Timmy's Wish|Lion Bees have a 10% chance to spawn a Shooting Star when gathering||Lion*.1.1,Lion*.2.1,Lion*.2.2|Star Jelly
-Wishful Wealth|Honey Gifts spawns a Shooting Star||Honey*.1.1,Honey*.2.1,Honey*.3.2|Honeysuckle × 50
-Fervent Wish|Dark Flames have a 5-10% chance to summon a Shooting Star when spawned (chance increases with bee lvl)|Ability Rate|Fire*.1.2,Spicy*.1.3,Diamond*.2.1,Spicy*.3.2|Caustic Wax
-Floating Wish|Hitting a Balloon with a Tidal Wave spawns a Shooting Star|Ability Rate|Tadpole*.1.1,Buoyant*.1.3,Bumble*.2.1,Shocked*.2.2|Black Balloon
-Leader's Wish|Every 40th Collector Swing spawns a Shooting Star||Carpenter*.1.1,Bucko*.1.2,Commander*.2.2,Lion*.3.1,Riley*.3.2|Glue × 3
-Chubby Cheeks|+25% Capacity||Bumble*.1.2,Bumble*.2.1,Bumble*.3.2|Blue Extract × 3
-Mischief Maker|Defeating an enemy on a field lobs a Red Bomb||Rascal.1.1,Rascal.1.2,Rascal.2.1|Red Balloon
-Swift Scooper|+10% Collector Speed||Hasty.1.3,Hasty.2.1,Hasty.2.2|Oil × 3
-Crater Conversion|+50% Unique Instant Buzz Bomb Conversion||Exhausted.1.1,Demo.2.1,Exhausted.3.1,Demo.4.1|Enzymes × 5
-Myth-O-Logy|x1.1 Capacity; Mythic Bees have a 5% chance to lob copies of their ability when spawning an Ability Token||Precise.1.2,Tadpole.1.3,Fuzzy.2.1,Vector.2.3,Buoyant.3.2,Spicy.3.3|Super Smoothie
-Traitor|Bubbles have a 10% chance to lob Red Bomb||Demon.1.2,Riley.2.1,Bubble.3.1|Hard Wax × 3
-Cayennester|x1.1 Red Field Capacity||Spicy.1.1,Bumble.1.2,Spicy.1.3|Red Balloon × 3
-Tough Crowd|Focus has a 20% chance to lob Rage||Looker.1.1,Commander.2.1,Rage.3.2|Stinger × 5
-Microboosters|+5% Pollen||Cool.1.2,Basic.2.1,Rad.3.2|Field Dice × 3
-Bumble Buddies|+10% Capacity||Bumble.1.1,Basic.2.1,Bumble.3.1|Pink Balloon × 3
-Sillies|+25% Capacity||Rascal.1.1,Basic.2.1,Bumble.3.1,Bubble.3.2|Jelly Beans × 5
-TNT Time|+20% Bomb Pollen||Bomber.1.3,Bomber.2.1,Demo.2.2|Oil × 3
-Red Handed|+20% Red Field Capacity||Bumble.1.1,Shy.1.2,Shy.2.1|Red Extract × 3
-Big Jug|+20% White Field Capacity||Carpenter.1.1,Bumble.2.1,Bomber.3.2|Tropical Drink
-Flower Power|Blooms may summon a Shooting Star. Chance increases with Bloom level.||Shy*.1.1,Fuzzy*.1.2,Baby*.2.1,Fuzzy*.3.1,Shy*.3.2|Bloom Shaker × 3
-Teddy Toss|Bear Morph lobs Inspire||Shy*.1.2,Exhausted*.2.1,Bear*.2.2,Baby*.3.2|Jelly Beans × 10
-Furry Frenzy|+20% chance for Buzz Bomb to lob Buzz Bomb||Fuzzy.1.1,Bear.2.1,Lion.3.1|Bloom Shaker
-Frisbee Team|+20% chance for Blue Boost to lob Buzz Bomb||Bucko.1.1,Commander.2.1,Puppy.3.1|Atomic Treat
-Big Snowman|+20% Blue Field Capacity||Looker.1.2,Frosty.2.1,Frosty.2.2|Soft Wax × 3
-Hateful Heart|+20% Red Field Capacity||Bumble.1.2,Demon.2.1,Demon.2.2|Micro-Converter × 5
-Secret Assault|Ninja Bees have a 50% chance to lob Blue Bomb when gathering||Ninja.1.1,Ninja.1.2,Ninja.2.2|Stinger × 5
-Unbelievable Bloat|+20% Capacity||Shocked.1.2,Bumble.2.1,Bumble.2.2,Shocked.3.2|Pink Balloon × 3
-Sensei's Speed|+100% Brave Bee Attack Speed; +25% Brave Bee Movespeed; +2 Brave Bee Attack||Brave.1.1,Ninja.2.1,Brave.3.1|Stinger × 5
-Unexpected Surprise|+25% Capacity||Shy*.1.2,Buoyant.2.1,Shocked*.3.2|White Balloon
-Inciner-Hate|+20% Unique Instant Conversion||Demon.1.1,Demon.1.2,Photon.1.3|Micro-Converter × 5
-Soda Sippers|+5% Refreshing Nectar|Convert Rate|Bubble.1.2,Stubborn.1.3,Fuzzy.2.1|Refreshing Vial
-Pre-Workout|+5% Invigorating Nectar|Attack|Fuzzy.1.1,Rage.2.1,Lion.2.2|Invigorating Vial
-Meal Replacement|+5% Satisfying Nectar|Convert Rate|Rad.1.1,Honey.1.2,Fuzzy.2.2|Satisfying Vial
-Brilliant Blend|+5% Motivating Nectar|Ability Rate|Fuzzy.1.3,Commander.2.1,Diamond.2.2|Motivating Vial
-Sleepy-Time Tea|+5% Comforting Nectar|Convert Rate|Exhausted.1.1,Fuzzy.1.2,Baby.1.3|Night Bell
-Nectar Of The Gods|+5% Nectar|Convert Rate|Shy*.1.1,Fuzzy*.2.1,Shy*.3.1|Nectar Shower Vial
-King Of Fighters|+1 Bee Attack|Attack|Brave*.1.1,Rage*.1.2,Lion*.1.3|Stinger × 10
-Red Team Go!|+15% Red Pollen||Rad.1.2,Rascal.2.1,Riley.3.2|Blue Extract × 3
-Blue Team Go!|+15% Blue Pollen||Bucko.1.1,Bumble.2.1,Cool.3.1|Blue Extract × 3
-The Undyed|+10% White Pollen||Hasty.1.2,Brave.2.1,Bomber.3.2|Gumdrops × 5
-The Handsome|Honey Gift has a 75% chance to lob Honey Gift||Honey.1.2,Honey.2.1,Honey.3.1|Honeysuckle × 25
-Red Riches|+10% Red Pollen; +10% Honey From Tokens; Honey Gift lobs Red Boost|Convert Rate|Diamond.1.1,Diamond.2.1,Riley.3.2|Red Balloon × 3
-Crystal Snowballs|+10% Convert Rate; +10% Blue Pollen; Honey Gift lobs Blue Bomb+|Convert Rate|Diamond.1.1,Diamond.1.2,Frosty.2.1|Glitter
-Winds Of Wealth|Honey Gift lobs White Boost||Honey*.1.1,Windy*.1.2,Diamond*.1.3|Glitter
-Hot Shot|+20% Unique Instant Red Conversion||Demon.1.1,Crimson.2.1,Precise.3.2|Red Extract × 3
-Stuck In Our Ways|Pollen Marks lob Buzz Bomb+ when first activated||Stubborn.1.2,Demo.2.1,Stubborn.3.1|Glue
-Popular Pupil|+20% Instant Blue Bomb Conversion||Cool.1.1,Cool.2.1,Cobalt.3.2|Blue Extract × 3
-My Mixtape|Melody has a 5% chance to lob Inferno||Spicy.1.2,Fire.1.3,Music.2.1|Red Balloon × 3
-Chain Of Stars|Inspire has a 25% chance to spawn a Shooting Star||Diamond*.1.1,Basic*.2.1,Photon*.3.1,Rad*.4.1|Star Jelly
-Happy Cat|Scratch Pollinates flowers; Scratch lobs Inspire||Tabby*.1.2,Rascal*.2.1,Fuzzy*.2.2|Atomic Treat
-Emboldening Song|Melody grants +25% Capacity||Buoyant.1.2,Bumble.1.3,Music.2.1|Whirligig × 5
-Normies|+10% Pollen; +10% Capacity||Hasty.1.1,Stubborn.1.2,Bomber.1.3,Bumble.1.4,Brave.1.5|Field Dice × 5
-Forest Fire|Bear Morphs grant +25% Unique Instant Conversion||Demon.1.1,Bear.2.1,Fire.3.1|Hard Wax × 3
-Hyper Pop|Melody spawns 3 Bubbles on the field||Tadpole*.1.2,Stubborn*.1.3,Music*.2.1|Pink Balloon × 5
-Melting Malice|+20% Unique Instant Conversion||Demon*.1.2,Demon*.2.1,Demon*.3.2|Hard Wax × 3
-Red Buds|Blooms lob Red Boost||Riley.1.1,Rad.1.2,Shy.1.3|Bloom Shaker
-Blue Buds|Blooms lob Blue Bomb+||Bucko.1.1,Bumble.1.2,Shy.1.3|Bloom Shaker
-Buzz Buds|Blooms lob Buzz Bomb+||Shocked.1.1,Demo.1.2,Shy.1.3|Bloom Shaker
-Sip Of Life|+5% Honey Per Goo; Bees have a 10% chance to lob Inspire when sipping from Planters|Gather Amount|Shy*.1.2,Gummy*.2.1,Shy*.3.2|Ticket Planter
-The Three Kings|+10% Pollen; +10% Capacity||Lion.1.1,Lion.1.2,Lion.2.1|Pineapple × 100
-Safari|+10% Pollen||Hasty.1.2,Looker.2.1,Shocked.3.2,Lion.4.1|Field Dice × 5
-Little Legion|+1 Bee Attack||Stubborn.1.1,Brave.2.1,Hasty.2.2,Bomber.3.1|Stinger × 5
-Epic Winners|Epic Bees have a 5% chance to lob Inspire when gathering||Frosty*.1.1,Commander*.2.1,Honey*.3.1,Exhausted*.4.1,Rage*.5.1|Star Jelly
-Prairie Dogs|Fetch lobs Focus||Looker.1.1,Commander.1.2,Puppy.1.3|Atomic Treat
-Tri-Top Triad|Triangulates spawn a Shooting Star for every Red or Blue Boost they collect||Bucko*.1.1,Vector*.2.1,Riley*.3.1|Purple Potion
-Courage|+5 Brave Bee Attack||Brave.1.2,Brave.2.1,Brave.2.2,Brave.3.2|Stinger × 5
-Lucky Stars|+10% Loot Luck||Diamond*.1.2,Festive*.2.1,Baby*.2.2,Honey*.3.2|Star Jelly
-Rock Star|Melody grants +25% Super-Crit Power; Melody has a 50% chance to summon a Shooting Star|Critical Chance|Music*.1.2,Spicy*.1.3,Vector*.1.4,Music*.2.1,Music*.2.2|Star Jelly
-Baby Hate|Baby Love grants +25% Unique Instant Conversion|Convert Rate|Demon.1.2,Baby.2.1,Demon.2.2|Stinger × 5
-Melting Point|+20% Unique Instant Conversion|Convert Rate|Frosty.1.2,Honey.2.1,Demon.3.1|Soft Wax × 5
-Evapor-Hate|Blue Boost grants +5% Unique Instant Conversion per Stack||Cool.1.1,Demon.2.1,Bucko.3.2|Micro-Converter × 5
-Fusion Bomb|+20% Unique Instant Bomb Conversion; +20% Bomb Pollen||Bubble.1.1,Bomber.2.1,Fire.3.1|Swirled Wax
-Lickity Split|+25% Unique Instant Bomb Conversion; Frogs lob Buzz Bomb+ when they lick a Balloon||Bomber.1.3,Tadpole.2.2,Demo.3.2,Buoyant.4.1|Black Balloon
-Demo Derby|Haste lobs Buzz Bomb||Demo.1.3,Hasty.2.1,Demo.2.2,Hasty.2.3|Field Dice × 5
-Distraction|Focus lobs Buzz Bomb||Demo.1.1,Demo.1.2,Looker.1.3,Looker.2.1|Field Dice × 5
-Brave Bomber|Brave Bee lobs Buzz Bomb+ when Gathering||Brave.1.1,Demo.1.2,Demo.2.1,Brave.2.2|Field Dice × 5
-Buzzble Buddies|Bubbles have a 5% chance to lob Buzz Bomb+||Demo.1.2,Bubble.2.1,Bubble.2.2,Demo.3.2|Field Dice × 5
-Red Faction|+1 Max Red Boost Stacks||Precise*.1.1,Riley*.1.2,Rad*.2.2|Red Extract × 5
-Static Fur|+25% Bee Gather Pollen; +25% Instant Bee Gather Conversion|Gather Amount|Lion.1.1,Fuzzy.2.1,Basic.3.2|Glue × 3
-Quick Converters|x1.1 Convert Rate|Convert Rate|Brave.1.1,Diamond.1.2,Honey.1.3|Enzymes × 5
-Bloat Buddies|+20% Capacity||Shocked.1.1,Bumble.2.1,Bubble.3.2|Blue Extract × 3
-Viscous Bee|+1 Blue Bee Attack; Honey Mark lobs Blue Bomb+|Attack|Honey.1.2,Vicious.2.1,Honey.3.1|Stinger × 10
-Money Mark|Pollen Marks lob Honey Gift when first activated||Honey.1.1,Stubborn.1.2,Honey.1.3|Honeysuckle × 10
-Detonation Marks|Marks lob Buzz Bomb when first activated||Demo.1.2,Carpenter.2.1,Honey.2.2,Bomber.3.2|Micro-Converter × 5
-The Diligent|+50% Unique Instant Bee Gather Conversion|Gather Amount|Fuzzy.1.1,Demon.1.2,Vector.1.3|Micro-Converter × 5
-Getting Revenge|+10% White Pollen; +10% Red Pollen; +10% Unique Instant Conversion; -30% Blue Pollen||Precise.1.1,Vector.1.2,Bucko.2.1|Stinger × 10
-Chain Of Command|Token Links lob Buzz Bomb||Commander*.1.2,Shocked*.2.1,Commander*.3.1|Tropical Drink
-Anger Unmanagement|Rage grants +10% Critical Power per stack|Attack|Rage.1.1,Looker.1.2,Rage.1.3|Stinger × 5
-The Furious|Rage grants +1% Super Crit Chance per stack|Critical Chance|Precise*.1.2,Rage*.2.1,Rage*.2.2|Hard Wax × 3
-Candlestack|Bomb Combo grants +10% Flame Pollen per stack||Fire.1.1,Fire.1.2,Fire.1.3|Red Balloon
-Better Off Alone|+10% Pollen; +10% Capacity; +10% Convert Rate||Diamond*.1.2,Lion*.2.1,Demon*.3.2|Star Jelly
-Imploders|+10% Bomb Pollen; +10% Bubble Pollen||Bubble.1.2,Hasty.2.1,Commander.2.2|Field Dice × 5
-Tri-Toss|+10% White Pollen; Buzz Bombs collected with Triangulate lob Buzz Bomb+||Demo.1.1,Vector.1.2,Commander.2.1|Loaded Dice
-Goo Unit|+5% Honey Per Goo; +5% Honey From Tokens||Honey.1.1,Brave.2.1,Gummy.3.2|Gumdrops × 25
-Bounce Brigade|+20% Lob Pollen; Lobs bounce once||Buoyant.1.2,Bomber.2.1,Demo.2.2,Precise.3.2|Jelly Beans × 5
-Boundary Bouncers|+20% Lob Ability Pollen; Lobs bounce back into fields||Rascal.1.2,Carpenter.2.1,Exhausted.3.1|Jelly Beans × 5
-The Pluckers|+10% Bubble Pollen; Catching a Bloom Petal spawns a Bubble on the field||Shy*.1.3,Tadpole.2.1,Tadpole.2.2,Stubborn*.3.1|Pink Balloon × 5
-Super Rangers|Photon Bee learns Colorless Pulse; Colorless Pulse lobs Red and Blue Pulse; +25% Instant Pulse Conversion||Crimson*.1.2,Photon*.2.1,Cobalt*.3.2|Super Smoothie
-Big Brothers|+10% Pollen; +10% Bee Attack||Ninja*.1.2,Baby*.2.1,Brave*.3.1|Stinger × 5
-Feel The Force|+25% Bomb Pollen; +25% Unique Instant Bomb Conversion|Gather Amount|Lion.1.1,Bomber.2.1,Ninja.2.2|Micro-Converter × 5
-The Kindlers|Catching a Bloom Petal spawns a Flame on the field|Gather Amount|Shy*.1.3,Carpenter*.2.1,Fire*.2.2|Red Balloon × 3
-Rest Azured|+10% Blue Pollen; +10% Blue Bomb Pollen; +10% Bee Energy|Gather Amount|Ninja.1.1,Diamond.1.2,Exhausted.1.3|Night Bell
-Spelunky Pup|Puppy Love lobs Treats||Honey.1.1,Puppy.2.1,Rascal.3.1|Atomic Treat
-Petals in the Wind|Blooms have a 10%-100% chance to lob White Boost. Chance increases with Bloom Level.||Fuzzy*.1.1,Shy*.1.2,Windy*.2.2|Bloom Shaker
-Natural Disaster|Tornado lobs Buzz Bombs+||Demo.1.1,Demon.2.1,Windy.2.2|Stinger × 5
-Brilliant Bombs|+10% Blue Pollen; +10% Bomb Pollen; Honey Gift lobs Buzz Bomb+||Demo*.1.2,Bucko*.2.1,Diamond*.2.2|Glitter
-Flames of Fury|+10% Flame Pollen; Inferno lobs Rage; Rage grants +10% Flame Pollen per stack|Critical Chance|Spicy*.1.1,Rage*.2.1,Spicy*.3.1|Red Balloon × 3
-Bet It All On Boosts|+3 Max Color Boost Stacks; x0.5 Color Boost duration|Ability Rate|Riley*.1.1,Hasty*.2.1,Honey*.2.2,Bucko*.3.1|Atomic Treat
-Fleeting Focus|+2 Max Focus Stacks; x0.5 Focus Duration|Ability Rate|Baby.1.1,Looker.2.1,Hasty.2.2|Whirligig × 5
-The Sprinters|+2 Max Haste Stacks; x0.5 Haste Duration|Ability Rate|Shy.1.1,Ninja.1.2,Hasty.2.2|Whirligig × 5
-Tenuous Collaboration|Color Boosts grant +1% Pollen per stack; x0.75 Color Boost Duration||Bucko.1.2,Cool.2.1,Rad.2.2,Riley.3.2|Purple Potion
-Boosted Bombs|+10% Bomb Pollen; Buzz Bombs have a 25-75% chance to lob Red or Blue Boost at random. Chance scales with bee lvl.|Ability Rate|Bucko.1.2,Demo.2.1,Riley.3.2|Smooth Dice × 3
-Balloon Barrage|+10% Bomb Pollen; +10% Lob Pollen; Hitting a Balloon with a Tidal Wave always lobs a Buzz Bomb+|Gather Amount|Bomber.1.1,Buoyant.2.1,Exhausted.3.2|Whirligig × 5
-Epic Jugglers|+10% Lob Pollen; +10% Unique Lob Instant Conversion; +100% Epic Bee Ability Rate; Epic Bees lob Abilities instead of making Ability Tokens|Ability Rate|Shocked.1.1,Frosty.1.2,Exhausted.1.3,Commander.1.4|Loaded Dice
-Gotta Go Fast|+1% Bee Movespeed; +5% Bee Attack Speed|Movespeed|Hasty.1.1,Ninja.2.1,Lion.3.2|Oil × 3
-Blitzkrieg Pop|Haste lobs Buzz Bomb; Haste spawns a Bubble on the Field|Movespeed|Demo.1.2,Precise.1.3,Tadpole.2.1,Ninja.2.2,Hasty.3.2|Black Balloon
-Fast Fetchers|+50% Lob Pollen; +25% Lob Speed|Movespeed|Hasty.1.2,Puppy.2.1,Demo.3.1|Oil × 3
-Tiny Dancers|+50% Lob Pollen; -40% Lob Size|Gather Amount|Precise.1.2,Baby.2.1,Bomber.3.1|Tropical Drink
-Rascal Traps|+10% Red Bomb Pollen; Blooms lob Red Bomb||Rascal.1.1,Shy.1.2,Basic.2.1|Bloom Shaker
-Bluems|Blooms lob Blue Boost||Basic.1.2,Cool.2.1,Shy.2.2|Bloom Shaker
-Honey Buds|+10% Honey From Tokens; Blooms lob Honey Gift||Stubborn.1.1,Honey.1.2,Shy.1.3|Enzymes × 3
-Duping Dippers|Bees lob one of their abilities when sipping from a Planter|Ability Rate|Digital.1.2,Basic.2.1,Shy.2.2|Caustic Wax
-Cosmic Coconuts|Catching a Coconut spawns a Shooting Star||Looker*.1.1,Fuzzy*.1.2,Carpenter*.1.3|Coconut × 10
-Lobbing Links|Token Link lobs Buzz Bomb||Rage.1.3,Exhausted.2.1,Music.2.2,Shocked.3.3|Whirligig × 5
-Blunter Gatherers|+10% Blue Pollen; +10% Bee Gather Pollen; +5% Blue Bee Attack|Gather Amount|Cool.1.1,Fuzzy.2.1,Bubble.3.2|Blue Extract × 3
-Quick Converters|x1.2 Convert Rate at Hive|Convert Rate|Honey.1.2,Festive.2.1,Basic.2.2|Enzymes × 3
-Loose Tooth|+1 Lion Bee Attack; Lion Bee has a tiny chance to lob a Stinger when attacking (increases with bee lvl)|Critical Chance|Shocked.1.2,Lion.2.1,Lion.2.2|Stinger × 10
-Extra Oomphers|+25% Bomb Pollen||Ninja*.1.1,Rascal*.1.2,Frosty*.2.1|Hard Wax × 2
-Liquid Gold|Golden Bubbles lob Honey Gift||Diamond*.1.1,Tadpole*.2.1,Honey*.2.2|Oil × 2
-Leafy Landmines|Leaves lob Buzz Bomb||Bomber.1.1,Looker.1.2,Rascal.2.1|Jelly Beans × 3
-Blue Barrage|+10% Blue Bomb Pollen; Balloons lobs Blue Bomb when hit by a Lob|Gather Amount|Buoyant.1.1,Demo.1.2,Buoyant.1.3|Blue Extract × 3
-Instant Gratification|+10% White Pollen; +10% Unique Instant Conversion; +10% Honey From Instant Conversion|Instant Conversion|Honey*.1.2,Vector*.2.1,Precise*.2.2,Demon*.3.2|Caustic Wax
-Pentamarks|+5% Mark Ability Pollen; Catching 5 of more Marks in a Triangulate spawns a Shooting Star|Gather Amount|Vector*.1.1,Stubborn*.1.2,Basic*.2.1,Hasty*.3.1,Vector*.3.2|Loaded Dice
-Frog's Farewell|+10% Bubble Pollen; +10% Bomb Pollen; Frogs lob Blue Bomb+ when they despawn|Gather Amount|Tadpole.1.1,Tadpole.1.2,Tadpole.2.1,Bomber.2.2|Swirled Wax
-Greyscale|+10% White Pollen; +10% White Field Capacity; +10% Bomb Pollen||Brave.1.2,Vector.2.1,Shy.3.1|Tropical Drink
-Bullies|x1.2 Bomb Pollen; +10% Unique Instant Conversion; +10% Bee Attack; -25% Baby Love Duration|Attack|Rascal.1.1,Baby.2.1,Rascal.3.1|Stinger × 5
-Yellow Magic Orchestra|Melody grants +10% Honey From Tokens; Melody has a 25% chance to lob Honey Gift||Hasty.1.2,Honey.1.3,Music.2.1|Enzymes × 3
-Walk On The Wild Side|x1.1 Capacity; Haste grants +5% Pollen per Stack; -50% Haste Duration||Vicious*.1.2,Lion*.1.3,Spicy*.1.4,Music*.2.1,Ninja*.2.2|Caustic Wax
-Forever Young|Basic Bees lob Inspire when gathering; x0.75 Pollen|Ability Rate|Basic*.1.2,Baby*.2.1,Basic*.2.2,Diamond*.2.3,Basic*.3.2|Swirled Wax
-Boom, Boom, Boom, Boom!!|+10% Bomb Pollen; +10% Unique Instant Bomb Conversion; Bombs lob small copies of themselves||Commander*.1.1,Buoyant.2.1,Bomber*.3.2,Demo*.4.2|Black Balloon
-Puddle Buddies|+10% Blue Field Capacity; +10% Blue Pollen||Bumble.1.3,Bubble.2.2,Tadpole.3.2,Cool.4.1|Blue Extract × 3
-Knock On Wood|+10% Bomb Pollen; Catching a Coconut lobs a Buzz Bomb+||Carpenter.1.1,Commander.2.1,Basic.2.2|Coconut × 10
-Furry Friends|+10% Event Bee Pollen; +10% Capacity||Tabby.1.2,Bear.2.1,Puppy.3.2|Smooth Dice
-Wish Upon a Mark|+10% White Pollen; Standing in a Mark for 5 seconds spawns a Shooting Star||Stubborn*.1.1,Shocked*.1.2,Cool*.1.3,Carpenter*.1.4|Glitter
-Sprout Slayers|x2 damage to Sprouts|Gather Amount|Looker.1.1,Riley.1.2,Lion.1.3|Magic Bean × 3
-I Want My Honey And I Want It Now|+10% Honey From Tokens; x1.2 Convert Rate|Convert Rate|Honey*.1.2,Stubborn*.2.1,Diamond*.2.2,Gummy*.3.2|Enzymes × 3
-Fighter Jet|+10% White Pollen; +10% White Field Capacity; +10% Unique Instant Conversion; Triangulates lob Buzz Bomb+|Movespeed|Vector*.1.4,Commander*.2.1,Carpenter*.2.2,Precise*.2.3,Vector*.3.4|White Balloon
-Trampoline|+10% White Pollen; Lobs bounce off of Triangulates||Vector.1.1,Demo.1.2,Vector.1.3|Coconut × 10
-True Blue|+10% Blue Pollen; +10% Blue Bomb Pollen; +10% Blue Field Capacity||Diamond.1.2,Frosty.1.3,Cool.2.1,Bucko.2.2,Ninja.3.2,Bubble.3.3|Blue Extract × 3
-Bubblegum Grenades|+5% Honey Per Goo; Bubbles popped over Goo are empowered. They consume the Goo to collect more pollen, lob a Buzz Bomb+, and deal damage to nearby enemies.||Bubble.1.2,Stubborn*.2.1,Gummy.2.2,Demo.3.2|Glue
-Degunkulation|+10% White Pollen; Triangulates consume Goo to gain between x1.1-x2 Pollen|Ability Rate|Vector*.1.2,Vector*.1.3,Honey*.2.1|Glue × 2
-On The Mark|Hitting a Mark with a Petal Shuriken, Gummyball, or Tidal Wave lobs Buzz Bomb||Carpenter*.1.1,Carpenter*.2.1,Fuzzy*.3.2|Glue × 3
-The Accelerators|Color Boosts grant an additional 10% Pollen of their color per stack; x0.5 Color Boost Duration||Rad*.1.2,Hasty*.2.1,Cool*.3.2|Purple Potion
-Fleeting Tune|Melody grants an additional +50% Critical Power; x0.5 Melody Duration||Hasty.1.2,Exhausted.1.3,Music.2.1|Oil × 2
-The Overclockers|x2 Duped Ability Pollen; +50% Unique Instant Duped Ability Conversion; x0.5 Duped Ability Token Duration||Hasty*.1.1,Digital*.1.2,Ninja*.1.3|Robo Pass
-Aphid Hunters|+5% Bee Attack; x2 Damage to Aphids; Aphids drop a Stinger||Looker.1.1,Lion.1.2,Commander.2.1|Stinger × 5
-White Out|+10% Unique Instant Triangulate Conversion; +20% Unique Instant Bomb Conversion; Catching a lobbed Bomb has a 10% chance to lob White Boost|Instant Conversion|Vector.1.2,Fuzzy.2.1,Bomber.3.1|Glue × 2
-Out Of Reach|+25% Lob Ability Pollen; Token Link no longer collect's Tokens; Token Link lobs Buzz Bomb+ twice||Shocked*.1.1,Exhausted*.1.2,Rage*.2.2|Atomic Treat
-Fertile Fields|+1 Max Field Boost Stacks|Gather Amount|Basic.1.1,Bear.2.1,Festive.3.2,Fuzzy.4.2|Glitter
-Double Time|All Ability Tokens have a 10% chance to lob copies of themselves; x0.5 Ability Token Lifespan||Stubborn*.1.2,Looker*.2.1,Digital*.2.2|Jelly Beans × 5
-Reaction Time|x1.25 Capacity; x0.5 Ability Token Lifespan||Looker*.1.2,Stubborn*.2.1,Bucko*.2.2,Hasty*.3.2|Whirligig × 10
-Shuriken Shards|Popping a Bubble with a Petal Shuriken or Tidal Wave lobs a Blue Bomb||Ninja*.1.1,Bubble*.2.1,Ninja*.3.2|Blue Extract × 3
-The Main Event|x1.05 Event Bee Pollen; x1.05 Pollen; x1.05 Capacity; x1.05 Convert Rate||Gummy.1.2,Tabby.1.3,Bear.2.1,Photon.2.3,Festive.3.2,Puppy.3.3|Super Smoothie
-Bleached Boosters|x1.05 White Pollen; x1.05 Bomb Pollen; x1.05 Coconut Field Pollen||Lion*.1.2,Bomber*.1.3,Fuzzy*.2.1,Baby*.2.2,Carpenter*.3.2|Tropical Drink
-Culling Polygons|+20% Triangulate Pollen; Every Flame or Bubble caught in a Triangulate is consumed to lob a Buzz Bomb+|Energy|Spicy.1.1,Vector.2.1,Bubble.3.1|Micro-Converter × 5`;
+const COMBOS=`Battle Momentum|Haste grants +2% Bee Attack Speed per stack||Hasty.1.1,Ninja.1.2,Lion.1.3|Stinger × 5|#ffffff
+Jugglers|+1 Lob Bounce; Fetch lobs Buzz Bomb||Bomber.1.1,Puppy.1.2,Bomber.1.3|Atomic Treat|#f3492d
+Detonation Team|+1 Max Bomb Combo Stacks||Commander.1.2,Demo.2.1,Bomber.2.2|Micro-Converter × 5|#3b8ed1
+Honey Fountain|Honey Marks lob Honey Gift when first activated||Carpenter.1.1,Stubborn.2.1,Honey.2.2|Oil × 3|#6eff60
+Colors Of The World Unite|Red and Blue Pulse each lob a Colorless Pulse; +25% Pulse Pollen; +25% Instant Pulse Conversion||Crimson.1.2,Demo.2.1,Lion.2.2,Cobalt.3.2|Super Smoothie|#ffdd33
+Mythic Trio|+5% Mythic Bee Pollen||Tadpole.1.2,Vector.2.1,Spicy.3.2|Super Smoothie|#ff9632
+Snowball Fighters|+20% chance for Blue Bomb to lob Blue Bomb||Bumble.1.1,Frosty.2.1,Ninja.3.1|Blue Extract × 3|#bda4ff
+Molotovers|+20% chance for Red Bomb to lob Red Bomb||Rascal.1.2,Demo.2.1,Demon.3.2|Loaded Dice|#ff82c8
+Limit Breakers|+1 Max Color Boost Stacks||Diamond.1.1,Windy.1.2,Shy.2.1|Glitter|#4bf6e0
+Locked In|+1 Max Focus Stacks||Looker.1.1,Photon.2.1,Precise.3.2|Tropical Drink|#ffffff
+Flow State|+10% Focus Duration|Energy|Music*.1.2,Commander*.2.1,Looker*.3.1|Purple Potion|#f3492d
+Cat Nap|+25% Tabby Bee Pollen; Tabby Love lobs 2 Inspires||Stubborn*.1.1,Exhausted*.1.2,Tabby*.2.2|Night Bell|#3b8ed1
+Malice|+25% Unique Instant Bomb Conversion||Demon.1.2,Vicious.1.3,Demon.2.1|Stinger × 10|#6eff60
+Rare Squad|+20% Rare Bee Pollen||Brave.1.1,Cool.2.1,Stubborn.3.1,Rad.4.1,Looker.5.1|Star Jelly|#ffdd33
+Epic Squad|+20% Epic Bee Pollen||Bubble.1.1,Riley.2.1,Honey.3.1,Bucko.4.1,Fire.5.1|Star Jelly|#ff9632
+Legendary Squad|+20% Legendary Bee Pollen||Music.1.1,Lion.2.1,Baby.3.1,Ninja.4.1,Carpenter.5.1|Star Jelly|#bda4ff
+Basic Squad|+20% Basic Bee Pollen||Basic.1.1,Basic.2.1,Basic.3.1,Basic.4.1,Basic.5.1|Star Jelly|#ff82c8
+Gummy Force|+5% Honey Per Goo; Bombs lob Globs||Commander*.1.2,Precise*.1.3,Bomber*.2.1,Gummy*.2.3|Glue × 3|#4bf6e0
+The Radicals|+1 Max Red Boost Stacks||Rad.1.1,Rad.1.2,Rad.1.3,Riley.2.2|Red Extract × 3|#ffffff
+The Non-Chalanters|+1 Max Blue Boost Stacks||Bucko.1.2,Cool.2.1,Cool.2.2,Cool.2.3|Blue Extract × 3|#f3492d
+Hot Potato|Fuzz Bombs lob Inferno||Demon*.1.2,Fire*.1.3,Fuzzy*.2.1,Demon*.2.2|Red Extract × 3|#3b8ed1
+Ray Of Light|Beamstorm fully Pollinates hit flowers||Fuzzy.1.1,Photon*.1.2,Fuzzy.1.3|Glue × 2|#6eff60
+The Observed|+10% Critical Power||Basic.1.1,Looker.1.2,Looker.2.1|Oil × 2|#ffdd33
+The Defenders|+2 Rare Bee Attack||Brave.1.2,Basic.2.1,Brave.2.2|Stinger × 5|#ff9632
+Peekaboo|Baby Love lobs Buzz Bomb||Shocked.1.2,Baby.2.1,Looker.3.1|Field Dice × 5|#bda4ff
+Traffic Jam|+1 Max Rage Stacks||Rage.1.2,Stubborn.2.1,Stubborn.2.2|Strawberry × 50|#ff82c8
+Hot Air Balloon|Balloons over Flames lob 1 Buzz Bomb every 5 seconds; x1.2 Hive Balloon Convert Rate||Demon*.1.1,Fire*.1.2,Buoyant.2.2,Fire*.3.2|Red Balloon × 3|#4bf6e0
+The Infants|+10% Baby Love Duration||Puppy*.1.1,Tadpole*.1.2,Baby*.1.3|Star Jelly|#ffffff
+The Synthesizers|+20% Melody Duration||Digital.1.3,Music.2.1,Music.2.2,Cool.3.1|Micro-Converter × 5|#f3492d
+Triangle Trap|Enemies caught in a Triangulate are Impaled||Vector.1.1,Vicious.2.1,Vector.2.2,Vector.3.1|Stinger × 10|#3b8ed1
+Pyronado|Flames hit by Tornado lob Red Bombs||Demon.1.1,Windy.2.1,Fire.2.2,Spicy.3.1|Atomic Treat|#6eff60
+Explosively Cool|+10% chance for Blue Boost to lob Buzz Bomb||Cool.1.2,Bomber.2.1,Cool.3.2|Blue Extract × 2|#ffdd33
+Call of The Pride|Scratch causes every Lion Bee to lob a Buzz Bomb+||Lion.1.1,Tabby.2.1,Lion.3.2|Smooth Dice × 3|#ff9632
+Tis The Season|Festive Gift lobs Snowflakes (during Beesmas Only)||Frosty*.1.2,Frosty*.2.1,Festive*.2.2,Frosty*.3.2|Snowflake × 10|#bda4ff
+Wish Upon A Star|Melody has a 25% chance to spawn a Shooting Star||Music*.1.2,Music*.1.3,Music*.2.1|Glitter|#ff82c8
+Timmy's Wish|Lion Bees have a 10% chance to spawn a Shooting Star when gathering||Lion*.1.1,Lion*.2.1,Lion*.2.2|Star Jelly|#4bf6e0
+Wishful Wealth|Honey Gifts spawns a Shooting Star||Honey*.1.1,Honey*.2.1,Honey*.3.2|Honeysuckle × 50|#ffffff
+Fervent Wish|+10% Dark Flame Pollen; Dark Flames have a 5% chance to summon a Shooting Star when spawned|Ability Rate|Fire*.1.2,Spicy*.1.3,Diamond*.2.1,Spicy*.3.2|Caustic Wax|#f3492d
+Floating Wish|+10% Capacity; Hitting a Balloon with a Tidal Wave spawns a Shooting Star|Ability Rate|Tadpole*.1.1,Buoyant*.1.3,Bumble*.2.1,Shocked*.2.2|Black Balloon|#3b8ed1
+Leader's Wish|x1.2 Tool Pollen; Every 40th Collector Swing spawns a Shooting Star||Carpenter*.1.1,Bucko*.1.2,Commander*.2.2,Lion*.3.1,Riley*.3.2|Glue × 3|#6eff60
+Chubby Cheeks|+25% Capacity||Bumble*.1.2,Bumble*.2.1,Bumble*.3.2|Blue Extract × 3|#ffdd33
+Mischief Maker|+1 Lob Bounce; Defeating an enemy on a field lobs a Red Bomb||Rascal.1.1,Rascal.1.2,Rascal.2.1|Red Balloon|#ff9632
+Swift Scooper|+10% Collector Speed||Hasty.1.3,Hasty.2.1,Hasty.2.2|Oil × 3|#bda4ff
+Crater Conversion|+50% Unique Instant Buzz Bomb Conversion||Exhausted.1.1,Demo.2.1,Exhausted.3.1,Demo.4.1|Enzymes × 5|#ff82c8
+Myth-O-Logy|x1.1 Capacity; Mythic Bees have a 5% chance to lob copies of their ability when spawning an Ability Token||Precise.1.2,Tadpole.1.3,Fuzzy.2.1,Vector.2.3,Buoyant.3.2,Spicy.3.3|Super Smoothie|#4bf6e0
+Traitor|Bubbles have a 10% chance to lob Red Bomb||Demon.1.2,Riley.2.1,Bubble.3.1|Hard Wax × 3|#ffffff
+Cayennester|x1.1 Red Field Capacity||Spicy.1.1,Bumble.1.2,Spicy.1.3|Red Balloon × 3|#f3492d
+Tough Crowd|Focus has a 20% chance to lob Rage||Looker.1.1,Commander.2.1,Rage.3.2|Stinger × 5|#3b8ed1
+Microboosters|+5% Pollen||Cool.1.2,Basic.2.1,Rad.3.2|Field Dice × 3|#6eff60
+Bumble Buddies|+10% Capacity||Bumble.1.1,Basic.2.1,Bumble.3.1|Pink Balloon × 3|#ffdd33
+Sillies|+25% Capacity||Rascal.1.1,Basic.2.1,Bumble.3.1,Bubble.3.2|Jelly Beans × 5|#ff9632
+TNT Time|+20% Bomb Pollen||Bomber.1.3,Bomber.2.1,Demo.2.2|Oil × 3|#bda4ff
+Red Handed|+20% Red Field Capacity||Bumble.1.1,Shy.1.2,Shy.2.1|Red Extract × 3|#ff82c8
+Big Jug|+20% White Field Capacity||Carpenter.1.1,Bumble.2.1,Bomber.3.2|Tropical Drink|#4bf6e0
+Flower Power|Blooms may summon a Shooting Star. Chance increases with Bloom level.||Shy*.1.1,Fuzzy*.1.2,Baby*.2.1,Fuzzy*.3.1,Shy*.3.2|Bloom Shaker × 3|#ffffff
+Teddy Toss|Bear Morph lobs Inspire||Shy*.1.2,Exhausted*.2.1,Bear*.2.2,Baby*.3.2|Jelly Beans × 10|#f3492d
+Furry Frenzy|+20% chance for Buzz Bomb to lob Buzz Bomb||Fuzzy.1.1,Bear.2.1,Lion.3.1|Bloom Shaker|#3b8ed1
+Frisbee Team|+20% chance for Blue Boost to lob Buzz Bomb||Bucko.1.1,Commander.2.1,Puppy.3.1|Atomic Treat|#6eff60
+Big Snowman|+20% Blue Field Capacity||Looker.1.2,Frosty.2.1,Frosty.2.2|Soft Wax × 3|#ffdd33
+Hateful Heart|+20% Red Field Capacity||Bumble.1.2,Demon.2.1,Demon.2.2|Micro-Converter × 5|#ff9632
+Secret Assault|Ninja Bees have a 50% chance to lob Blue Bomb when gathering||Ninja.1.1,Ninja.1.2,Ninja.2.2|Stinger × 5|#bda4ff
+Unbelievable Bloat|+20% Capacity||Shocked.1.2,Bumble.2.1,Bumble.2.2,Shocked.3.2|Pink Balloon × 3|#ff82c8
+Sensei's Speed|+100% Brave Bee Attack Speed; +25% Brave Bee Movespeed; +2 Brave Bee Attack||Brave.1.1,Ninja.2.1,Brave.3.1|Stinger × 5|#4bf6e0
+Unexpected Surprise|+20% Capacity; Bombs have a 0.5% chance to lob Inspire|Critical Chance|Shy*.1.2,Buoyant.2.1,Shocked*.3.2|White Balloon|#ffffff
+Inciner-Hate|+20% Unique Instant Conversion||Demon.1.1,Demon.1.2,Photon.1.3|Micro-Converter × 5|#f3492d
+Soda Sippers|+5% Refreshing Nectar|Convert Rate|Bubble.1.2,Stubborn.1.3,Fuzzy.2.1|Refreshing Vial|#3b8ed1
+Pre-Workout|+5% Invigorating Nectar|Attack|Fuzzy.1.1,Rage.2.1,Lion.2.2|Invigorating Vial|#6eff60
+Meal Replacement|+5% Satisfying Nectar|Convert Rate|Rad.1.1,Honey.1.2,Fuzzy.2.2|Satisfying Vial|#ffdd33
+Brilliant Blend|+5% Motivating Nectar|Ability Rate|Fuzzy.1.3,Commander.2.1,Diamond.2.2|Motivating Vial|#ff9632
+Sleepy-Time Tea|+5% Comforting Nectar|Convert Rate|Baby.1.3,Exhausted.2.1,Fuzzy.2.2|Night Bell|#bda4ff
+Nectar Of The Gods|+5% Nectar|Convert Rate|Shy*.1.1,Fuzzy*.2.1,Shy*.3.1|Nectar Shower Vial|#ff82c8
+King Of Fighters|+1 Bee Attack|Attack|Brave*.1.1,Rage*.1.2,Lion*.1.3|Stinger × 10|#4bf6e0
+Red Team Go!|+15% Red Pollen||Rad.1.2,Rascal.2.1,Riley.3.2|Blue Extract × 3|#ffffff
+Blue Team Go!|+15% Blue Pollen||Bucko.1.1,Bumble.2.1,Cool.3.1|Blue Extract × 3|#f3492d
+The Undyed|+10% White Pollen||Hasty.1.2,Brave.2.1,Bomber.3.2|Gumdrops × 5|#3b8ed1
+The Handsome|Honey Gift has a 75% chance to lob Honey Gift||Honey.1.2,Honey.2.1,Honey.3.1|Honeysuckle × 25|#6eff60
+Red Riches|+10% Red Pollen; +10% Honey From Tokens; Honey Gift lobs Red Boost|Convert Rate|Diamond.1.1,Diamond.2.1,Riley.3.2|Red Balloon × 3|#ffdd33
+Crystal Snowballs|+10% Convert Rate; +10% Blue Pollen; Honey Gift lobs Blue Bomb+|Convert Rate|Diamond.1.1,Diamond.1.2,Frosty.2.1|Glitter|#ff9632
+Winds Of Wealth|Honey Gift lobs White Boost||Honey*.1.1,Windy*.1.2,Diamond*.1.3|Glitter|#bda4ff
+Hot Shot|+5% Critical Power; +15% Unique Instant Red Conversion||Demon.1.1,Crimson.2.1,Precise.3.2|Red Extract × 3|#ff82c8
+Stuck In Our Ways|Pollen Marks lob Buzz Bomb+ when first activated||Stubborn.1.2,Demo.2.1,Stubborn.3.1|Glue|#4bf6e0
+Popular Pupil|+20% Instant Blue Bomb Conversion||Cool.1.1,Cool.2.1,Cobalt.3.2|Blue Extract × 3|#ffffff
+My Mixtape|Melody has a 5% chance to lob Inferno||Spicy.1.2,Fire.1.3,Music.2.1|Red Balloon × 3|#f3492d
+Chain Of Stars|Inspire has a 25% chance to spawn a Shooting Star||Diamond*.1.1,Basic*.2.1,Photon*.3.1,Rad*.4.1|Star Jelly|#3b8ed1
+Happy Cat|Scratch Pollinates flowers; Scratch lobs Inspire||Tabby*.1.2,Rascal*.2.1,Fuzzy*.2.2|Atomic Treat|#6eff60
+Emboldening Song|Melody grants +25% Capacity||Buoyant.1.2,Bumble.1.3,Music.2.1|Whirligig × 5|#ffdd33
+Normies|+10% Pollen; +10% Capacity||Hasty.1.1,Stubborn.1.2,Bomber.1.3,Bumble.1.4,Brave.1.5|Field Dice × 5|#ff9632
+Forest Fire|Bear Morphs grant +25% Unique Instant Conversion; Bear Morph grants +25% Flame Pollen||Demon.1.1,Bear.2.1,Fire.3.1|Hard Wax × 3|#bda4ff
+Hyper Pop|+10% Bubble Pollen; Melody spawns 2 Bubbles on the field|Energy|Tadpole*.1.2,Stubborn*.1.3,Music*.2.1|Pink Balloon × 5|#ff82c8
+Melting Malice|+20% Unique Instant Conversion||Demon*.1.2,Demon*.2.1,Demon*.3.2|Hard Wax × 3|#4bf6e0
+Red Buds|Blooms lob Red Boost||Riley.1.1,Rad.1.2,Shy.1.3|Bloom Shaker|#ffffff
+Blue Buds|Blooms lob Blue Bomb+||Bucko.1.1,Bumble.1.2,Shy.1.3|Bloom Shaker|#f3492d
+Buzz Buds|Blooms lob Buzz Bomb+||Shy.1.3,Shocked.2.1,Demo.2.2|Bloom Shaker|#3b8ed1
+Sip Of Life|+5% Honey Per Goo; Bees have a 10% chance to lob Inspire when sipping from Planters|Gather Amount|Shy*.1.2,Gummy*.2.1,Shy*.3.2|Ticket Planter|#6eff60
+The Three Kings|+10% Pollen; +10% Capacity||Lion.1.1,Lion.1.2,Lion.2.1|Pineapple × 100|#ffdd33
+Safari|+10% Pollen||Hasty.1.2,Looker.2.1,Shocked.3.2,Lion.4.1|Field Dice × 5|#ff9632
+Little Legion|+1 Bee Attack||Stubborn.1.1,Brave.2.1,Hasty.2.2,Bomber.3.1|Stinger × 5|#bda4ff
+Epic Winners|Epic Bees have a 5% chance to lob Inspire when gathering||Frosty*.1.1,Commander*.2.1,Honey*.3.1,Exhausted*.4.1,Rage*.5.1|Star Jelly|#ff82c8
+Prairie Dogs|Fetch lobs Focus||Looker.1.1,Commander.1.2,Puppy.1.3|Atomic Treat|#4bf6e0
+Tri-Top Triad|Triangulates spawn a Shooting Star for every Red or Blue Boost they collect||Bucko*.1.1,Vector*.2.1,Riley*.3.1|Purple Potion|#ffffff
+Courage|+4 Brave Bee Attack||Brave.1.2,Brave.2.1,Brave.2.2,Brave.3.2|Stinger × 5|#f3492d
+Lucky Stars|+10% Loot Luck||Diamond*.1.2,Festive*.2.1,Baby*.2.2,Honey*.3.2|Star Jelly|#3b8ed1
+Rock Star|Melody grants +25% Super-Crit Power; Melody has a 50% chance to spawn a Shooting Star|Critical Chance|Buoyant*.1.2,Spicy*.1.3,Vector*.1.4,Music*.2.1,Music*.2.2|Star Jelly|#6eff60
+Baby Hate|Baby Love grants +25% Unique Instant Conversion|Convert Rate|Demon.1.2,Baby.2.1,Demon.2.2|Stinger × 5|#ffdd33
+Melting Point|+20% Unique Instant Conversion|Convert Rate|Frosty.1.2,Honey.2.1,Demon.3.1|Soft Wax × 5|#ff9632
+Evapor-Hate|Blue Boost grants +5% Unique Instant Conversion per Stack||Cool.1.1,Demon.2.1,Bucko.3.2|Micro-Converter × 5|#bda4ff
+Fusion Bomb|+20% Unique Instant Bomb Conversion; +20% Bomb Pollen||Bubble.1.1,Bomber.2.1,Fire.3.1|Swirled Wax|#ff82c8
+Lickity Split|+25% Unique Instant Bomb Conversion; Frogs lob Buzz Bomb+ when they lick a Balloon||Bomber.1.3,Tadpole.2.2,Demo.3.2,Buoyant.4.1|Black Balloon|#4bf6e0
+Demo Derby|Haste lobs Buzz Bomb||Demo.1.3,Hasty.2.1,Demo.2.2,Hasty.2.3|Field Dice × 5|#ffffff
+Distraction|Focus lobs Buzz Bomb||Demo.1.1,Demo.1.2,Looker.1.3,Looker.2.1|Field Dice × 5|#f3492d
+Brave Bomber|Brave Bee lobs Buzz Bomb+ when Gathering||Brave.1.1,Demo.1.2,Demo.2.1,Brave.2.2|Field Dice × 5|#3b8ed1
+Buzzble Buddies|Bubbles have a 5% chance to lob Buzz Bomb+||Demo.1.2,Bubble.1.3,Bubble.2.1,Demo.2.2|Field Dice × 5|#6eff60
+Red Faction|+1 Max Red Boost Stacks||Precise*.1.1,Riley*.1.2,Rad*.2.2|Red Extract × 5|#ffdd33
+Static Fur|+25% Bee Gather Pollen; +25% Instant Bee Gather Conversion|Gather Amount|Lion.1.1,Fuzzy.2.1,Basic.3.2|Glue × 3|#ff9632
+Quick Converters|x1.1 Convert Rate|Convert Rate|Brave.1.1,Diamond.1.2,Honey.1.3|Enzymes × 5|#bda4ff
+Bloat Buddies|+20% Capacity||Shocked.1.1,Bumble.2.1,Bubble.3.2|Blue Extract × 3|#ff82c8
+Viscous Bee|+1 Blue Bee Attack; Honey Mark lobs Blue Bomb+|Attack|Honey.1.2,Vicious.2.1,Honey.3.1|Stinger × 10|#4bf6e0
+Money Mark|Pollen Marks lob Honey Gift when first activated||Honey.1.1,Stubborn.1.2,Honey.1.3|Honeysuckle × 10|#ffffff
+Detonation Marks|Marks lob Buzz Bomb when first activated||Demo.1.1,Honey.1.2,Bomber.2.1,Carpenter.2.2|Micro-Converter × 5|#f3492d
+The Diligent|+50% Unique Instant Bee Gather Conversion|Gather Amount|Fuzzy.1.1,Demon.1.2,Vector.1.3|Micro-Converter × 5|#3b8ed1
+Getting Revenge|+15% White Pollen; +15% Red Pollen; +5% Unique Instant Conversion; -30% Blue Pollen||Precise.1.1,Vector.1.2,Bucko.2.1|Stinger × 10|#6eff60
+Chain Of Command|Token Links lob Buzz Bomb||Commander*.1.2,Shocked*.2.1,Commander*.3.1|Tropical Drink|#ffdd33
+Anger Unmanagement|Rage grants +10% Critical Power per stack|Attack|Rage.1.1,Looker.1.2,Rage.1.3|Stinger × 5|#ff9632
+The Furious|Rage grants +1% Super Crit Chance per stack|Critical Chance|Precise*.1.2,Rage*.2.1,Rage*.2.2|Hard Wax × 3|#bda4ff
+Candlestack|Bomb Combo grants +10% Flame Pollen per stack||Fire.1.1,Fire.1.2,Fire.1.3|Red Balloon|#ff82c8
+Better Off Alone|+5% Pollen; +5% Red Pollen; +5% White Pollen; +5% Blue Pollen; +5% Capacity; +5% Convert Rate; +5% Convert Rate At Hive; +5% Honey At Hive; +5% Honey From Tokens; +5% Unique Instant Conversion||Diamond*.1.2,Lion*.2.1,Demon*.3.2|Star Jelly|#4bf6e0
+Imploders|+10% Bomb Pollen; +10% Bubble Pollen||Bubble.1.2,Hasty.2.1,Commander.2.2|Field Dice × 5|#ffffff
+Tri-Toss|+10% White Pollen; Buzz Bombs collected with Triangulate lob Buzz Bomb+||Demo.1.1,Vector.1.2,Commander.2.1|Loaded Dice|#f3492d
+Goo Unit|+5% Honey Per Goo; +5% Honey From Tokens||Honey.1.1,Brave.2.1,Gummy.3.2|Gumdrops × 25|#3b8ed1
+Bounce Brigade|+2 Lob Bounces; +20% Lob Pollen||Buoyant.1.2,Demo.1.3,Bomber.2.1,Precise.2.2|Jelly Beans × 5|#6eff60
+Boundary Bouncers|+1 Lob Field Boundary Bounce; +20% Lob Pollen||Rascal.1.2,Carpenter.2.1,Exhausted.3.1|Jelly Beans × 5|#ffdd33
+The Pluckers|+10% Bubble Pollen; Catching a Bloom Petal spawns a Bubble on the field||Shy*.1.3,Tadpole.2.1,Tadpole.2.2,Stubborn*.3.1|Pink Balloon × 5|#ff9632
+Super Rangers|Photon Bee learns Colorless Pulse; Colorless Pulse lobs Red and Blue Pulse; +25% Instant Pulse Conversion||Crimson*.1.2,Photon*.2.1,Cobalt*.3.2|Super Smoothie|#bda4ff
+Big Brothers|+10% Pollen; +10% Bee Attack||Ninja*.1.2,Baby*.2.1,Brave*.3.1|Stinger × 5|#ff82c8
+Feel The Force|+25% Bomb Pollen; +25% Unique Instant Bomb Conversion|Gather Amount|Lion.1.1,Bomber.2.1,Ninja.2.2|Micro-Converter × 5|#4bf6e0
+The Kindlers|Catching a Bloom Petal has a 50% chance to spawn a Flame on the field|Gather Amount|Shy*.1.3,Carpenter*.2.1,Fire*.2.2|Red Balloon × 3|#ffffff
+Rest Azured|+10% Blue Pollen; +10% Blue Bomb Pollen; +10% Bee Energy|Gather Amount|Ninja.1.1,Diamond.1.2,Exhausted.1.3|Night Bell|#f3492d
+Spelunky Pup|Puppy Love lobs Treats||Honey.1.1,Puppy.2.1,Rascal.3.1|Atomic Treat|#3b8ed1
+Petals in the Wind|Blooms have a 5%-75% chance to lob White Boost. Chance increases with Bloom Level.||Fuzzy*.1.1,Shy*.1.2,Windy*.2.2|Bloom Shaker|#6eff60
+Natural Disaster|Tornado lobs Buzz Bombs+||Demo.1.1,Demon.2.1,Windy.2.2|Stinger × 5|#ffdd33
+Brilliant Bombs|+10% Blue Pollen; +10% Bomb Pollen; Honey Gift lobs Buzz Bomb+||Demo*.1.2,Bucko*.2.1,Diamond*.2.2|Glitter|#ff9632
+Flames of Fury|+10% Flame Pollen; Inferno lobs Rage; Rage grants +10% Flame Pollen per stack|Critical Chance|Spicy*.1.1,Rage*.2.1,Spicy*.3.1|Red Balloon × 3|#bda4ff
+Bet It All On Boosts|+3 Max Color Boost Stacks; x0.5 Color Boost duration|Ability Rate|Riley*.1.1,Hasty*.2.1,Honey*.2.2,Bucko*.3.1|Atomic Treat|#ff82c8
+Fleeting Focus|+2 Max Focus Stacks; x0.5 Focus Duration|Ability Rate|Baby.1.1,Looker.2.1,Hasty.2.2|Whirligig × 5|#4bf6e0
+The Sprinters|+2 Max Haste Stacks; x0.5 Haste Duration|Ability Rate|Shy.1.1,Ninja.1.2,Hasty.2.2|Whirligig × 5|#ffffff
+Tenuous Collaboration|Color Boosts grant +1% Pollen per stack; x0.75 Color Boost Duration||Bucko.1.2,Cool.2.1,Rad.2.2,Riley.3.2|Purple Potion|#f3492d
+Boosted Bombs|+10% Bomb Pollen; Buzz Bombs have a 25-75% chance to lob Red or Blue Boost at random. Chance scales with bee lvl.|Ability Rate|Bucko.1.2,Demo.2.1,Riley.3.2|Smooth Dice × 3|#3b8ed1
+Balloon Barrage|+10% Bomb Pollen; +10% Lob Pollen; Hitting a Balloon with a Tidal Wave always lobs a Buzz Bomb+|Gather Amount|Bomber.1.1,Buoyant.2.1,Exhausted.3.2|Whirligig × 5|#6eff60
+Epic Jugglers|+10% Lob Pollen; +10% Unique Lob Instant Conversion; +100% Epic Bee Ability Rate; Epic Bees lob Abilities instead of making Ability Tokens|Ability Rate|Shocked.1.1,Frosty.1.2,Exhausted.1.3,Commander.1.4|Loaded Dice|#ffdd33
+Gotta Go Fast|+1% Bee Movespeed; +5% Bee Attack Speed|Movespeed|Hasty.1.1,Ninja.2.1,Lion.3.2|Oil × 3|#ff9632
+Blitzkrieg Pop|Haste lobs Buzz Bomb; Haste spawns a Bubble on the Field|Movespeed|Demo.1.2,Precise.1.3,Tadpole.2.1,Ninja.2.2,Hasty.3.2|Black Balloon|#bda4ff
+Fast Fetchers|+50% Lob Pollen; +25% Lob Speed|Movespeed|Hasty.1.2,Puppy.2.1,Demo.3.1|Oil × 3|#ff82c8
+Tiny Dancers|+50% Lob Pollen; -40% Lob Size|Gather Amount|Precise.1.2,Baby.2.1,Bomber.3.1|Tropical Drink|#4bf6e0
+Rascal Traps|+1 Lob Field Boundary Bounce; +10% Red Bomb Pollen; Blooms lob Red Bomb||Rascal.1.1,Shy.1.2,Basic.2.1|Bloom Shaker|#ffffff
+Bluems|Blooms lob Blue Boost||Basic.1.2,Cool.2.1,Shy.2.2|Bloom Shaker|#f3492d
+Honey Buds|+10% Honey From Tokens; Blooms lob Honey Gift||Shy.1.3,Stubborn.2.1,Honey.2.2|Enzymes × 3|#3b8ed1
+Duping Dippers|Bees lob one of their abilities when sipping from a Planter|Ability Rate|Digital.1.2,Basic.2.1,Shy.2.2|Caustic Wax|#6eff60
+Cosmic Coconuts|Catching a Coconut has a 50% chance to spawn a Shooting Star||Looker*.1.1,Fuzzy*.1.2,Carpenter*.1.3|Coconut × 10|#ffdd33
+Lobbing Links|Token Link lobs Buzz Bomb||Rage.1.3,Exhausted.2.1,Music.2.2,Shocked.3.3|Whirligig × 5|#ff9632
+Blunter Gatherers|+10% Blue Pollen; +10% Bee Gather Pollen; +5% Blue Bee Attack|Gather Amount|Cool.1.1,Fuzzy.2.1,Bubble.3.2|Blue Extract × 3|#bda4ff
+Hive Hustle|x1.2 Convert Rate at Hive|Convert Rate|Honey.1.2,Festive.2.1,Basic.2.2|Enzymes × 3|#ff82c8
+Loose Tooth|+1 Lion Bee Attack; Lion Bee has a tiny chance to lob a Stinger when attacking (increases with bee lvl)|Critical Chance|Shocked.1.2,Lion.2.1,Lion.2.2|Stinger × 10|#4bf6e0
+Extra Oomphers|+25% Bomb Pollen||Ninja*.1.1,Rascal*.1.2,Frosty*.2.1|Hard Wax × 2|#ffffff
+Liquid Gold|+1 Lob Field Boundary Bounce; Golden Bubbles lob Honey Gift||Diamond*.1.1,Tadpole*.2.1,Honey*.2.2|Oil × 2|#f3492d
+Leafy Landmines|Leaves lob Buzz Bomb+||Bomber.1.1,Looker.1.2,Rascal.2.1|Jelly Beans × 3|#3b8ed1
+Blue Barrage|+10% Bomb Pollen; +10% Blue Bomb Pollen; Balloons lobs Blue Bomb when hit by a Lob|Gather Amount|Buoyant.1.1,Demo.1.2,Buoyant.1.3|Blue Extract × 3|#6eff60
+Instant Gratification|+10% White Pollen; +10% Unique Instant Conversion; +10% Honey From Instant Conversion|Instant Conversion|Honey*.1.2,Vector*.2.1,Precise*.2.2,Demon*.3.2|Caustic Wax|#ffdd33
+Pentamarks|+5% Mark Ability Pollen; Catching 5 or more Marks in a Triangulate spawns a Shooting Star|Gather Amount|Vector*.1.1,Stubborn*.1.2,Basic*.2.1,Hasty*.3.1,Vector*.3.2|Loaded Dice|#ff9632
+Frog's Farewell|+10% Bubble Pollen; +10% Bomb Pollen; Frogs lob Blue Bomb+ when they despawn; Gifted Frogs have a 5% chance to lob Inspire when they despawn|Gather Amount|Tadpole.1.1,Tadpole.1.2,Tadpole.2.1,Bomber.2.2|Swirled Wax|#bda4ff
+Greyscale|+10% White Pollen; +10% White Field Capacity; +10% Bomb Pollen||Brave.1.2,Vector.2.1,Shy.3.1|Tropical Drink|#ff82c8
+Bullies|x1.2 Bomb Pollen; +10% Unique Instant Conversion; +10% Bee Attack; -25% Baby Love Duration|Attack|Rascal.1.1,Baby.2.1,Rascal.3.1|Stinger × 5|#4bf6e0
+Yellow Magic Orchestra|Melody grants +25% Honey From Tokens; Melody has a 25% chance to lob Honey Gift||Hasty.1.2,Honey.1.3,Music.2.1|Enzymes × 3|#ffffff
+Walk On The Wild Side|x1.2 Capacity; Haste grants x1.05 Pollen per Stack; x0.5 Haste Duration||Vicious*.1.2,Lion*.1.3,Spicy*.1.4,Music*.2.1,Ninja*.2.2|Caustic Wax|#f3492d
+Forever Young|Gifted Basic Bees with Ability Rate Mutations lob Inspire when gathering; x0.75 Pollen; x0.75 Inspire Duration; x0.75 Lob Size|Ability Rate|Basic*.1.2,Baby*.2.1,Basic*.2.2,Diamond*.2.3,Basic*.3.2|Swirled Wax|#3b8ed1
+Boom, Boom, Boom, Boom!!|+10% Bomb Pollen; +10% Unique Instant Bomb Conversion; Bombs lob small copies of themselves||Commander*.1.1,Buoyant.2.1,Bomber*.3.2,Demo*.4.2|Black Balloon|#6eff60
+Puddle Buddies|+10% Blue Field Capacity; +10% Blue Pollen||Bumble.1.3,Bubble.2.2,Tadpole.3.2,Cool.4.1|Blue Extract × 3|#ffdd33
+Knock On Wood|+10% Bomb Pollen; Catching a Coconut lobs a Buzz Bomb+||Carpenter.1.1,Commander.2.1,Basic.2.2|Coconut × 10|#ff9632
+Furry Friends|+10% Event Bee Pollen; +10% Capacity||Tabby.1.2,Bear.2.1,Puppy.3.2|Smooth Dice|#bda4ff
+Wish Upon a Mark|+10% White Pollen; Standing in a Mark for 5 seconds spawns a Shooting Star||Stubborn*.1.1,Shocked*.1.2,Cool*.1.3,Carpenter*.1.4|Glitter|#ff82c8
+Sprout Slayers|+10% Bee Gather Pollen; x2 Damage to Sprouts|Gather Amount|Looker.1.1,Riley.1.2,Lion.1.3|Magic Bean × 3|#4bf6e0
+I Want My Honey And I Want It Now|+10% Honey From Tokens; x1.2 Convert Rate|Convert Rate|Honey*.1.2,Stubborn*.2.1,Diamond*.2.2,Gummy*.3.2|Enzymes × 3|#ffffff
+Fighter Jet|+10% White Pollen; +10% White Field Capacity; +10% Unique Instant Conversion; Triangulates lob Buzz Bomb+|Movespeed|Vector*.1.4,Commander*.2.1,Carpenter*.2.2,Precise*.2.3,Vector*.3.4|White Balloon|#f3492d
+Trampoline|+1 Lob Field Boundary Bounce; +10% Triangulate Pollen; Lobs bounce off of Triangulates||Vector.1.1,Demo.1.2,Vector.1.3|Coconut × 10|#3b8ed1
+True Blue|+10% Blue Pollen; +10% Blue Bomb Pollen; +10% Blue Field Capacity||Diamond.1.2,Frosty.1.3,Cool.2.1,Bucko.2.2,Ninja.3.2,Bubble.3.3|Blue Extract × 3|#6eff60
+Bubblegum Grenades|+5% Honey Per Goo; Bubbles popped over Goo are empowered. They consume the Goo to collect more pollen, lob a Buzz Bomb+, and deal damage to nearby enemies.||Bubble.1.2,Stubborn*.2.1,Gummy.2.2,Demo.3.2|Glue|#ffdd33
+Degunkulation|+10% White Pollen; Triangulates consume Goo to gain between x1.1-x2 Pollen|Ability Rate|Vector*.1.2,Vector*.1.3,Honey*.2.1|Glue × 2|#ff9632
+On The Mark|Hitting a Mark with a Petal Shuriken, Gummyball, or Tidal Wave lobs Buzz Bomb||Carpenter*.1.1,Carpenter*.2.1,Fuzzy*.3.2|Glue × 3|#bda4ff
+The Accelerators|Color Boosts grant an additional 10% Pollen of their color per stack; x0.5 Color Boost Duration||Rad*.1.2,Hasty*.2.1,Cool*.3.2|Purple Potion|#ff82c8
+Fleeting Tune|Melody grants an additional +50% Critical Power; x0.5 Melody Duration||Hasty.1.2,Exhausted.1.3,Music.2.1|Oil × 2|#4bf6e0
+The Overclockers|x2 Duped Ability Pollen; +50% Unique Instant Duped Ability Conversion; x0.5 Duped Ability Token Duration||Hasty*.1.1,Digital*.1.2,Ninja*.1.3|Robo Pass|#ffffff
+Aphid Hunters|+5% Bee Attack; x2 Damage to Aphids; Aphids drop a Stinger||Looker.1.1,Lion.1.2,Commander.2.1|Stinger × 5|#f3492d
+White Out|+20% Unique Instant Triangulate Conversion; +20% Unique Instant Bomb Conversion; Catching a lobbed Bomb has a 5% chance to lob White Boost|Instant Conversion|Vector.1.2,Fuzzy.2.1,Bomber.3.1|Glue × 2|#3b8ed1
+Out Of Reach|+25% Lob Pollen; Token Link no longer collects Tokens; Token Link lobs Buzz Bomb+ twice||Shocked*.1.1,Exhausted*.1.2,Rage*.2.2|Atomic Treat|#6eff60
+Fertile Fields|+1 Max Field Boost Stacks|Gather Amount|Basic.1.1,Bear.2.1,Festive.3.2,Fuzzy.4.2|Glitter|#ffdd33
+Double Time|All Ability Tokens have a 10% chance to lob copies of themselves; x0.5 Ability Token Lifespan||Stubborn*.1.2,Looker*.2.1,Digital*.2.2|Jelly Beans × 5|#ff9632
+Reaction Time|x1.25 Capacity; x0.5 Ability Token Lifespan||Looker*.1.2,Stubborn*.2.1,Bucko*.2.2,Hasty*.3.2|Whirligig × 10|#bda4ff
+Shuriken Shards|Popping a Bubble with a Petal Shuriken or Tidal Wave lobs a Blue Bomb||Ninja*.1.1,Bubble*.2.1,Ninja*.3.2|Blue Extract × 3|#ff82c8
+The Main Event|x1.05 Event Bee Pollen; x1.05 Bee Gather Pollen; x1.05 Capacity; x1.05 Convert Rate||Gummy.1.2,Tabby.1.3,Bear.2.1,Photon.2.3,Festive.3.2,Puppy.3.3|Super Smoothie|#4bf6e0
+Bleached Boosters|x1.05 White Pollen; x1.05 Bomb Pollen; x1.05 Coconut Field Pollen||Lion*.1.2,Bomber*.1.3,Fuzzy*.2.1,Baby*.2.2,Carpenter*.3.2|Tropical Drink|#ffffff
+Culling Polygons|+20% Triangulate Pollen; Every Flame or Bubble caught in a Triangulate is consumed to lob a Buzz Bomb+|Energy|Spicy.1.1,Vector.2.1,Bubble.3.1|Micro-Converter × 5|#f3492d
+Lobflation|+10% Capacity; +25% Lob Size||Buoyant.1.1,Honey.1.2,Buoyant.2.2|White Balloon|#3b8ed1
+Cool Catchers|+1 Lob Bounce; +10% Lob Size; -10% Lob Speed||Puppy.1.1,Cool.2.1,Frosty.2.2|Jelly Beans × 3|#6eff60
+Dazzling Drain|x1.05 Convert Rate; Diamond Drain lobs 3 Blue Bomb+; Diamond Drain lobs 3 Buzz Bomb+; Diamond Drain lobs 3 Inspires||Buoyant*.1.3,Diamond*.2.2,Vector*.3.2,Diamond*.4.1|Glitter|#ffdd33
+Fleeting Marks|+2 Max Pollen Mark Stacks; +2 Max Honey Mark Stacks; x0.75 Pollen Mark Duration; x0.75 Honey Mark Duration|Movespeed|Carpenter*.1.2,Precise*.2.1,Hasty*.3.2,Vector*.3.3|Whirligig × 20|#ff9632`;
 
 const RAR={Common:"rgb(174,121,47)",Rare:"rgb(220,221,228)",Epic:"rgb(245,208,16)",Legendary:"rgb(75,246,224)",Mythic:"rgb(189,164,255)",Event:"rgb(158,234,106)"};
 const RG={Common:"Basic",Rare:"Bomber Brave Bumble Cool Hasty Looker Rad Rascal Stubborn",Epic:"Bubble Bucko Commander Demo Exhausted Fire Frosty Honey Rage Riley Shocked",Legendary:"Baby Carpenter Demon Diamond Lion Music Ninja Shy",Mythic:"Buoyant Fuzzy Precise Spicy Tadpole Vector",Event:"Bear Cobalt Crimson Digital Festive Gummy Photon Puppy Tabby Vicious Windy"};
@@ -1381,8 +1452,8 @@ const EQPIC=["Bandage","Bang Snap","Bead Lizard","Beesmas Top","Beesmas Tree Hat
  eqUrl=q=>EQPIC.includes(q)?`img/equip/${slug(q)}.webp`:"",eqOk={};
 const initials=q=>q.includes(" ")?q.split(" ").map(w=>w[0]).join("").slice(0,2):q.slice(0,2);for(const r in RG)RG[r].split(" ").forEach(b=>RARITY[b]=r);
 const URLS={};ICONS.split(",").forEach(n=>{URLS[n]=`img/bee/${slug(n)}.webp`});
-/* key tells combos apart: two share the name Quick Converters, so the second one's key ends in 2 */
-const KEYS=new Set(),LIST=COMBOS.split("\n").map(l=>{const[name,fx,mut,s,gives]=l.split("|"),key=KEYS.has(name)?name+" 2":name;KEYS.add(key);return{name,key,fx,mut,gives,slots:s.split(",").map(t=>{const[b,c,r]=t.split(".");return{bee:b.replace("*",""),g:b.endsWith("*"),c:+c,u:2*+r+(c%2==0?1:0)}})}});
+/* key tells combos apart if two ever share a name: the second one's key ends in 2 */
+const KEYS=new Set(),LIST=COMBOS.split("\n").map(l=>{const[name,fx,mut,s,gives,color]=l.split("|"),key=KEYS.has(name)?name+" 2":name;KEYS.add(key);return{name,key,fx,mut,gives,color,slots:s.split(",").map(t=>{const[b,c,r]=t.split(".");return{bee:b.replace("*",""),g:b.endsWith("*"),c:+c,u:2*+r+(c%2==0?1:0)}})}});
 /* Abilities each bee produces, from bss-tools.com's hive builder. The four in GIFTED_ONLY need a gifted bee. */
 const ABIL={Bomber:"Buzz Bomb",Bumble:"Blue Bomb",Cool:"Blue Boost",Hasty:"Haste",Looker:"Focus",Rad:"Red Boost",Rascal:"Red Bomb",Stubborn:"Pollen Mark",Bubble:"Blue Bomb",Bucko:"Blue Boost",Commander:"Focus|Buzz Bomb",Demo:"Buzz Bomb+",Fire:"Red Bomb+",Frosty:"Blue Boost|Blue Bomb+",Honey:"Honey Gift|Honey Mark",Rage:"Rage|Token Link",Riley:"Red Boost",Shocked:"Haste|Token Link",Baby:"Baby Love",Carpenter:"Honey Mark+|Pollen Mark",Demon:"Red Bomb|Red Bomb+",Diamond:"Blue Boost|Honey Gift+",Lion:"Buzz Bomb+",Music:"Melody|Focus|Token Link",Ninja:"Haste|Blue Bomb+",Shy:"Red Boost|Red Bomb",Buoyant:"Blue Bomb|Inflate Balloons|Surprise Party",Fuzzy:"Fuzz Bombs|Buzz Bomb+|Pollen Haze",Precise:"Target Practice",Spicy:"Inferno|Rage|Flame Fuel",Tadpole:"Blue Boost|Summon Frog|Baby Love",Vector:"Pollen Mark+|Triangulate|Mark Surge",Bear:"Bear Morph",Cobalt:"Blue Pulse|Blue Bomb Sync",Crimson:"Red Pulse|Red Bomb Sync",Digital:"Glitch|Mind Hack|Map Corruption",Festive:"Festive Gift|Honey Mark|Red Bomb+",Gummy:"Gumdrop Barrage|Glob",Photon:"Beamstorm|Haste",Puppy:"Fetch|Puppy Love",Tabby:"Scratch|Tabby Love",Vicious:"Impale|Blue Bomb+",Windy:"White Boost|Rain Cloud|Tornado"};
 /* Token picture for each ability, from the Bee Swarm Simulator Wiki. Plus marks and Reindeer Fetch borrow the nearest token. */
@@ -1409,11 +1480,11 @@ addEventListener("online",retryPics);document.addEventListener("visibilitychange
 Object.keys(URLS).forEach(b=>fetchPic(URLS[b],()=>{ok[b]=1;delete bad[b]},()=>{bad[b]=1}));
 Object.keys(EQUIP).forEach(q=>{if(eqUrl(q))fetchPic(eqUrl(q),()=>{eqOk[q]=1})});
 /* pictures arrive one by one: redraw when they pause, and at most about twice a second while they keep coming */
-let t0,t1=0;function later(){clearTimeout(t0);t0=setTimeout(()=>{t1=Date.now();$("noicons").hidden=!Object.keys(bad).length;panels();all();if($("optim").open){if(found)report(found);else goalList()}},Math.max(150,t1+500-Date.now()))}
+let t0,t1=0;function later(){clearTimeout(t0);t0=setTimeout(()=>{t1=Date.now();$("noicons").hidden=!Object.keys(bad).length;panels();all();if(CHECKLIST)clDraw();if($("optim").open){if(found)report(found);else goalList()}},Math.max(150,t1+500-Date.now()))}
 const hexPts=(x,y,R)=>[0,1,2,3,4,5].map(i=>(x+R*Math.cos(i*Math.PI/3)).toFixed(1)+","+(y+R*Math.sin(i*Math.PI/3)).toFixed(1)).join(" ");
 /* Face colour of each icon. Looker and Carpenter keep their own colours; Festive has a red face though it is not counted as a red bee. */
 const tint=b=>b==="Looker"||b==="Carpenter"?"":RED.includes(b)||b==="Festive"?"red":BLUE.includes(b)?"blue":"dark";
-const COL=["#ffffff","#f3492d","#3b8ed1","#6eff60","#ffdd33","#ff9632","#bda4ff","#ff82c8","#4bf6e0"],col=i=>COL[i%9],hue=i=>col(i)==="#ffffff"?"#8a96a3":col(i);/* a card tint: white would not show */
+const col=i=>LIST[i].color,hue=i=>col(i)==="#ffffff"?"#8a96a3":col(i);/* a card tint: white would not show */
 const pts=(x,y,o,i)=>Array.from({length:10},(_,k)=>{const r=k%2?i:o,a=Math.PI/5*k-Math.PI/2;return(x+r*Math.cos(a)).toFixed(2)+","+(y+r*Math.sin(a)).toFixed(2)}).join(" ");
 /* hive skins and hive stickers; pictures are img/skin/ and img/sticker/ */
 const SKINS=["Basic Red Hive Skin","Basic Blue Hive Skin","Basic Pink Hive Skin","Basic Green Hive Skin","Basic White Hive Skin","Basic Black Hive Skin","Wavy Yellow Hive Skin","Wavy Cyan Hive Skin","Wavy Purple Hive Skin","Wavy Festive Hive Skin","Wavy Doodle Hive Skin","Icy Crowned Hive Skin"];
@@ -2245,7 +2316,7 @@ function showCompare(name,other){const now=sideBy(hive),then=sideBy(other);let h
  $("cmptable").innerHTML=`<thead><tr><td></td><th scope="col">Now</th><th scope="col">${esc(name)}</th><td></td></tr></thead>`+html;
  $("hives").close();$("cmp").showModal();$("cmp").focus();$("cmp").scrollTop=0}
 /* About: what the site does, with the game's own pictures, and where to get help */
-document.querySelectorAll(".brand .logo,#about .dhead img").forEach(i=>i.src=LOGO);
+document.querySelectorAll(".brand .logo,#about .dhead img,#cltitle img").forEach(i=>i.src=LOGO);
 function showAbout(){const f=[[miniBee("Basic"),"Build a hive","Place bees by hand or swipe across slots, gifted or not."],
  [shape(0),"See your combos","Every combo the hive makes, outlined on the board."],
  [wimg(STARURL),"Hive bonuses and abilities","What each gifted bee adds, and every ability the hive can use."],
@@ -2821,6 +2892,103 @@ function demoPlay(name){demoStop();const run=demoRun,layer=$("demo"),still=STILL
  (async()=>{do{layer.innerHTML="";demoClear();tab=home;panels();tourPlace();at=mid($("tourcard"));
    hand=document.createElement("div");hand.className="dhand"+(compact||TOUCH.matches?" tap":"");if(!compact&&!TOUCH.matches)hand.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z"/></svg>';
    hand.style.translate=`${at[0]}px ${at[1]}px`;hand.hidden=still;layer.append(hand);await wait(500);await scenes[name]();await wait(1800)}while(!still)})().catch(e=>{if(e!==STOP)console.error(e)})}
+/* The combo checklist: every combo on a screen of its own (?checklist), for keeping open beside the game while
+   hunting for them. Clicking a combo marks it found; found ones can be hidden. What's found is kept in this browser. */
+const CHECKLIST=new URLSearchParams(location.search).has("checklist");
+let clFound=new Set(),clHide=false,clLast=null,clQuery="";
+/* a combo matches when every word typed is in its name, effects, reward, mutation or bees */
+const clText=LIST.map(c=>[c.name,c.fx,c.gives,c.mut,...c.slots.map(s=>s.bee)].join(" ").toLowerCase()),
+ clMatch=i=>!clQuery||clQuery.split(/\s+/).every(w=>clText[i].includes(w));
+/* Filters. Each switch hides every combo of its kind; its menu hides some of them: combos needing so many gifted bees,
+   or a given mutation. A bee switched off hides every combo that uses it. Kept with the ticks, as what's hidden. */
+const clGifts=LIST.map(c=>c.slots.filter(s=>s.g).length),
+ clGiftNs=[...new Set(clGifts)].filter(Boolean).sort((a,b)=>a-b),
+ clMuts=[...new Set(LIST.map(c=>c.mut).filter(Boolean))].sort(),
+ clBees=Object.values(RG).join(" ").split(" ").filter(b=>LIST.some(c=>c.slots.some(s=>s.bee===b)));
+let clF={gift:true,mut:true,giftN:[],muts:[],bees:[]},clFOpen=false,clBeesOpen=false; /* the bee list starts folded away */
+const clFset=k=>new Set(clF[k]),
+ clPass=i=>{const c=LIST[i],n=clGifts[i];if(n&&(!clF.gift||clF.giftN.includes(n)))return false;if(c.mut&&(!clF.mut||clF.muts.includes(c.mut)))return false;
+  return!c.slots.some(s=>clF.bees.includes(s.bee))},
+ clFcount=()=>(clF.gift?0:1)+(clF.mut?0:1)+(clF.gift?clF.giftN.length:0)+(clF.mut?clF.muts.length:0)+clF.bees.length;
+const clLoad=()=>{try{clFound=new Set((JSON.parse(localStorage.getItem("found"))||[]).filter(k=>LIST.some(c=>c.key===k)));clHide=localStorage.getItem("foundhide")==="1";const f=JSON.parse(localStorage.getItem("foundfilter"));if(f)clF={...clF,...f}}catch(e){}};
+const clSave=()=>{try{localStorage.setItem("found",JSON.stringify([...clFound]));localStorage.setItem("foundhide",clHide?"1":"0");localStorage.setItem("foundfilter",JSON.stringify(clF))}catch(e){}};
+/* combos that take the same shape on the hive sit together, the most common shapes first; shapes only one or two
+   combos use share a last group, so the list isn't mostly half-empty rows */
+const clShapeKey=s=>{const mc=Math.min(...s.map(x=>x.c)),mu=Math.min(...s.map(x=>x.u));return s.map(x=>(x.c-mc)+","+(x.u-mu)).sort().join(" ")};
+let clGroups=null;
+function clMakeGroups(){const m=new Map();LIST.forEach((c,i)=>{const k=clShapeKey(c.slots);m.has(k)?m.get(k).push(i):m.set(k,[i])});
+ const big=[...m.values()].filter(g=>g.length>2).sort((a,b)=>b.length-a.length||LIST[a[0]].slots.length-LIST[b[0]].slots.length),
+  rest=[...m.values()].filter(g=>g.length<=2).sort((a,b)=>LIST[a[0]].slots.length-LIST[b[0]].slots.length).flat();
+ clGroups=big.map(g=>({ids:g,icon:clOutline(g[0])}));if(rest.length)clGroups.push({ids:rest,icon:"",name:"Other shapes"})}
+/* the shape alone, as plain hexagons, for a group's header */
+function clOutline(i){const r=10,P=LIST[i].slots.map(s=>[s.c*r*1.5,-s.u*r*Math.sqrt(3)/2]),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs)-r-1,y0=Math.min(...ys)-r-1,
+ hex=([x,y])=>`<polygon points="${[0,1,2,3,4,5].map(k=>{const a=Math.PI/3*k;return(x+r*.94*Math.cos(a)).toFixed(1)+","+(y+r*.94*Math.sin(a)).toFixed(1)}).join(" ")}"/>`;
+ return`<svg viewBox="${x0} ${y0} ${Math.max(...xs)-x0+r+1} ${Math.max(...ys)-y0+r+1}" aria-hidden="true">${P.map(hex).join("")}</svg>`}
+const clTile=i=>{const c=LIST[i],y=clFound.has(c.key);
+ return`<button type="button" class="cltile${y?" got":""}" data-i="${i}" aria-pressed="${y}" aria-label="${esc(c.name)}">${shape(i)}<span class="cltick" aria-hidden="true">✓</span></button>`};
+function clDraw(){if(!CHECKLIST)return;if(!clGroups)clMakeGroups();
+ $("clgrid").innerHTML=clGroups.map(g=>{const got=g.ids.filter(i=>clFound.has(LIST[i].key)).length,show=g.ids.filter(i=>(!clHide||!clFound.has(LIST[i].key))&&clMatch(i)&&clPass(i));
+  if(!show.length)return"";
+  const n=LIST[g.ids[0]].slots.length;
+  if(clQuery)return show.map(clTile).join(""); /* while searching, the matches run on in one grid: no headers */
+  return`<h2 class="clhead${got===g.ids.length?" done":""}">${g.icon}<span>${g.name||(n+" bees")}</span> <em>${got} / ${g.ids.length}</em></h2>`+show.map(clTile).join("")}).join("")
+  ||`<p class="clnone">${clQuery?`No combos match “${esc(clQuery)}”.`:clFcount()?"No combos left with these filters.":"You've found every combo."}</p>`;
+ /* left: combos the filters keep that aren't found yet, out of every combo there is */
+ const left=LIST.filter((c,i)=>clPass(i)&&!clFound.has(c.key)).length;
+ $("clcount").innerHTML=`<span><b>${left}</b> left / ${LIST.length}</span><small>${clFound.size} found</small>`;
+ $("clcount").title=clFcount()?"Not found yet, among the combos your filters show, out of all combos":"Not found yet, out of all combos";
+ $("clhide").setAttribute("aria-pressed",clHide);$("clhide").textContent=clHide?"Show found":"Hide found";
+ $("clundo").hidden=!clLast;clFdraw()}
+/* the name, effects and reward, beside the combo the pointer is on */
+function clTip(el){const t=$("cltip");if(!el){t.hidden=true;return}const i=+el.dataset.i,c=LIST[i];
+ t.innerHTML=`<b>${esc(c.name)}</b>${effects(i)}${c.mut?`<small class="clmut">Needs the ${esc(c.mut)} mutation</small>`:""}${gives(i)}`;t.hidden=false;
+ const r=el.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.top-h-8>8?r.top-h-8:r.bottom+8;
+ t.style.left=x+"px";t.style.top=y+"px"}
+if(CHECKLIST){document.body.classList.add("checklist");document.title="Combo checklist | HiveUtils";$("checklist").hidden=false;clLoad();clDraw();
+ $("clgrid").onclick=e=>{const b=e.target.closest(".cltile");if(!b)return;const k=LIST[+b.dataset.i].key,was=clFound.has(k),at=[...$("clgrid").querySelectorAll(".cltile")].indexOf(b);
+  was?clFound.delete(k):clFound.add(k);clLast={k,was};clSave();clTip(null);clDraw();
+  /* with found ones hidden, the next combo slides into the place clicked: keep the focus there */
+  const tiles=[...$("clgrid").querySelectorAll(".cltile")],next=$("clgrid").querySelector(`[data-i="${b.dataset.i}"]`)||tiles[Math.min(at,tiles.length-1)];if(next)next.focus({preventScroll:true})};
+ $("clsearch").oninput=e=>{clQuery=e.target.value.trim().toLowerCase();clTip(null);clDraw()};
+ $("clsearch").onkeydown=e=>{if(e.key==="Escape"&&e.target.value){e.target.value="";clQuery="";clDraw()}};
+ $("clhide").onclick=()=>{clHide=!clHide;clSave();clDraw()};
+ $("clundo").onclick=()=>{if(!clLast)return;clLast.was?clFound.add(clLast.k):clFound.delete(clLast.k);clLast=null;clSave();clDraw()};
+ $("clgrid").addEventListener("pointerover",e=>{if(e.pointerType==="mouse")clTip(e.target.closest(".cltile"))});
+ $("clgrid").addEventListener("pointerleave",()=>clTip(null));
+ $("clgrid").addEventListener("focusin",e=>clTip(e.target.closest(".cltile")));$("clgrid").addEventListener("focusout",()=>clTip(null));
+ addEventListener("scroll",()=>clTip(null),true);
+ /* ticked in another tab of this site: show the same here */
+ addEventListener("storage",e=>{if(e.key==="found"||e.key==="foundhide"){clLoad();clDraw()}})}
+/* the filter panel under the bar: two switches, each with a menu beside it, then the bees */
+function clFdraw(){const n=clFcount(),b=$("clfbtn");b.textContent=n?`Filters (${n})`:"Filters";b.setAttribute("aria-expanded",clFOpen);b.classList.toggle("set",!!n);
+ const p=$("clfilters");p.hidden=!clFOpen;if(!clFOpen)return;
+ const count=f=>LIST.filter((c,i)=>f(c,i)).length,
+  menu=(id,label,on,items)=>`<div class="clsplit${on?"":" off"}"><button type="button" class="clsw" data-sw="${id}" aria-pressed="${on}"><span class="clbox" aria-hidden="true"></span>${label}</button>`+
+   `<details class="cldrop"><summary aria-label="Choose which ${label.toLowerCase()} combos to show"></summary><div class="clmenu">${items.map(([v,t,k,hid])=>`<label><input type="checkbox" data-${id}="${esc(v)}"${hid?"":" checked"}${on?"":" disabled"}><span>${t}</span><em>${k}</em></label>`).join("")}</div></details></div>`;
+ const open=[...p.querySelectorAll("details[open]")].map(d=>d.parentNode.querySelector(".clsw").dataset.sw);
+ p.innerHTML=`<div class="clfrow">`+
+  menu("gift","Gifted",clF.gift,clGiftNs.map(g=>[g,`${g} gifted`,count((c,i)=>clGifts[i]===g),clF.giftN.includes(g)]))+
+  menu("mut","Mutations",clF.mut,clMuts.map(m=>[m,m,count(c=>c.mut===m),clF.muts.includes(m)]))+
+  `<button type="button" id="clfreset"${n?"":" disabled"}>Reset</button></div>`+
+  `<button type="button" id="clbeesbtn" aria-expanded="${clBeesOpen}" aria-controls="clbees">Bees${clF.bees.length?` <em>${clF.bees.length} hidden</em>`:""}</button>`+
+  `<div class="clbees" id="clbees"${clBeesOpen?"":" hidden"} role="group" aria-label="Bees: switch one off to hide the combos that use it">${clBees.map(b=>{const off=clF.bees.includes(b);
+   return`<button type="button" class="clbee${off?" off":""}" data-bee="${b}" aria-pressed="${!off}" title="${b}${off?" (hidden)":""}"><svg viewBox="-30 -28 60 56">${face(b,0,0,27,false)}</svg></button>`}).join("")}</div>`;
+ open.forEach(id=>{const d=p.querySelector(`[data-sw="${id}"]`);if(d)d.parentNode.querySelector("details").open=true})}
+const clFchange=()=>{clSave();clTip(null);clDraw()};
+if(CHECKLIST){
+ $("clfbtn").onclick=()=>{clFOpen=!clFOpen;clFdraw()};
+ $("clfilters").addEventListener("click",e=>{const sw=e.target.closest("[data-sw]"),bee=e.target.closest("[data-bee]");
+  if(sw){const k=sw.dataset.sw;clF[k]=!clF[k];clFchange()}
+  else if(bee){const b=bee.dataset.bee;clF.bees=clF.bees.includes(b)?clF.bees.filter(x=>x!==b):[...clF.bees,b];clFchange()}
+  else if(e.target.closest("#clbeesbtn")){clBeesOpen=!clBeesOpen;clFdraw()}
+  else if(e.target.id==="clfreset"){clF={gift:true,mut:true,giftN:[],muts:[],bees:[]};clFchange()}});
+ $("clfilters").addEventListener("change",e=>{const t=e.target;if(t.dataset.gift){const g=+t.dataset.gift;clF.giftN=t.checked?clF.giftN.filter(x=>x!==g):[...clF.giftN,g]}
+  else if(t.dataset.mut){const m=t.dataset.mut;clF.muts=t.checked?clF.muts.filter(x=>x!==m):[...clF.muts,m]}clFchange()});
+ /* one menu open at a time; a click outside shuts it */
+ $("clfilters").addEventListener("toggle",e=>{if(e.target.open)$("clfilters").querySelectorAll("details[open]").forEach(d=>{if(d!==e.target)d.open=false})},true);
+ document.addEventListener("click",e=>{if(!e.target.closest(".cldrop"))document.querySelectorAll(".cldrop[open]").forEach(d=>d.open=false)});
+ addEventListener("storage",e=>{if(e.key==="foundfilter"){clLoad();clDraw()}});
+ clFdraw()}
 /* The tutorial: a spotlight walks over the real controls, one short line each. */
 const TOUR=[
  {title:"Add bees",demo:"bees",on:["#tools","#dock [data-open=bees]"],tab:"bees",text:["Drag a bee onto the hive to place one. To place several, click a bee, then hold and swipe across the hive.","Open Bees and tap one, then tap or swipe across the slots you want."]},
@@ -2859,7 +3027,7 @@ addEventListener("resize",()=>{if(!$("tour").open)return;if(seen(tourSteps[tourA
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("tour").open){e.stopPropagation();$("tour").close()}},true);
 /* it opens by itself on the first visit from a device and never again (the ? button replays it). The visit is noted
    straight away, so leaving halfway doesn't bring it back; someone with a hive already, or arriving on a shared one, has no need */
-try{if(!localStorage.getItem("tour")){localStorage.setItem("tour","1");if(!location.hash&&!hive.some(Boolean)&&!saves().length)
+try{if(!localStorage.getItem("tour")){localStorage.setItem("tour","1");if(!CHECKLIST&&!location.hash&&!hive.some(Boolean)&&!saves().length)
   requestAnimationFrame(startTour)}}catch(e){}
 /* Counts visits with GoatCounter: no cookies, and nothing of theirs is loaded, this is a single request.
    Only the live site counts, and the hive in a shared link is never sent. */
