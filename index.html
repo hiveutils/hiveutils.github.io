@@ -1161,9 +1161,67 @@ body.checklist>header,body.checklist>main,body.checklist>#dock,body.checklist>#n
 /* the way in from the header */
 #openchk{display:flex;align-items:center;gap:6px;margin-right:6px}
 #openchk svg{width:16px;height:16px;flex:none;fill:var(--soft)}
+/* the sticker stack list (?stickers): shares the combo checklist's bar and groups */
+#stickers{width:100%;max-width:760px;margin:0 auto;padding:10px 10px 24px}
+#slcount{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;white-space:nowrap;font-weight:700}
+#slcount b{font-size:17px;font-weight:800}#slcount small{font-size:11px;color:var(--soft);font-weight:700}
+#slsearch{flex:1 0 100%;order:9;min-width:0;padding:7px 11px;border:2px solid var(--line);border-radius:9px;background:#fff;font-size:14px}
+#slsearch:focus{border-color:var(--edge)}
+#slonly[aria-pressed=true]{background:var(--honey2);border-color:#a37400}
+#stickers .clhint a{color:var(--ink);font-weight:700}
+#sllist{background:var(--tile);border:2px solid var(--edge);border-top:0}
+.slempty{padding:14px 10px;font-size:13px;color:var(--soft);font-weight:700;text-align:center}
+#sllist table{width:100%;border-collapse:collapse;font-size:13px}
+#sllist th,#sllist td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line)}
+#sllist thead th{font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.03em;background:var(--bar)}
+#sllist tbody th{font-weight:700}#sllist tbody th a{color:var(--ink);text-decoration:none}#sllist tbody th a:hover{text-decoration:underline}
+#sllist tbody th a{display:inline-flex;align-items:center;gap:6px}
+#sllist tbody th img,#sllist tbody th i{width:22px;height:22px;flex:none;object-fit:contain}
+#sllink{display:block;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ink)}
+#sllist tbody th a span{color:var(--soft);font-size:11px}
+#sllist tfoot th,#sllist tfoot td{border-bottom:0;background:var(--bar);font-weight:800}
+#sllist input{width:64px;padding:3px 6px;border:2px solid var(--line);border-radius:7px;background:#fff;font-size:13px}
+#sllist .slq{width:48px}
+#sllist input:focus{border-color:var(--edge)}
+.slc{text-align:right!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sllist thead th:nth-child(4){text-align:right}
+.slx{padding:0 7px;font-size:16px;line-height:22px;border-bottom-width:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.slnote{padding:5px 8px;font-size:12px;color:var(--soft);font-weight:700}
+.slactions{display:flex;justify-content:flex-end;padding:5px 8px;background:var(--bar);border:2px solid var(--edge);border-top:0}
+.slactions button{padding:3px 10px;font-size:12px}
+#slgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:2px;padding:2px;background:var(--edge);border:2px solid var(--edge);border-top:0;border-radius:0 0 12px 12px;overflow:hidden}
+.sltile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:112px;padding:8px 6px;text-align:center;font-size:12px;font-weight:700;line-height:1.2;background:var(--tile);border:0;border-radius:0;cursor:pointer}
+.sltile img{width:56px;height:56px;object-fit:contain;flex:none}
+.sltile.noimg .slname{font-size:13px}
+.sltile:hover:not(:disabled){background:#fff;border:0}.sltile:active:not(:disabled){transform:none}
+.sltile:focus-visible{outline:3px solid var(--honey);outline-offset:-3px}
+.sltile.need,.sltile.need:hover:not(:disabled){background:var(--honey2)}
+.sltile.need:hover:not(:disabled){box-shadow:inset 0 0 0 2px #a37400}
+.sltile .cltick{top:5px;right:5px;width:20px;height:20px;font-size:12px}
+.sltile.need .cltick{display:grid}
+.sln{position:absolute;top:5px;left:5px;font-weight:800;color:#7a5600}
+/* the screenshot view: everything else goes, and the list sits small in the corner */
+body.slshoton #stickers{display:none}
+#slshot{width:max-content;max-width:calc(100vw - 20px);margin:10px;padding:10px 12px 8px;background:var(--win);border:2px solid var(--edge);border-radius:12px;cursor:pointer}
+.slshead{display:flex;align-items:center;gap:7px;padding-bottom:6px;margin-bottom:4px;border-bottom:2px solid var(--line)}
+.slshead img{width:22px;height:22px}.slshead b{font-size:16px}
+.slshead span{margin-left:auto;padding-left:14px;font-size:12px;color:var(--soft);font-weight:700}
+#slshot ul{list-style:none;margin:0;padding:0;columns:2 210px;column-gap:18px}
+#slshot li{display:flex;gap:10px;justify-content:space-between;padding:2px 0;font-size:13px;break-inside:avoid;border-bottom:1px solid var(--line)}
+#slshot li>span{display:flex;align-items:center;gap:6px}
+#slshot li img,#slshot li i{width:20px;height:20px;flex:none;object-fit:contain}
+#slback{position:fixed;right:12px;bottom:12px;padding:5px 12px;font-size:13px}
+#slshot li em{font-style:normal;color:#7a5600;font-weight:800}
+#slshot li b{font-variant-numeric:tabular-nums}
+.slstot{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-top:6px;padding-top:5px;border-top:2px solid var(--edge);font-weight:800}
+.slstot b{font-size:18px}.slstot small{color:var(--soft);font-size:11px}
+.slsite{margin-top:4px;font-size:10px;color:var(--soft);text-align:right}
+#opensl{display:flex;align-items:center;gap:6px;margin-right:6px}
+#opensl svg{width:16px;height:16px;flex:none;fill:var(--soft)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><clipPath id="c-gift" clipPathUnits="objectBoundingBox"><polygon points="1.091,0.500 0.796,1.012 0.204,1.012 -0.091,0.500 0.204,-0.012 0.796,-0.012"/></clipPath><clipPath id="c-plain" clipPathUnits="objectBoundingBox"><polygon points="1.230,0.500 0.865,1.133 0.135,1.133 -0.230,0.500 0.135,-0.133 0.865,-0.133"/></clipPath><filter id="t-dark" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(20,20,23)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-red" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(243,73,45)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter><filter id="t-blue" color-interpolation-filters="sRGB"><feFlood flood-color="rgb(59,142,209)" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter></svg>
-<header class="top"><div class="brand"><img class="logo" alt=""><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><span class="grp"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button></span><button type="button" id="openchk" title="Tick off combos as you find them in game (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v3H4zM10 5.5h10v2H10zM4 10.5h3v3H4zM10 11h10v2H10zM4 16h3v3H4zM10 16.5h10v2H10z"/></svg><span>Combo checklist</span></button><span class="grp"><button id="myhives">My hives</button><button id="export" class="main">Share</button></span><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
+<header class="top"><div class="brand"><img class="logo" alt=""><div class="name"><h1>HiveUtils</h1><small>Maintained by GrandDom</small></div><a class="support" href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer" aria-label="Support me here: tip on Ko-fi (opens in a new tab)" title="Tip me on Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.3A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 10 2.3c0 3.700-3 7.200-10 12.700z"/></svg><span>Support me here</span></a></div><div id="stats"></div><nav><button type="button" id="openopt2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 12.300 5v5L8 12.500 3.700 10V5zM16 2.500 20.300 5v5L16 12.500 11.700 10V5zM12 11.500 16.300 14v5L12 21.500 7.700 19v-5z"/></svg><span>Optimize Combos</span></button><span class="grp"><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear" class="danger">Clear<span class="wide"> hive</span></button></span><button type="button" id="openchk" title="Tick off combos as you find them in game (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v3H4zM10 5.5h10v2H10zM4 10.5h3v3H4zM10 11h10v2H10zM4 16h3v3H4zM10 16.5h10v2H10z"/></svg><span>Combo checklist</span></button><button type="button" id="opensl" title="Plan the stickers you need for your Sticker Stack (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v9l-7 7H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm9 16.2L19.2 14H15a1 1 0 0 0-1 1z"/></svg><span>Sticker list</span></button><span class="grp"><button id="myhives">My hives</button><button id="export" class="main">Share</button></span><button id="navfold" data-fold="top" aria-label="Hide or show the toolbar"></button></nav></header>
 <div id="noicons" hidden>Bee icons didn't load, so short names are showing. Check your connection and reload.</div>
 <main>
 <aside id="tools" class="window">
@@ -1171,7 +1229,7 @@ body.checklist>header,body.checklist>main,body.checklist>#dock,body.checklist>#n
 <div class="pane" id="tab-bees"><section class="setup"><h4><button type="button" id="setupfold" aria-expanded="true">Hive settings</button></h4><div id="giftslot"></div><div class="bulk"><button type="button" data-bulk="gift">Gift all</button><label for="lvall">Level all</label><input id="lvall" type="number" min="1" max="25" inputmode="numeric" placeholder="1-25"><button type="button" data-bulk="lv">Set</button></div><div class="owned"><label for="owned">Slots owned</label><input id="owned" type="range" min="25" max="50" step="1" value="50"><input id="ownedn" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Slots owned, 25 to 50" value="50"></div></section><button type="button" id="tocombos"><b>+ Add a whole combo</b><small>Places every bee in the right spot</small></button><input id="beesearch" type="search" placeholder="Search bees" aria-label="Search bees"><p class="paintnote">To place several of one bee, click it here, then swipe across the hive. Dragging places just one.</p><div class="scroll" id="bees"></div></div>
 <div class="pane" id="tab-muts" hidden><div id="mutslot"></div></div>
 <div class="pane" id="tab-equips" hidden><div id="equipslot"></div><div class="scroll" id="equiplist"></div></div>
-<div class="pane" id="tab-decor" hidden><div class="bulk"><button type="button" id="stkclear">Remove all</button><label id="stkn"></label></div><input id="stksearch" type="search" placeholder="Search stickers and skins" aria-label="Search stickers and skins"><div class="scroll" id="stks"></div></div>
+<div class="pane" id="tab-decor" hidden><a id="sllink" href="?stickers" target="_blank" rel="noopener">Sticker stack list: plan the stickers you need and what they cost ↗</a><div class="bulk"><button type="button" id="stkclear">Remove all</button><label id="stkn"></label></div><input id="stksearch" type="search" placeholder="Search stickers and skins" aria-label="Search stickers and skins"><div class="scroll" id="stks"></div></div>
 <div class="pane" id="tab-combos" hidden><button type="button" id="openopt" class="main">Optimize Combos</button><p class="chow"><b>Click a combo</b>, then click the hive. Or drag it on.</p><a id="cllink" href="?checklist" target="_blank" rel="noopener">Combo checklist: tick off combos as you find them in game ↗</a><input id="search" type="search" aria-label="Search combos" placeholder="Search combo, bee or effect"><div class="scroll" id="combolist"></div></div>
 </aside>
 <section class="stage"><div id="hint"></div><svg id="board" viewBox="4 13 390 858"><g id="wall" pointer-events="none"></g><g id="grid"></g><g id="stzone" pointer-events="none"></g><g id="decor"></g></svg><div id="rack" aria-label="Amulets"></div><div id="corner"><button type="button" id="quickcine" aria-label="Cinematic view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Cinematic</span></button><button type="button" id="quickpic" aria-label="Save hive as an image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5l5 5 5-5M4 20h16"/></svg><span>Save image</span></button><button type="button" id="helpbtn" aria-label="Tutorial"><b>?</b><span>Tutorial</span></button><button type="button" id="aboutbtn" aria-label="About HiveUtils"><b>i</b><span>About</span></button></div></section>
@@ -1195,7 +1253,7 @@ body.checklist>header,body.checklist>main,body.checklist>#dock,body.checklist>#n
 <h3>Help and feedback</h3><div class="links"><a href="https://github.com/hiveutils/hiveutils/issues" target="_blank" rel="noopener noreferrer">Report a problem</a><a href="https://github.com/hiveutils/hiveutils" target="_blank" rel="noopener noreferrer">Source code</a><a href="https://ko-fi.com/granddom" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></div><p style="margin-top:8px;font-size:13px;color:var(--soft)">Reporting needs a free GitHub account.</p>
 <h3>Credits</h3><ul class="credits"><li>Bee and combo reward icons from Roblox; beequip, ability and item pictures from the <a href="https://bee-swarm-simulator.fandom.com/" target="_blank" rel="noopener noreferrer">Bee Swarm Simulator Wiki</a>.</li><li>Sticker and hive skin icons via <a href="https://github.com/qxDawidxp/bss-sticker-tracker" target="_blank" rel="noopener noreferrer">bss-sticker-tracker</a>; amulet icons via <a href="https://github.com/Faucheuselamort/Hub-Fan-Bee-Swarm-Simulator" target="_blank" rel="noopener noreferrer">Hub-Fan-Bee-Swarm-Simulator</a>.</li><li>Amulet stats from the wiki's Amulet Stats module (CC BY-SA).</li><li>Fonts: Fredoka and Nunito (SIL Open Font License).</li></ul>
 <p class="fine">HiveUtils is an unofficial fan tool, made and maintained by GrandDom. It is not affiliated with or endorsed by Roblox or Onett. Game names and pictures belong to their owners. Code under the MIT licence.</p></div></dialog><dialog id="cmp" aria-labelledby="cmptitle" tabindex="-1"><div class="dhead"><h2 id="cmptitle">Compare hives</h2><button class="xbtn" aria-label="Close">&#10005;</button></div><p id="cmpnote"></p><table id="cmptable"></table><button type="button" id="cmpback" class="widebtn">Back to My hives</button></dialog><div id="turnup" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><p><b>Turn your phone upright</b>HiveUtils is laid out for a phone held upright. Cinematic view still works sideways.</p></div><svg id="lines" class="leaders" aria-hidden="true"></svg><div id="tip" hidden></div><div id="menu" role="dialog" aria-label="Edit slot" hidden></div><div id="ghost" hidden></div>
-<section id="checklist" hidden aria-labelledby="cltitle"><div class="clbar"><h1 id="cltitle"><img class="logo" alt="">Combo checklist</h1><span id="clcount"></span><button type="button" id="clundo" hidden>Undo</button><button type="button" id="clhide" aria-pressed="false">Hide found</button><button type="button" id="clfbtn" aria-expanded="false" aria-controls="clfilters">Filters</button><a href="./">Hive builder</a><input id="clsearch" type="search" aria-label="Search combos" placeholder="Search combo, bee, effect or reward" autocomplete="off"><div id="clfilters" hidden></div></div><p class="clhint"><span>Click a combo when you find it in game. Point at one to see what it does.</span><span id="clkey"></span></p><div id="clgrid"></div></section><div id="cltip" hidden></div>
+<section id="checklist" hidden aria-labelledby="cltitle"><div class="clbar"><h1 id="cltitle"><img class="logo" alt="">Combo checklist</h1><span id="clcount"></span><button type="button" id="clundo" hidden>Undo</button><button type="button" id="clhide" aria-pressed="false">Hide found</button><button type="button" id="clfbtn" aria-expanded="false" aria-controls="clfilters">Filters</button><a href="./">Hive builder</a><a href="?stickers">Sticker list</a><input id="clsearch" type="search" aria-label="Search combos" placeholder="Search combo, bee, effect or reward" autocomplete="off"><div id="clfilters" hidden></div></div><p class="clhint"><span>Click a combo when you find it in game. Point at one to see what it does.</span><span id="clkey"></span></p><div id="clgrid"></div></section><div id="cltip" hidden></div><section id="stickers" hidden aria-labelledby="sltitle"><div class="clbar"><h1 id="sltitle"><img class="logo" alt="">Sticker stack list</h1><span id="slcount"></span><button type="button" id="slundo" hidden>Undo</button><button type="button" id="slonly" aria-pressed="false">Show needed</button><button type="button" id="slshotbtn" title="A compact view of what you still need, for a screenshot">Screenshot view</button><a href="./">Hive builder</a><a href="?checklist">Combo checklist</a><input id="slsearch" type="search" aria-label="Search stickers" placeholder="Search stickers" autocomplete="off"></div><p class="clhint"><span>Click the stickers you still need for your stack. Then give each one a value in signs to total the cost. Each name links to its current value on <a href="https://bssmvalues.com/values/stickers" target="_blank" rel="noopener noreferrer">BSS Values</a>.</span></p><div id="sllist"></div><div class="slactions"><button type="button" id="slclear">Clear list</button></div><div id="slgrid"></div></section><div id="slshot" hidden title="Click or press Escape to go back"></div><button type="button" id="slback" hidden>Back to the list</button>
 <script>
 const ICONS="Bucko,Precise,Looker,Brave,Exhausted,Vector,Honey,Hasty,Shocked,Rage,Frosty,Bear,Ninja,Spicy,Digital,Bomber,Rascal,Crimson,Fire,Cool,Riley,Tadpole,Bubble,Baby,Demon,Rad,Windy,Buoyant,Stubborn,Gummy,Vicious,Diamond,Carpenter,Festive,Fuzzy,Puppy,Demo,Cobalt,Tabby,Photon,Commander,Shy,Lion,Music,Basic,Bumble";
 const COMBOS=`Battle Momentum|Haste grants +2% Bee Attack Speed per stack||Hasty.1.1,Ninja.1.2,Lion.1.3|Stinger × 5|#ffffff
@@ -2327,7 +2385,7 @@ function showCompare(name,other){const now=sideBy(hive),then=sideBy(other);let h
  $("cmptable").innerHTML=`<thead><tr><td></td><th scope="col">Now</th><th scope="col">${esc(name)}</th><td></td></tr></thead>`+html;
  $("hives").close();$("cmp").showModal();$("cmp").focus();$("cmp").scrollTop=0}
 /* About: what the site does, with the game's own pictures, and where to get help */
-document.querySelectorAll(".brand .logo,#about .dhead img,#cltitle img").forEach(i=>i.src=LOGO);
+document.querySelectorAll(".brand .logo,#about .dhead img,#cltitle img,#sltitle img").forEach(i=>i.src=LOGO);
 function showAbout(){const f=[[miniBee("Basic"),"Build a hive","Place bees by hand or swipe across slots, gifted or not."],
  [shape(0),"See your combos","Every combo the hive makes, outlined on the board."],
  [wimg(STARURL),"Hive bonuses and abilities","What each gifted bee adds, and every ability the hive can use."],
@@ -3007,7 +3065,102 @@ if(CHECKLIST){
  addEventListener("storage",e=>{if(e.key==="foundfilter"){clLoad();clDraw()}});
  clFdraw()}
 /* the header's way in: a tab of its own, so it can sit beside the game while the builder stays as it was */
-$("openchk").onclick=()=>window.open("?checklist","_blank","noopener");
+/* window.open is taken: the slot menu's open() is a global of the same name. A link clicked in code does the same job. */
+const newTab=u=>Object.assign(document.createElement("a"),{href:u,target:"_blank",rel:"noopener"}).click();
+$("openchk").onclick=()=>newTab("?checklist");
+/* The sticker list (?stickers): every sticker, by kind, for planning a Sticker Stack. Click the ones you still need;
+   give each a value and the list totals what they'll cost. Values are yours to set: each sticker links to its current
+   price on BSS Values (bssmvalues.com), which is run by the BSSM value team. Kept in this browser. */
+const SLMODE=new URLSearchParams(location.search).has("stickers");
+const SL_GROUPS=[
+ ["Cub Skins","Bee Cub|Snow Cub|Peppermint Cub|Gloomy Cub|Noob Cub|Gingerbread Cub|Petal Cub|Doodle Cub|Brown Cub|Stick Cub|Star Cub|Robo Cub"],
+ ["Hive Skins","Black Crowned Hive Skin|Icy Crowned Hive Skin|Hex Trim Hive Skin|Wavy Purple Hive Skin|Doodle Hive Skin|Wavy Cyan Hive Skin|Wavy Gold Hive Skin|Wavy Festive Hive Skin|Black Hive Skin|White Hive Skin|Blue Hive Skin|Green Hive Skin|Pink Hive Skin|Red Hive Skin"],
+ ["Vouchers","Offline Voucher|Bear Bee Voucher|Cub Buddy Voucher|Bee Gather Voucher|Convert Speed Voucher|Ticket Voucher"],
+ ["Bees","Round Basic Bee|Bear Bee Offer|Tabby From Behind|Drooping Stubborn Bee|Flying Brave Bee|Flying Ninja Bee|Flying Rad Bee|Wobbly Looker Bee|4-Pronged Vector Bee|Flying Photon Bee|Precise Eye|Diamond Diamond Bee|Shocked Hive Slot|Tabby Scratch|Blob Bumble|Round Rascal Bee|Fuzz Bomb"],
+ ["Bears","Stranded Sun Bear|Glowering Gummy Bear|Sitting Mother Bear|Shy Brown Bear|Dapper Bear From Above|Honey Bee Bear|Sideways Spirit Bear|Bomber Bear|Squashed Head Bear|Stretched Head Bear|Chef Hat Polar Bear|Panicked Science Bear|Sitting Green Shirt Bear|Uplooking Bear"],
+ ["Mobs","Walking Stick Nymph|Small Blue Chick|Blue Triangle Critter|Orange Leg Critter|Purple Pointed Critter|Round Green Critter|Standing Bean Bug|Flying Magenta Critter|Forward Facing Spider|Left Facing Ant|Little Scorpion|Right Facing Stump Snail|Coiled Snake|Forward Facing Aphid|Happy Fish|Menacing Mantis|Standing Caterpillar|Tadpole"],
+ ["Art","Nessie|Ionic Column Base|Ionic Column Top|Ionic Column Middle|Abstract Color Painting|Pearl Girl|Banana Painting|Prism Painting|Orange Green Tri Deco|Orange Step Array|Moai|Red Doodle Person"],
+ ["Gems","Royal Symbol|Left Gold Swirl Fleuron|Left Mythic Gem Fleuron|Left Shining Diamond Fleuron|Right Gold Swirl Fleuron|Right Shining Diamond Fleuron|Right Mythic Gem Fleuron|Royal Bear|Mythic M|Purple Fleuron|Cyan Decorative Border|Blue And Green Marble|Diamond Cluster|Diamond Trim|Orange Swirled Marble|Yellow Swirled Marble"],
+ ["Nectar Icons","Comforting Nectar Icon|Invigorating Nectar Icon|Motivating Nectar Icon|Refreshing Nectar Icon|Satisfying Nectar Icon"],
+ ["Flowers","Purple 4-Point Flower|Small Dandelion|Small Pink Tulip|Small Tickseed|Small White Daisy"],
+ ["Mushrooms","Prismatic Mushroom|Chanterelle Mushroom|Morel Mushroom|Oiler Mushroom|Shiitake Mushroom|Black Truffle Mushroom|Fly Agaric Mushroom|Porcini Mushroom|White Button Mushroom|Spore Covered Puffshroom"],
+ ["Leaves","Cordate Leaf|Cunate Leaf|Elliptic Leaf|Hastate Leaf|Lanceolate Leaf|Lyrate Leaf|Oblique Leaf|Reniform Leaf|Rhomboid Leaf|Spatulate Leaf|Blowing Leaf"],
+ ["Tools","Petal Wand|Gummyballer|Clippers|Electro-Magnet|Magnet|Pulsar|Rake|Scissors|Scooper|Scythe|Spark Staff|Super-Scooper|Vacuum|Honey Dipper|Golden Rake|Bubble Wand|Dark Scythe|Porcelain Dipper|Tide Popper"],
+ ["Stamps","Pepper Patch Stamp|Pine Tree Forest Stamp|Rose Field Stamp|Spider Field Stamp|Bamboo Field Stamp|Blue Flower Field Stamp|Cactus Field Stamp|Clover Field Stamp|Coconut Field Stamp|Dandelion Field Stamp|Mountain Top Field Stamp|Mushroom Field Stamp|Pineapple Patch Stamp|Pumpkin Patch Stamp|Strawberry Field Stamp|Stump Field Stamp|Sunflower Field Stamp|Hub Field Stamp|Ant Field Stamp"],
+ ["Beesmas","Flying Festive Bee|Party Robo Bear|Festive Pea|Festive Pufferfish|Blue Beesmas Light|Green Beesmas Light|Red Beesmas Light|Yellow Beesmas Light|Critter In A Stocking|Flying Bee Bear|BBM From Below"],
+ ["Star Signs","Aquarius Star Sign|Aries Star Sign|Cancer Star Sign|Capricorn Star Sign|Gemini Star Sign|Leo Star Sign|Libra Star Sign|Pisces Star Sign|Sagittarius Star Sign|Scorpio Star Sign|Taurus Star Sign|Virgo Star Sign"],
+ ["Other stickers","Cyan Hilted Sword|Wall Crack|Eviction|Auryn|Lightning|Black Star|Cyan Star|Shining Star|Tornado|Barcode|Pink Chair|Pink Cupcake|Shrugging Heart|Glowing Smile|Black Diamond|Dark Flame|Cool Backpack|Hourglass|Jack-0-Lantern|Robot Head|Taunting Doodle Person|Waxing Crescent Moon|Yellow Sticky Hand|Prehistoric Hand|Shining Halo|Window|Palm Tree|Traffic Light|Prehistoric Boar|AFK|Grey Raining Cloud|Saturn|Small Shield|Tiny House|Yellow Left Arrow|Red Wailing Cry|Standing Beekeeper|TNT|Doodle S|Eighth Note|Fork And Knife|Grey Diamond Logo|Pale Heart|Peace Sign Hand|Red Palm Hand|Silly Tongue|Simple Mountain|Small Flame|Theatrical Intruder|Thumbs Up Hand|Triple Exclamation|White Flag|Yellow Right Arrow|Waving Townsperson|Alert Icon|Atom Symbol|Baseball Swing|Blue Square|Built Ship|Classic Killroy|Colorful Buttons|Cop And Robber|Desperate Booth|Evil Pig|Giraffe|Green Check Mark|Green Circle|Green Plus Sign|Green Sell|Grey Shape Companion|Interrobang Block|Killroy With Hair|Launching Rocket|Orphan Dog|Pizza Delivery Man|Pyramid|Red X|Rhubarb|Rubber Duck|Simple Cloud|Simple Skyscraper|Simple Sun|Sprout|Tough Potato|Yellow Coffee Mug|Yellow Hi|Yellow Umbrella|Yellow Walking Wiggly Person|Young Elf|Gamer Chat Icon|Play Button|Wishbone"]
+].map(([name,s])=>({name,ids:s.split("|")}));
+const SL_ALL=SL_GROUPS.flatMap(g=>g.ids);
+/* the game's own picture, where the site has one: the stickers the hive decorations use, and the hive skins.
+   A few go by other names there. Cub skins, vouchers and the newest hive skins have none yet, so show their name only. */
+const SL_AKA={"Blob Bumble":"Blob Bumble Bee","Bomber Bear":"Bomber Bee Bear","Dapper Bear From Above":"Dapper From Above","Jack-0-Lantern":"Jack-O-Lantern"},
+ SL_SKIN={"Black Hive Skin":"basic-black","White Hive Skin":"basic-white","Blue Hive Skin":"basic-blue","Green Hive Skin":"basic-green","Pink Hive Skin":"basic-pink","Red Hive Skin":"basic-red",
+  "Icy Crowned Hive Skin":"icy-crowned","Wavy Purple Hive Skin":"wavy-purple","Wavy Cyan Hive Skin":"wavy-cyan","Wavy Festive Hive Skin":"wavy-festive","Wavy Gold Hive Skin":"wavy-yellow","Doodle Hive Skin":"wavy-doodle"},
+ /* cub skins and vouchers aren't hive decorations, so they have pictures of their own */
+ SL_OWN=new Set([...SL_GROUPS[0].ids,...SL_GROUPS[2].ids]),
+ slImg=k=>SL_SKIN[k]?`img/skin/${SL_SKIN[k]}-hive-skin.webp`:SL_OWN.has(k)||STK_BY[slug(SL_AKA[k]||k)]?`img/sticker/${slug(SL_AKA[k]||k)}.webp`:"";
+/* what's needed: name -> how many; each sticker's value is kept apart, so taking one off the list and back keeps it */
+let slNeed={},slVal={},slOnly=false,slQuery="",slLast=null,slShotOn=false;
+const slLoad=()=>{try{const n=JSON.parse(localStorage.getItem("slneed"))||{},v=JSON.parse(localStorage.getItem("slval"))||{};slNeed={};slVal={};
+  for(const k of SL_ALL){if(n[k]>0)slNeed[k]=Math.min(99,Math.floor(n[k]));if(v[k]>=0&&v[k]!==null&&v[k]!=="")slVal[k]=+v[k]}slOnly=localStorage.getItem("slonly")==="1"}catch(e){}},
+ slSave=()=>{try{localStorage.setItem("slneed",JSON.stringify(slNeed));localStorage.setItem("slval",JSON.stringify(slVal));localStorage.setItem("slonly",slOnly?"1":"0")}catch(e){}};
+const slMatch=k=>!slQuery||slQuery.split(/\s+/).every(w=>k.toLowerCase().includes(w)),
+ slNum=x=>(Math.round(x*100)/100).toLocaleString("en-GB",{maximumFractionDigits:2}),
+ slLink=k=>"https://bssmvalues.com/values/stickers?q="+encodeURIComponent(k),
+ slTotal=()=>{let t=0,priced=0,n=0;for(const k in slNeed){n++;if(k in slVal){t+=slVal[k]*slNeed[k];priced++}}return{t,priced,n}};
+/* the list: every sticker needed, in the order of the groups below, each with how many and what one is worth */
+function slList(){const rows=SL_ALL.filter(k=>slNeed[k]),{t,priced,n}=slTotal(),el=$("sllist");
+ if(!rows.length){el.innerHTML=`<p class="slempty">Nothing on your list yet. Click the stickers you still need below.</p>`;return}
+ el.innerHTML=`<table><thead><tr><th scope="col">Sticker</th><th scope="col">Need</th><th scope="col">Signs each</th><th scope="col">Signs</th><th scope="col"><span class="vh">Remove</span></th></tr></thead><tbody>`+
+  rows.map(k=>{const q=slNeed[k],v=slVal[k],e=esc(k);return`<tr data-k="${e}"><th scope="row"><a href="${slLink(k)}" target="_blank" rel="noopener noreferrer" title="Check ${e} on BSS Values (opens in a new tab)">${slImg(k)?`<img src="${slImg(k)}" alt="" width="22" height="22">`:`<i></i>`}${e}<span aria-hidden="true"> ↗</span></a></th>`+
+   `<td><input type="number" class="slq" min="1" max="99" step="1" value="${q}" aria-label="How many ${e} you need"></td>`+
+   `<td><input type="number" class="slv" min="0" step="any" inputmode="decimal" placeholder="–" value="${v===undefined?"":v}" aria-label="Signs for one ${e}"></td>`+
+   `<td class="slc">${v===undefined?"–":slNum(v*q)}</td><td><button type="button" class="slx" aria-label="Take ${e} off the list" title="Take off the list">×</button></td></tr>`}).join("")+
+  `</tbody><tfoot><tr><th scope="row">Total</th><td>${rows.reduce((s,k)=>s+slNeed[k],0)}</td><td></td><td class="slc"><b>${slNum(t)}</b></td><td></td></tr></tfoot></table>`+
+  (priced<n?`<p class="slnote">${n-priced} without a value yet, so not in the total.</p>`:"")}
+const slTile=k=>{const q=slNeed[k],e=esc(k),im=slImg(k);return`<button type="button" class="sltile${q?" need":""}${im?"":" noimg"}" data-k="${e}" aria-pressed="${!!q}">${im?`<img src="${im}" alt="" loading="lazy" decoding="async" width="56" height="56">`:""}<span class="slname">${e}</span>${q>1?`<span class="sln">×${q}</span>`:""}<span class="cltick" aria-hidden="true">✓</span></button>`};
+function slDraw(){if(!SLMODE)return;
+ $("slgrid").innerHTML=SL_GROUPS.map(g=>{const got=g.ids.filter(k=>slNeed[k]).length,show=g.ids.filter(k=>(!slOnly||slNeed[k])&&slMatch(k));
+  if(!show.length)return"";if(slQuery)return show.map(slTile).join("");
+  return`<h2 class="clhead">${esc(g.name)} <em>${got?`${got} needed / `:""}${g.ids.length}</em></h2>`+show.map(slTile).join("")}).join("")
+  ||`<p class="clnone">${slQuery?`No stickers match “${esc(slQuery)}”.`:"Nothing on your list yet."}</p>`;
+ const {t,priced,n}=slTotal();
+ $("slcount").innerHTML=`<span><b>${n}</b> needed / ${SL_ALL.length}</span><small>${priced?`${slNum(t)} signs`:"No values yet"}</small>`;
+ $("slonly").setAttribute("aria-pressed",slOnly);$("slonly").textContent=slOnly?"Show all":"Show needed";
+ $("slundo").hidden=!slLast;$("slclear").disabled=!n;$("slshotbtn").disabled=!n;slList();slShot()}
+/* the screenshot view: what's still needed and the signs it comes to, small enough to fit one picture */
+function slShot(){document.body.classList.toggle("slshoton",slShotOn);$("slshot").hidden=$("slback").hidden=!slShotOn;if(!slShotOn)return;
+ const rows=SL_ALL.filter(k=>slNeed[k]),{t,priced,n}=slTotal();
+ if(!rows.length){slShotOn=false;slShot();return}
+ $("slshot").innerHTML=`<div class="slshead"><img class="logo" src="${LOGO}" alt=""><b>Stickers I need</b><span>${rows.reduce((s,k)=>s+slNeed[k],0)} stickers</span></div><ul>`+
+  rows.map(k=>`<li><span>${slImg(k)?`<img src="${slImg(k)}" alt="" width="20" height="20">`:`<i></i>`}${esc(k)}${slNeed[k]>1?` <em>×${slNeed[k]}</em>`:""}</span><b>${k in slVal?slNum(slVal[k]*slNeed[k]):"–"}</b></li>`).join("")+
+  `</ul><div class="slstot"><span>Total${priced<n?` <small>(${n-priced} not valued)</small>`:""}</span><b>${slNum(t)} signs</b></div><p class="slsite">hiveutils.github.io</p>`}
+if(SLMODE){document.body.classList.add("checklist");document.title="Sticker stack list | HiveUtils";$("stickers").hidden=false;slLoad();slDraw();
+ $("slgrid").onclick=e=>{const b=e.target.closest(".sltile");if(!b)return;const k=b.dataset.k;slLast={k,was:slNeed[k]||0};
+  if(slNeed[k])delete slNeed[k];else slNeed[k]=1;slSave();slDraw();
+  const next=$("slgrid").querySelector(`[data-k="${CSS.escape(k)}"]`);if(next)next.focus({preventScroll:true})};
+ $("sllist").addEventListener("input",e=>{const r=e.target.closest("tr[data-k]");if(!r)return;const k=r.dataset.k,v=e.target.value;
+  if(e.target.classList.contains("slv")){if(v===""||!(+v>=0))delete slVal[k];else slVal[k]=+v}
+  else if(e.target.classList.contains("slq")){const q=Math.floor(+v);if(q>=1)slNeed[k]=Math.min(99,q);else return}
+  slSave();/* redraw the sums but not the inputs, so typing isn't interrupted */
+  const q=slNeed[k],c=r.querySelector(".slc");c.textContent=k in slVal?slNum(slVal[k]*q):"–";
+  const {t,priced,n}=slTotal(),f=$("sllist").querySelector("tfoot");if(f){f.querySelector(".slc b").textContent=slNum(t);f.querySelector("td").textContent=Object.values(slNeed).reduce((s,x)=>s+x,0)}
+  const note=$("sllist").querySelector(".slnote");if(note)note.textContent=priced<n?`${n-priced} without a value yet, so not in the total.`:"";
+  $("slcount").querySelector("small").textContent=priced?`${slNum(t)} signs`:"No values yet";
+  const tile=$("slgrid").querySelector(`[data-k="${CSS.escape(k)}"]`);if(tile)tile.outerHTML=slTile(k)});
+ $("sllist").addEventListener("change",e=>{if(e.target.classList.contains("slq"))slDraw()}); /* a count left blank snaps back */
+ $("sllist").addEventListener("click",e=>{const x=e.target.closest(".slx");if(!x)return;const k=x.closest("tr").dataset.k;slLast={k,was:slNeed[k]};delete slNeed[k];slSave();slDraw()});
+ $("slsearch").oninput=e=>{slQuery=e.target.value.trim().toLowerCase();slDraw()};
+ $("slsearch").onkeydown=e=>{if(e.key==="Escape"&&e.target.value){e.target.value="";slQuery="";slDraw()}};
+ $("slshotbtn").onclick=()=>{slShotOn=true;slShot();scrollTo(0,0)};
+ $("slshot").onclick=$("slback").onclick=()=>{slShotOn=false;slShot()};
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&slShotOn){slShotOn=false;slShot()}});
+ $("slonly").onclick=()=>{slOnly=!slOnly;slSave();slDraw()};
+ $("slundo").onclick=()=>{if(!slLast)return;const {k,was}=slLast;if(was)slNeed[k]=was;else delete slNeed[k];slLast=null;slSave();slDraw()};
+ $("slclear").onclick=()=>{const n=Object.keys(slNeed).length;if(n&&confirm(`Take all ${n} stickers off your list? Their values are kept.`)){slNeed={};slLast=null;slSave();slDraw()}};
+ addEventListener("storage",e=>{if(e.key&&e.key.startsWith("sl")){slLoad();slDraw()}})}
+$("opensl").onclick=()=>newTab("?stickers");
 /* The tutorial: a spotlight walks over the real controls, one short line each. */
 const TOUR=[
  {title:"Add bees",demo:"bees",on:["#tools","#dock [data-open=bees]"],tab:"bees",text:["Drag a bee onto the hive to place one. To place several, click a bee, then hold and swipe across the hive.","Open Bees and tap one, then tap or swipe across the slots you want."]},
@@ -3046,7 +3199,7 @@ addEventListener("resize",()=>{if(!$("tour").open)return;if(seen(tourSteps[tourA
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("tour").open){e.stopPropagation();$("tour").close()}},true);
 /* it opens by itself on the first visit from a device and never again (the ? button replays it). The visit is noted
    straight away, so leaving halfway doesn't bring it back; someone with a hive already, or arriving on a shared one, has no need */
-try{if(!localStorage.getItem("tour")){localStorage.setItem("tour","1");if(!CHECKLIST&&!location.hash&&!hive.some(Boolean)&&!saves().length)
+try{if(!localStorage.getItem("tour")){localStorage.setItem("tour","1");if(!CHECKLIST&&!SLMODE&&!location.hash&&!hive.some(Boolean)&&!saves().length)
   requestAnimationFrame(startTour)}}catch(e){}
 /* Counts visits with GoatCounter: no cookies, and nothing of theirs is loaded, this is a single request.
    Only the live site counts, and the hive in a shared link is never sent. */
